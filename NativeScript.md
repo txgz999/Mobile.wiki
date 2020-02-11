@@ -10,6 +10,10 @@ Platform Notification System (PNS) and push handle
 
 ![](https://docs.microsoft.com/en-us/azure/notification-hubs/media/notification-hubs-overview/registration-diagram.png)
 
+Notification Hub
+
+![](https://docs.microsoft.com/en-us/azure/notification-hubs/media/notification-hubs-overview/notification-hub-diagram.png)
+
 ##### NativeScript
 * `tns create foo` and then from prompt, choose Angular as style and "Hello World" as template; or enter directly `tns create foo --template tns-template-blank-ng`
 * `tns preview`
