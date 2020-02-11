@@ -18,6 +18,8 @@ Notification Hub
 
 ![](https://docs.microsoft.com/en-us/azure/notification-hubs/media/notification-hubs-overview/notification-hub-diagram.png)
 
+> Push token (device token) - is a unique key for the app-device combination which is issued by the Apple or Google push notification gateways. It allows gateways and push notification providers to route messages and ensure the notification is delivered only to the unique app-device combination for which it is intended.
+
 ##### NativeScript
 * `tns create foo` and then from prompt, choose Angular as style and "Hello World" as template; or enter directly `tns create foo --template tns-template-blank-ng`
 * `tns preview`
