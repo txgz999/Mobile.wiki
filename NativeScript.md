@@ -4,7 +4,6 @@
 
 ##### Push Notification
 
-* [What is Azure Notification Hubs?](https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview)
 * Renzo Castro Jurado, [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb)
 * [Android Notifications Overview](https://developer.android.com/guide/topics/ui/notifiers/notifications)
 * [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
@@ -12,15 +11,11 @@
 * _tasos, [Send FCM Notifications in C#](https://codingstill.com/2019/08/send-fcm-notifications-in-csharp/)
 * Selvaganesh, [Firebase Cloud Messaging important REST API’s](https://medium.com/@selvaganesh93/firebase-cloud-messaging-important-rest-apis-be79260022b5)
 * [Send push to Android by C# using FCM](https://stackoverflow.com/questions/37412963/send-push-to-android-by-c-sharp-using-fcm-firebase-cloud-messaging)
-
+* [What is Azure Notification Hubs?](https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview)
 
 Platform Notification System (PNS) and push handle
 
 ![](https://docs.microsoft.com/en-us/azure/notification-hubs/media/notification-hubs-overview/registration-diagram.png)
-
-Notification Hub
-
-![](https://docs.microsoft.com/en-us/azure/notification-hubs/media/notification-hubs-overview/notification-hub-diagram.png)
 
 > Push token (device token) - is a unique key for the app-device combination which is issued by the Apple or Google push notification gateways. It allows gateways and push notification providers to route messages and ensure the notification is delivered only to the unique app-device combination for which it is intended.
 
