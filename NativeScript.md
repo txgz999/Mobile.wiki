@@ -9,6 +9,10 @@
 * [Android Notifications Overview](https://developer.android.com/guide/topics/ui/notifiers/notifications)
 * [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
 * Nikolai Polkhovskiy, [What is a Device token?](https://help.pushwoosh.com/hc/en-us/articles/360000364923-What-is-a-Device-token-)
+* _tasos, [Send FCM Notifications in C#](https://codingstill.com/2019/08/send-fcm-notifications-in-csharp/)
+* Selvaganesh, [Firebase Cloud Messaging important REST API’s](https://medium.com/@selvaganesh93/firebase-cloud-messaging-important-rest-apis-be79260022b5)
+* [Send push to Android by C# using FCM](https://stackoverflow.com/questions/37412963/send-push-to-android-by-c-sharp-using-fcm-firebase-cloud-messaging)
+
 
 Platform Notification System (PNS) and push handle
 
