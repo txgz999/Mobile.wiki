@@ -6,6 +6,8 @@
 
 * [What is Azure Notification Hubs?](https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview)
 
+Platform Notification System (PNS) and push handle
+
 ![](https://docs.microsoft.com/en-us/azure/notification-hubs/media/notification-hubs-overview/registration-diagram.png)
 
 ##### NativeScript
