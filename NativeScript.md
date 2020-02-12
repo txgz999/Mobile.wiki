@@ -1,6 +1,12 @@
+##### NativeScript
+* `tns create foo` and then from prompt, choose Angular as style and "Hello World" as template; or enter directly `tns create foo --template tns-template-blank-ng`
+* `tns preview`
+
 * https://docs.nativescript.org/angular/start/introduction
 * https://www.nativescript.org/blog/life-is-easier-with-nativescript-playground
 * https://play.nativescript.org
+* https://docs.nativescript.org/ns-framework-modules/http
+
 
 ##### Push Notification
 
@@ -20,6 +26,4 @@ Platform Notification System (PNS) and push handle
 
 > Push token (device token) - is a unique key for the app-device combination which is issued by the Apple or Google push notification gateways. It allows gateways and push notification providers to route messages and ensure the notification is delivered only to the unique app-device combination for which it is intended.
 
-##### NativeScript
-* `tns create foo` and then from prompt, choose Angular as style and "Hello World" as template; or enter directly `tns create foo --template tns-template-blank-ng`
-* `tns preview`
+
