@@ -38,4 +38,8 @@ Platform Notification System (PNS) and push handle
 
 > Push token (device token) - is a unique key for the app-device combination which is issued by the Apple or Google push notification gateways. It allows gateways and push notification providers to route messages and ensure the notification is delivered only to the unique app-device combination for which it is intended.
 
+* [How Firebase Push Notification is send to device](https://stackoverflow.com/questions/55768210/how-firebase-push-notification-is-send-to-device)
 
+> FCM is able to wake a device because the message is actually received by software components that come with Play services, which operates with elevated privileges. Play services can choose to wake the device and deliver the message to the target app.
+> 
+> The FCM software in Play services keeps a persistent socket connection open to its backend under normal circumstances. If it gets connection is dropped, it has logic to reestablish the connection without taxing the battery too much.
