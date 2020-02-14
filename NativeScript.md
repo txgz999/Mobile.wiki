@@ -30,6 +30,7 @@ Resources
 * _tasos, [Send FCM Notifications in C#](https://codingstill.com/2019/08/send-fcm-notifications-in-csharp/)
 * Selvaganesh, [Firebase Cloud Messaging important REST API’s](https://medium.com/@selvaganesh93/firebase-cloud-messaging-important-rest-apis-be79260022b5)
 * [Send push to Android by C# using FCM](https://stackoverflow.com/questions/37412963/send-push-to-android-by-c-sharp-using-fcm-firebase-cloud-messaging)
+* [Remote Notifications with Firebase Cloud Messaging](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/remote-notifications-with-fcm?tabs=windows) (This walkthrough provides a step-by-step explanation of how to use Firebase Cloud Messaging to implement push notifications in a Xamarin.Android application)
 * [What is Azure Notification Hubs?](https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview)
 
 Platform Notification System (PNS) and push handle
