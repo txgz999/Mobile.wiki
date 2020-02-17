@@ -23,7 +23,10 @@ Follow the following Microsoft document to enable Xamarin.Android app to support
 * [FCM Notifications Walkthrough](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/remote-notifications-with-fcm?tabs=windows)
 
 ##### Enable Server App to Send Message
-Follow the following Google documents to enable web server to support FCM:
+Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
 * [Add the Firebase Admin SDK to Your Server](https://firebase.google.com/docs/admin/setup#add-sdk)
 * [Build app server send requests](https://firebase.google.com/docs/cloud-messaging/send-message)
+
+The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
+* `Install-Package FirebaseAdmin -Version 1.9.2`
