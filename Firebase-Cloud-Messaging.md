@@ -17,4 +17,4 @@ The following few credentials are used by FCM (the first two is created with the
 * App ID: identifies the mobile client app
 * Registration Token (also called the Instance ID): identifies an instance of the mobile client app on a given device
 
-The google-services.json contains the sender ID (called project_number) and the App ID (called mobilesdk_app_id).
+The google-services.json contains the sender ID (in project_info/project_number), the App ID (in client_info/mobilesdk_app_id) and the API Key (in api_key/current_key).
