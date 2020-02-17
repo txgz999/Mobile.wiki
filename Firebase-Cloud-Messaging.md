@@ -2,7 +2,7 @@ Firebase Cloud Messaging (FCM) is a service provided by Google that facilitates 
 
 ##### Set Up Firebase Cloud Messaging
 Following the following Microsoft document to set up FCM:
-* Microsoft, [Firebase Cloud Messaging](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/firebase-cloud-messaging)
+* [Firebase Cloud Messaging](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/firebase-cloud-messaging)
 
 In [Firebase Console](https://console.firebase.google.com/?pli=1)
 * Create a Firebase project (using Google account)
@@ -18,6 +18,12 @@ A few credentials are used by FCM:
 
 The google-services.json contains the sender ID (in project_info/project_number), the App ID (in client_info/mobilesdk_app_id) and the API Key (in api_key/current_key).
 
-##### Enable Client App to Support FCM
-Following the following Microsoft document to enable Xamarin.Android app to support FCM
-* Microsoft, [FCM Notifications Walkthrough](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/remote-notifications-with-fcm?tabs=windows)
+##### Enable Client App to Receive Message
+Following the following Microsoft document to enable Xamarin.Android app to support FCM:
+* [FCM Notifications Walkthrough](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/remote-notifications-with-fcm?tabs=windows)
+
+##### Enable Server App to Send Message
+Following thw following Google documents to enable web server to support FCM:
+* [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
+* [Add the Firebase Admin SDK to Your Server](https://firebase.google.com/docs/admin/setup#add-sdk)
+* [Build app server send requests](https://firebase.google.com/docs/cloud-messaging/send-message)
