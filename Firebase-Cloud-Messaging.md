@@ -10,8 +10,11 @@ In Firebase Console
 * Register the Android app: select the Firebase project, and add the Android package name there (notice that multiple Android apps can be added to one Firebase project)
 * Download the generated google-services.json
 
+##### Credentials
 The following few credentials are used by FCM (the first two is created with the Firebase project, the third is created when registering the mobile app, and the fourth one is created when registering an instance of the mobile app at run time)
 * Sender ID: identifies the Firebase project
 * API Key (also called the Web API key and the Server Key): used by the server application to connect to FCM
 * App ID: identifies the mobile client app
 * Registration Token (also called the Instance ID): identifies an instance of the mobile client app on a given device
+
+The google-services.json contains the sender ID (called project_number) and the App ID (called mobilesdk_app_id).
