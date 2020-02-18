@@ -74,12 +74,7 @@ and select INTERNET in the Required permissions list
     ```
 * Modify MainActivity.cs to add the following content:
     ```C#
-    using Android.App;
-    using Android.Content.PM;
-    using Android.Runtime;
-    using Android.Views;
-    using Android.Widget;
-    using Android.OS;
+    ...
 
     using Android.Gms.Common;
 
