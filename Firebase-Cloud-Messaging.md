@@ -160,6 +160,11 @@ and select INTERNET in the Required permissions list
     }
     ```
 
+Same code does not work in office: The registration token is null. Then I changed the setting in the emulator following
+* Ram Indani, [Run Android Emulator with proxy configurations](https://medium.com/@indaniram/run-android-emulator-with-proxy-configurations-6586ecb5461d)
+
+works for a while, then stopped working.
+
 ##### Enable Server App to Send Message
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
