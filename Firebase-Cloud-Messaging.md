@@ -30,7 +30,7 @@ and select INTERNET in the Required permissions list
 * Install the Xamarin.GooglePlayServices.Base Nuget package
 * Install the Xamarin.Firebase.Messaging Nuget package
 * Modify the Properties/AndroidManifest.xml to add the following under the application section:
-    `xml
+    ```xml
     <receiver
         android:name="com.google.firebase.iid.FirebaseInstanceIdInternalReceiver"
         android:exported="false" />
