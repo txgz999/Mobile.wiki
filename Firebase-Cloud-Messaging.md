@@ -170,6 +170,42 @@ Follow the following Google documents to enable web server to support FCM throug
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
 * [Add the Firebase Admin SDK to Your Server](https://firebase.google.com/docs/admin/setup#add-sdk)
 * [Build app server send requests](https://firebase.google.com/docs/cloud-messaging/send-message)
+* Sam Williams, [Xamarin Forms Push Notifications: a worked example with FCM on Android](http://www.codingwithsam.com/2019/03/11/xamarin-forms-push-notifications-a-worked-example-with-fcm-on-android/)
 
 The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
 * `Install-Package FirebaseAdmin -Version 1.9.2`
+* for my console application, I have added the following code
+    ```C#
+    static async Task Main(string[] args)
+    {
+        await SendNotification();
+    }
+
+    static async System.Threading.Tasks.Task SendNotification()
+    {
+        var path = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+        var configFile = Path.Combine(path, "txgz999-xf-firebase-adminsdk-p12ew-1cdce7f4bc.json");
+            
+        FirebaseApp.Create(new AppOptions()
+        {
+            Credential = GoogleCredential.FromFile(configFile),
+        });
+
+        var registrationToken = "XXXXXXXXXXXXX";
+
+        var message = new Message()
+        {
+            Data = new Dictionary<string, string>()
+            {
+                { "score", "850" },
+                { "time", "2:45" },
+            },
+            Token = registrationToken,
+        };
+
+        string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
+        Console.WriteLine("Successfully sent message: " + response);
+        Console.ReadKey();
+    }
+    ```
+It looks like the code works since I do get a message ID, but the message does not appear on my Android emulator.
