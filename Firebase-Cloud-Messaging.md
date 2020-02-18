@@ -6,8 +6,8 @@ Follow the following Microsoft document to set up FCM:
 
 In [Firebase Console](https://console.firebase.google.com/?pli=1)
 * Create a Firebase project (using Google account)
-* Register the Android app: select the Firebase project, and add the Android package name there (notice that multiple Android apps can be added to one Firebase project)
-* Download the generated google-services.json, we need to include it in the mobile client app project
+* Register the Android app: select the Firebase project, and add the Android package name there (multiple Android apps can be added to one Firebase project)
+* Download the generated config file: google-services.json, we need to include it in the mobile client app project
 
 ##### Credentials
 A few credentials are used by FCM:
