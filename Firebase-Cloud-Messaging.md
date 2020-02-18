@@ -22,6 +22,33 @@ The google-services.json contains the sender ID (in project_info/project_number)
 Follow the following Microsoft document to enable Xamarin.Android app to support FCM:
 * [FCM Notifications Walkthrough](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/remote-notifications-with-fcm?tabs=windows)
 
+Create the mobile client app project in VS2019 using the Mobile App (Xamarin Forms) project template. Select the Blank template and the Android Platform.
+
+In the Android-specific project
+* In the Android Manifest tab of the Propeties window, set the package name to the name registered in FCM
+and select INTERNET in the Required permissions list 
+* Install the Xamarin.GooglePlayServices.Base Nuget package
+* Install the Xamarin.Firebase.Messaging Nuget package
+* Modify the Properties/AndroidManifest.xml to add the following under the application section:
+    `xml
+    <receiver
+        android:name="com.google.firebase.iid.FirebaseInstanceIdInternalReceiver"
+        android:exported="false" />
+    <receiver
+        android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+        android:exported="true"
+        android:permission="com.google.android.c2dm.permission.SEND">
+      <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+        <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+        <category android:name="${applicationId}" />
+      </intent-filter>
+    </receiver>
+    ```
+* Add the google-services.json file (downloaded from FCM) and set its Build Action to GoogleServicesJson
+* Add a MyFirebaseIIDService.cs file with the following content
+* Modify MainActivity.cs to add the following content
+
 ##### Enable Server App to Send Message
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
