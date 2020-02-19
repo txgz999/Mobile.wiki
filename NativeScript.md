@@ -1,4 +1,11 @@
 ##### NativeScript
+```cmd
+npm install -g nativescript
+tns create MyApp
+cd MyApp
+tns preview
+``
+
 * `tns create foo` and then from prompt, choose Angular as style and "Hello World" as template; or enter directly `tns create foo --template tns-template-blank-ng`
 * `tns preview`
 
