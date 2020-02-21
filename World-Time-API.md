@@ -1,0 +1,96 @@
+Test using http://worldtimeapi.org/ web service
+
+##### Console Application Using .Net Core 3.1
+Need to install the Newtonsoft.Json Nuget package:
+```C#
+        static async Task Main(string[] args)
+        {
+            Console.WriteLine("Hello World!");
+            var list = await GetTimeZones();
+            foreach (var item in list) Console.WriteLine(item);
+            Console.ReadKey();
+        }
+
+        static async Task<List<string>> GetTimeZones()
+        {
+            using (HttpClient client = new HttpClient())
+            {
+                var data = await client.GetStringAsync("https://worldtimeapi.org/api/timezone");
+                return JsonConvert.DeserializeObject<List<string>>(data);
+            }
+        }
+```
+
+##### NativeScript Angular
+
+1) shared/timezone/timezone.service.ts
+```typescript
+import { Injectable } from "@angular/core";
+import { HttpClient, HttpHeaders, HttpResponse } from "@angular/common/http";
+import { Observable, throwError } from "rxjs";
+import { catchError, map, tap } from "rxjs/operators";
+
+@Injectable()
+export class TimezoneService {
+    baseUrl = "https://worldtimeapi.org/api/timezone";
+
+    constructor(private http: HttpClient) { }
+
+    load() {
+        return this.http.get(this.baseUrl).pipe(
+            map((data: []) => {
+                return data;
+            }),
+            catchError(this.handleErrors)
+        );
+    }
+
+    handleErrors(error: Response) {
+        console.log(JSON.stringify(error));
+        return throwError(error);
+    }
+}
+```
+
+2) timezones/timezones.component.ts
+```typescript
+import { Component, OnInit } from "@angular/core";
+
+import { TimezoneService } from "../shared/timezone/timezone.service";
+
+
+@Component({
+	selector: "Timezones",
+	moduleId: module.id,
+	templateUrl: "./timezones.component.html",
+	styleUrls: ['./timezones.component.css'],
+	providers: [TimezoneService]
+})
+export class TimezonesComponent implements OnInit {
+
+	constructor(private timezoneService: TimezoneService) { }
+	timezones: [];
+
+	ngOnInit(): void {
+		this.timezoneService.load()
+			.subscribe((timezones: []) => {
+				this.timezones = timezones;
+			});
+	}
+}
+```
+
+3) timezones/timezones.component.html
+```html
+<ActionBar title="Timezones" class="action-bar">
+</ActionBar>
+
+<ScrollView>
+    <RadListView [items]="timezones">
+        <ng-template let-item="item">
+            <Label [text]="item" class="p-15"></Label>
+        </ng-template>
+    </RadListView>
+</ScrollView>
+```
+
