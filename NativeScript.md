@@ -29,9 +29,9 @@ The biggest benefit of using this technology to us, I believe, is we can easily 
 The scanning of the QR Code on the nativescript playground works for me on both my home machine and office machine. But when I use nativescript locally via tns preview, the QE code only works on my home machine. I notice the QR code generated in my home from tns preview is quite simply, and after scanning opens nativescript preview app via safari, but the QR code generated in office is much more complex and after scannign opens the preview app directly (but the app is not really loaded).
 
 Using online decoding of the QR code at https://blog.qr4.nl/Online-QR-Code-Decoder.aspx, I realized that the QR code generated at home looks like
-    https://play.nativescript.org/s/t9aoku1
+>    https://play.nativescript.org/s/t9aoku1
 but the one from office looks like
-    nsplay://boot?instanceId=__cJPL85k&pKey=pub-c-d7893276-cc78-4d18-8ab0-becba06e43de&sKey=sub-c-3dad1ebe-aaa3-11e8-8027-363023237e0b&template=play-ng&hmr=1
+>    nsplay://boot?instanceId=__cJPL85k&pKey=pub-c-d7893276-cc78-4d18-8ab0-becba06e43de&sKey=sub-c-3dad1ebe-aaa3-11e8-8027-363023237e0b&template=play-ng&hmr=1
 
 Found some information about tns preview in https://nstudio.io/blog/tns-preview
 
