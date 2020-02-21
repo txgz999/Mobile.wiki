@@ -16,9 +16,7 @@ We still need to do the following package in order to use commands like `ng g co
 * `npm i -D @angular/cli`
 * `npm i -D @nativescript/schematics`
 
-For details, see https://docs.nativescript.org/angular/tooling/angular-cli.
-
-Otherwise we would have the following error when execute `ng g component`
+For details, see https://docs.nativescript.org/angular/tooling/angular-cli. Otherwise we would have the following error when execute `ng g component`
 > An unhandled exception occurred: Cannot find module '@schematics/angular/utility/parse-name'
 
 > On Windows and Linux systems you can only use the tns command to develop Android apps. This is because the NativeScript CLI uses Xcode to build iOS apps, which is only available on macOS.
