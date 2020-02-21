@@ -12,8 +12,7 @@ tns preview
 Or
 * `ng new --collection=@nativescript/schematics foo --shared`
 
-It seems that we still need to do the following in order to use commands like `ng g component`
-* `npm i -D @angular/cli`
+It seems that we still need to do the following package in order to use commands like `ng g component`
 * `npm i -D @nativescript/schematics`
 
 Otherwise we would have the following error when execute `ng g component`
