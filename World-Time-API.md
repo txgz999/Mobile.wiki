@@ -55,9 +55,7 @@ export class TimezoneService {
 2) timezones/timezones.component.ts
 ```typescript
 import { Component, OnInit } from "@angular/core";
-
 import { TimezoneService } from "../shared/timezone/timezone.service";
-
 
 @Component({
 	selector: "Timezones",
