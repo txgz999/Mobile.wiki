@@ -21,6 +21,43 @@ Need to install the Newtonsoft.Json Nuget package:
         }
 ```
 
+##### Xamarin Forms
+
+1) MainPage.xaml.cs
+```C#
+        public MainPage()
+        {
+            InitializeComponent();
+            GetTimeZones();
+        }
+
+        async void GetTimeZones()
+        {
+            using (HttpClient client = new HttpClient())
+            {
+                var data = await client.GetStringAsync("https://worldtimeapi.org/api/timezone");
+                MyListView.ItemsSource = JsonConvert.DeserializeObject<List<string>>(data);
+            }
+        }
+```
+
+2) MainPage.xaml
+```xml
+    <StackLayout>
+        <ListView x:Name="MyListView">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Label Text="{Binding}"></Label>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            </ListView>
+    </StackLayout>
+```
+
+But I do not know how to bind property to to `ItemSource` instead of setting it directly in code, when the data comes as the result of an async call.
+
 ##### NativeScript Angular
 
 1) shared/timezone/timezone.service.ts
