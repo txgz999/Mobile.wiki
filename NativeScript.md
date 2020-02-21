@@ -12,8 +12,11 @@ tns preview
 Or
 * `ng new --collection=@nativescript/schematics foo --shared`
 
-It seems that we still need to do the following package in order to use commands like `ng g component`
+We still need to do the following package in order to use commands like `ng g component`
+* `npm i -D @angular/cli`
 * `npm i -D @nativescript/schematics`
+
+For details, see https://docs.nativescript.org/angular/tooling/angular-cli.
 
 Otherwise we would have the following error when execute `ng g component`
 > An unhandled exception occurred: Cannot find module '@schematics/angular/utility/parse-name'
@@ -26,5 +29,4 @@ Resources
 * https://docs.nativescript.org/angular/code-sharing/creating-a-new-project
 * https://play.nativescript.org
 * https://docs.nativescript.org/ns-framework-modules/http
-
 
