@@ -22,6 +22,7 @@ Need to install the Newtonsoft.Json Nuget package:
 ```
 
 ##### Xamarin Forms
+Need to install the Newtonsoft.Json Nuget package:
 
 1) MainPage.xaml.cs
 ```C#
@@ -43,20 +44,43 @@ Need to install the Newtonsoft.Json Nuget package:
 
 2) MainPage.xaml
 ```xml
-    <StackLayout>
-        <ListView x:Name="MyListView">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <ViewCell>
-                        <Label Text="{Binding}"></Label>
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-            </ListView>
-    </StackLayout>
+    <ListView x:Name="MyListView"></ListView>
 ```
 
-But I do not know how to bind property to to `ItemSource` instead of setting it directly in code, when the data comes as the result of an async call.
+Instead of setting the `ItemsSource` value in code, we can also set it through data binding.
+
+1) MainPage.xaml.cs
+```C#
+        public ObservableCollection<string> Timezones;
+        
+        public MainPage()
+        {
+            InitializeComponent();
+            Timezones = new ObservableCollection<string>();
+            BindingContext = Timezones;
+            GetTimeZones();
+        }
+
+        async void GetTimeZones()
+        {
+            using (HttpClient client = new HttpClient())
+            {
+                var data = await client.GetStringAsync("https://worldtimeapi.org/api/timezone");
+                var list = JsonConvert.DeserializeObject<List<string>>(data);
+                foreach (var item in list)
+                {
+                    Timezones.Add(item);
+                }
+            }
+        }
+```
+
+2) MainPage.xaml
+```xml
+    <ListView ItemsSource="{Binding}"></ListView>
+```
+
+I tried to have the data source as a list of strings, but that did not work and the screen is empty. The key is to use `ObservableCollection`, see the explanation in https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/listview/data-and-databinding. We need to do that when the source is loaded asynchronously.
 
 ##### NativeScript Angular
 
@@ -128,4 +152,3 @@ export class TimezonesComponent implements OnInit {
     </RadListView>
 </ScrollView>
 ```
-
