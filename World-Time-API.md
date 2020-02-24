@@ -82,16 +82,17 @@ Instead of setting the `ItemsSource` value in code, we can also set it through d
 
 I tried to have the data source as a list of strings, but that did not work and the screen is empty. The key is to use `ObservableCollection`, see the explanation in https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/listview/data-and-databinding. We need to do that when the source is loaded asynchronously.
 
-When running the app in the Android emulator in office, I have to specify the proxy server address, something like
+When running the app in the Android emulator in office, I have to specify the proxy server address and user account, something like
 ```C#
+ICredentials credentials = new NetworkCredential("myinternetusername", "myinternetpassword");
 var handler = new HttpClientHandler
 {
-    Proxy = new WebProxy("http://myproxy.mycompany.com:8080")
+    Proxy = new WebProxy("http://myproxy.mycompany.com:8080", false, new string[] { }, credentials)
 };
 using (HttpClient client = new HttpClient(handler))
 {
 ```
-Fore details, see https://medium.com/@anna.domashych/httpclient-and-proxy-76835c784eab.
+Fore details, see https://medium.com/@anna.domashych/httpclient-and-proxy-76835c784eab as well as https://stackoverflow.com/questions/42899353/proxy-credntials-for-httpclient-in-xamarin-android.
 > Out of the box the System.Net.Http.HttpClient does not respect the system’s proxy setup
 
 ##### NativeScript Angular
