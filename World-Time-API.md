@@ -95,6 +95,8 @@ using (HttpClient client = new HttpClient(handler))
 Fore details, see https://medium.com/@anna.domashych/httpclient-and-proxy-76835c784eab as well as https://stackoverflow.com/questions/42899353/proxy-credntials-for-httpclient-in-xamarin-android.
 > Out of the box the System.Net.Http.HttpClient does not respect the system’s proxy setup
 
+We can also set the proxy info inside the Android emulator: Settings -> Network & internet -> Mobile network -> Advanced -> Access Point Names. Click the + sign, then add an APN (say the APN name is OfficeNetwork), then from top-right corner of the vertical three dots sign, click Save.  Then make the newly added APN as the default one.
+
 ##### NativeScript Angular
 
 1) shared/timezone/timezone.service.ts
