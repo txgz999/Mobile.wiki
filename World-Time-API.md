@@ -92,6 +92,7 @@ using (HttpClient client = new HttpClient(handler))
 {
 ```
 Fore details, see https://medium.com/@anna.domashych/httpclient-and-proxy-76835c784eab
+> Out of the box the System.Net.Http.HttpClient does not respect the system’s proxy setup
 
 ##### NativeScript Angular
 
