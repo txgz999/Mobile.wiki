@@ -91,7 +91,7 @@ var handler = new HttpClientHandler
 using (HttpClient client = new HttpClient(handler))
 {
 ```
-Fore details, see https://medium.com/@anna.domashych/httpclient-and-proxy-76835c784eab
+Fore details, see https://medium.com/@anna.domashych/httpclient-and-proxy-76835c784eab.
 > Out of the box the System.Net.Http.HttpClient does not respect the system’s proxy setup
 
 ##### NativeScript Angular
@@ -164,3 +164,5 @@ export class TimezonesComponent implements OnInit {
     </RadListView>
 </ScrollView>
 ```
+
+Similar to Xamarin Forms, I need to set proxy server in office machine using `tns proxy set`. For details, see https://docs.nativescript.org/tooling/docs-cli/general/proxy-set.
