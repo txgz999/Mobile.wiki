@@ -8,4 +8,4 @@ It seems that we cannot deploy the app to an iPhone device, unless spending $99 
 It seems that we cannot run iOS simulator on Windows, which means if we develop Xamarin for iOS, we need to have a paired mac machine, so run the app remotely on the iOS simulator on that Mac machine.
 
 What is the difference between simulate and emulate?
-> The iOS simulators mimic iOS and run the required application inside it, by sitting on top of the computer's Operating System. ... Simulators unlike emulators, do not mimic hardware. Thus one cannot investigate certain functionalities like battery usage, cellular interrupts, etc. while using simulators for testing.Jun 20, 2019
+> The iOS simulators mimic iOS and run the required application inside it, by sitting on top of the computer's Operating System. ... Simulators unlike emulators, do not mimic hardware. Thus one cannot investigate certain functionalities like battery usage, cellular interrupts, etc. while using simulators for testing.
