@@ -26,3 +26,7 @@ Platform Notification System (PNS) and push handle
 > The FCM software in Play services keeps a persistent socket connection open to its backend under normal circumstances. If it gets connection is dropped, it has logic to reestablish the connection without taxing the battery too much.
 
 > newer versions of Android allows a JobScheduler to check repeatedly for push messages from the Firebase server and if there is one, the device notifies the corresponding application and the application then generates the push notification.
+
+##### How to keep apps running in the Background?
+https://support.google.com/pixelphone/thread/6068458?hl=en
+> You can allow a certain app to run in the background by going to Settings > Apps & notifications > Advanced > Special app access > Battery optimization. This will initially show you the apps which are Not Optimized - that is, the ones that can run in the background even while the phone is sleeping. Tap the blue bar at the top of the screen and switch the view to All apps, then scroll down to the app you'd like to exclude (Fitbit, in this case), tap it, set it to Don't optimize, and then tap Done.
