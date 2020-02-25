@@ -2,6 +2,7 @@
 
 To make an app to contain multiple pages and support navigation among these pages:
 
+##### Navigation
 * in App.xaml.cs, change
 ```C#
 MainPage = new MainPage();
@@ -38,6 +39,7 @@ public async void OnTapped(object sender, EventArgs args)
 }
 ```
 
+##### Asynchronous loading in data binding
 To data binding to support async loading of data, we need to let the view model class to implement `INotifyPropertyChanged`, and use `ObservableCollection` for collection.
  ```C#
 public class TimeZoneDetail: INotifyPropertyChanged
