@@ -1,7 +1,7 @@
 ##### Local Build
 First of all, tns can recognize the Android emulator installed from Visual Studio 2019, as long as it is running `tns device android`, notice that don’t use `tns device` which would prompt to install iTunes.
 
-I tried to make `tns run android —emulator` to work.
+I tried to make `tns run android —-emulator` to work.
 * first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio. I have problem to change environmental variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME=`
 * then it complained missing javac and JAVA_HOME. 
 
