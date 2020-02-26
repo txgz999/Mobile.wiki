@@ -9,6 +9,8 @@ I tried to make `tns run android —-emulator` to work. The document https://doc
   * then I downloaded and installed the gradle, which tns tried to install, directly. Also set GRADLE_HOME and add it’s bin folder to PATH. Still tns tried to download it and failed
 * now `tns doctor` indicates all requirements are met. I also met the steps described in on internet. I am out of ideas.
 
+* [NativeScript Advanced Setup: macOS](https://docs.nativescript.org/start/ns-setup-os-x)
+
 ##### NativeScript
 ```cmd
 npm install -g nativescript
