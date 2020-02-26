@@ -5,6 +5,9 @@ I tried to make `tns run android —-emulator` to work.
 * first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio. I have problem to change environmental variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME=`
 * then it complained missing javac and JAVA_HOME. So I installed Java SDK, my machine already has a jre (Java runtime) but that is not enough. I downloaded the SDK as a zip file, unzip it then set JAVA_HOME
 * then it tried to download gradle from internet and have a connection timeout error.
+  * since the error comes from Java, I tried to add proxy setting in Java Control Panel, but there is no place there to enter username and password, and that did not work. Then I tried to run `set https_proxy` in cmd right before running `tns`, still did not work
+  * then I downloaded and installed the gradle, which tns tried to install, directly. Also set GRADLE_HOME and add it’s bin folder to PATH. Still tns tried to download it and failed
+* now `tns doctor` indicates all requirements are met. I also met the steps described in on internet. I am out of ideas.
 
 ##### NativeScript
 ```cmd
