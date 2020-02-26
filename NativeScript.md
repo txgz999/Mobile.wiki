@@ -12,7 +12,8 @@ I tried to make `tns run android —-emulator` to work. The document https://doc
     * that file also contains the path to the gradle zip file, I followed the suggestion in https://discourse.nativescript.org/t/tns-run-android-does-not-work-without-internet/2596/8, to have `distributionUrl=http\://localhost/gradle-5.4.1-all.zip` and downloaded that zip file and put in C:\inetpub\wwwroot folder. now the gradle download works and subsequent call of `tns run android` in this project would not trigger it again
 * then I got an error "General error during semantic analysis: Unsupported class file major version 57
 Could not compile setting file settings.gradle". Found the reason in https://github.com/exercism/support/issues/73, which is the jdk I installed, version 13.0.2, is too new to gradle, I changed to jdk 12.0.2
-* then I got error "Could not resolve all artifacts for configuration ':classpath'"
+* then I got error "Could not resolve all artifacts for configuration ':classpath'", in detail, it is regarding the classpath set in platform/android/build.grade: could not resolve com.android.tools.build:gradle:3.5.1 and org.jetbrains.kotlin:kotlin-gradle-plugin:1.3.41. The internal error is Could not GET
+https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/3.5.1/gradle-3.5.1.pom and https://dl.google.com/dl/android/maven2//org/jetbrains/kotlin/kotlin-gradle-plugin-1.3.41.pom, probably still a proxy issue
 * now `tns doctor` indicates all requirements are met
 
 * [NativeScript Advanced Setup: macOS](https://docs.nativescript.org/start/ns-setup-os-x)
