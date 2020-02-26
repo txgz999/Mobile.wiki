@@ -4,12 +4,19 @@ First of all, tns can recognize the Android emulator installed from Visual Studi
 I tried to make `tns run android —-emulator` to work. The document https://docs.nativescript.org/start/ns-setup-win shows the requirements for the machine for local build.
 * first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio. I have problem to change environmental variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME=`
 * then it complained missing javac and JAVA_HOME. So I installed Java SDK, my machine already has a jre (Java runtime) but that is not enough. I downloaded the SDK as a zip file, unzip it then set JAVA_HOME
-* then it tried to download gradle from internet and have a connection timeout error.
+* then it tried to download gradle from internet, https://services.gradle.org/distributions/gradle-5.4.1-all.zip to be exact, and got a connection timeout error.
   * since the error comes from Java, I tried to add proxy setting in Java Control Panel, but there is no place there to enter username and password, and that did not work. Then I tried to run `set https_proxy` in cmd right before running `tns`, still did not work
   * then I downloaded and installed the gradle, which tns tried to install, directly. Also set GRADLE_HOME and add it’s bin folder to PATH. Still tns tried to download it and failed
-* now `tns doctor` indicates all requirements are met. I also met the steps described in on internet. I am out of ideas.
+  * I finally find the place that set proxy for gradle: it is platforms\android\gradle\wrapper\gradle-wrapper.properties of the nativescript project file (don't confuse it with the one installed in the global npm node module folder).
+    * then I follow the suggestion in https://docs.gradle.org/current/userguide/build_environment.html#sec:accessing_the_web_via_a_proxy and https://issues.gradle.org/browse/GRADLE-1679?_ga=2.234142302.1914099571.1582733906-333658706.1582733906 to add values for `systemProp.http.proxyHost` et al, still not working  
+    * that file also contains the path to the gradle zip file, I followed the suggestion in https://discourse.nativescript.org/t/tns-run-android-does-not-work-without-internet/2596/8, to have `distributionUrl=http\://localhost/gradle-5.4.1-all.zip` and downloaded that zip file and put in C:\inetpub\wwwroot folder. now the gradle download works and subsequent call of `tns run android` in this project would not trigger it again
+* then I got an error "General error during semantic analysis: Unsupported class file major version 57
+Could not compile setting file settings.gradle". Found the reason in https://github.com/exercism/support/issues/73, which is the jdk I installed, version 13.0.2, is too new to gradle, I changed to jdk 12.0.2
+* then I got error "Could not resolve all artifacts for configuration ':classpath'"
+* now `tns doctor` indicates all requirements are met
 
 * [NativeScript Advanced Setup: macOS](https://docs.nativescript.org/start/ns-setup-os-x)
+* [The Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html)
 
 ##### NativeScript
 ```cmd
