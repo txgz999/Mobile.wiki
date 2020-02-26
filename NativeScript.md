@@ -1,3 +1,8 @@
+##### Local Build
+First of all, tns can recognize the Android emulators installed from Visual Studio 2019, as long as it is running `tns device android`, notice don’t use `tns device` which would prompt to install iTunes.
+
+
+
 ##### NativeScript
 ```cmd
 npm install -g nativescript
