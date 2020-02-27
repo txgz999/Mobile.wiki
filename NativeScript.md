@@ -14,7 +14,20 @@ I tried to make `tns run android —-emulator` to work. The document https://doc
 Could not compile setting file settings.gradle". Found the reason in https://github.com/exercism/support/issues/73, which is the jdk I installed, version 13.0.2, is too new to gradle, I changed to jdk 12.0.2
 * then I got error "Could not resolve all artifacts for configuration ':classpath'", in detail, it is regarding the classpath set in platform/android/build.grade: could not resolve com.android.tools.build:gradle:3.5.1 and org.jetbrains.kotlin:kotlin-gradle-plugin:1.3.41. The internal error is Could not GET
 https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/3.5.1/gradle-3.5.1.pom and https://dl.google.com/dl/android/maven2//org/jetbrains/kotlin/kotlin-gradle-plugin-1.3.41.pom, probably still a proxy issue
-  * I may need to add proxy info to both the local and the global gradle-wrapper.properties files
+* finally I find the right place to add proxy setting for gradle, tanks to https://docs.kony.com/konylibrary/visualizer/visualizer_user_guide/Content/SUG_Android.htm. It is in C:\Users\<myuseruname>\.gradle\gradle.properties. I create this file with the following content:  
+  ```cmd
+  org.gradle.daemon=true
+  org.gradle.parallel=true
+  systemProp.http.proxyHost=myproxyservername
+  systemProp.http.proxyPort=myproxyserverport
+  systemProp.http.proxyUser=myproxyserverusername
+  systemProp.http.proxyPassword=myproxyserverpassword
+  systemProp.https.proxyHost=myproxyservername
+  systemProp.https.proxyPort=myproxyserverport
+  systemProp.https.proxyUser=myproxyserverusername
+  systemProp.https.proxyPassword=myproxyserverpassword
+  ```
+  Finally my `tns run android --emulator` succeeds and the app runs on the emulator. I believe the proxy setting added to gradle-wrapper.properties are useless
 * now `tns doctor` indicates all requirements are met
 
 * [NativeScript Advanced Setup: macOS](https://docs.nativescript.org/start/ns-setup-os-x)
@@ -48,7 +61,7 @@ That playground is like an IDE where you can add/delete your own files (instead 
 
 The biggest benefit of using this technology to us, I believe, is we can easily have a web version and a mobile version of the same app, take a look at https://docs.nativescript.org/angular/code-sharing/intro.
 
-The scanning of the QR Code on the nativescript playground works for me on both my home machine and office machine. But when I use nativescript locally via tns preview, the QE code only works on my home machine. I notice the QR code generated in my home from tns preview is quite simply, and after scanning opens nativescript preview app via safari, but the QR code generated in office is much more complex and after scannign opens the preview app directly (but the app is not really loaded).
+The scanning of the QR Code on the nativescript playground works for me on both my home machine and office machine. But when I use nativescript locally via tns preview, the QE code only works on my home machine. I notice the QR code generated in my home from tns preview is quite simply, and after scanning opens nativescript preview app via safari, but the QR code generated in office is much more complex and after scaning opens the preview app directly (but the app is not really loaded).
 
 Using online decoding of the QR code at https://blog.qr4.nl/Online-QR-Code-Decoder.aspx, I realized that the QR code generated at home looks like
 >    https://play.nativescript.org/s/t9aoku1
@@ -61,7 +74,7 @@ Found some information about tns preview in https://nstudio.io/blog/tns-preview
 
 > The preview app has some glaring limitations, however some of them can be worked around. The first is that you must have working internet as the link between the CLI to the preview app on the device is via cloud servers. Your app is transmitted via the internet to your device; and the device creates another channel that is transmitted back to the CLI the console so you can see any errors that occurred. 
 
-I then tried `tns proxy set`. After doing that, the generated QR code looks simpler and contains similar content as I got from home, but the app still does not run on preview app, I suspect  the local tns has problem to push app to the cloud server.
+I then tried `tns proxy set`. After doing that, the generated QR code looks simpler and contains similar content as I got from home, but the app still does not run on preview app, I suspect the local tns has problem to push app to the cloud server.
 
  
 Resources
