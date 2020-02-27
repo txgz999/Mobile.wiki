@@ -14,6 +14,7 @@ I tried to make `tns run android —-emulator` to work. The document https://doc
 Could not compile setting file settings.gradle". Found the reason in https://github.com/exercism/support/issues/73, which is the jdk I installed, version 13.0.2, is too new to gradle, I changed to jdk 12.0.2
 * then I got error "Could not resolve all artifacts for configuration ':classpath'", in detail, it is regarding the classpath set in platform/android/build.grade: could not resolve com.android.tools.build:gradle:3.5.1 and org.jetbrains.kotlin:kotlin-gradle-plugin:1.3.41. The internal error is Could not GET
 https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/3.5.1/gradle-3.5.1.pom and https://dl.google.com/dl/android/maven2//org/jetbrains/kotlin/kotlin-gradle-plugin-1.3.41.pom, probably still a proxy issue
+  * I may need to add proxy info to both the local and the global gradle-wrapper.properties files
 * now `tns doctor` indicates all requirements are met
 
 * [NativeScript Advanced Setup: macOS](https://docs.nativescript.org/start/ns-setup-os-x)
