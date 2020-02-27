@@ -1,1 +1,2 @@
-Welcome to the Misc wiki!
+##### Kotlin
+* https://blog.teamtreehouse.com/learn-kotlin-java
