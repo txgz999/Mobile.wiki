@@ -209,5 +209,5 @@ It looks like the code works since I do get a message ID, but the message does n
 
 ##### Proxy Setting
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
-!(https://i.stack.imgur.com/MyZ1e.jpg)
+![](https://i.stack.imgur.com/MyZ1e.jpg)
 There is not need to do any setting change inside the emulator phone.
