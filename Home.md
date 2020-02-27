@@ -1,2 +1,3 @@
 ##### Kotlin
 * https://blog.teamtreehouse.com/learn-kotlin-java
+* https://www.computer.org/publications/tech-news/trends/programming-languages-you-should-learn-in-2020 (Kotlin is #2 in the list)
