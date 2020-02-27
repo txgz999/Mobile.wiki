@@ -1,0 +1,2 @@
+* test fun client in android studio, following [Set up a Firebase Cloud Messaging client app on Android](https://firebase.google.com/docs/cloud-messaging/android/client)
+* if works, write a Xamarin forms fcm client in vsmac
