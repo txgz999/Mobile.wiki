@@ -162,11 +162,6 @@ and select INTERNET in the Required permissions list
     }
     ```
 
-Same code does not work in office: The registration token is null. Then I changed the setting in the emulator following
-* Ram Indani, [Run Android Emulator with proxy configurations](https://medium.com/@indaniram/run-android-emulator-with-proxy-configurations-6586ecb5461d)
-
-Now it seems to work in the way that `OnTokenRefresh` will be called sometime, after that we will be able to get the registration token from `OnCreate`.
-
 ##### Enable Server App to Send Message
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
@@ -211,3 +206,8 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
     }
     ```
 It looks like the code works since I do get a message ID, but the message does not appear on my Android emulator.
+
+##### Proxy Setting
+My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
+!(https://i.stack.imgur.com/MyZ1e.jpg)
+There is not need to do any setting change inside the emulator phone.
