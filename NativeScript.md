@@ -1,8 +1,49 @@
+##### Local Build Summary
+* Install Android SDK and set the ANDROID_HOME environment variable. Since I already have it installed from Visual Studio 2019, I simply need to set ANDROID_HOME ( do that from cmd because the change in control panel is not saved) 
+``` cmd
+setx ANDROID_HOME="C:\Program Files (x86)\Android\android-sdk"
+```
+* download JDK 12 (jdk-12.0.2_windows-x64_bin.zip) from oracle web site, unzip it to a folder, then set JAVA_HOME to point to it
+``` cmd
+setx JAVA_HOME="C:\Program Files (x86)\Java\jdk-12.0.2"
+```
+* add proxy info to the gradle wrapper setting in C:\Users\mynetworkusername\AppData\Roaming\npm\node_modules\nativescript\vendor\gradle-plugin\gradle\wrapper\gradle-wrapper.properties:
+```
+systemProp.http.proxyHost=myproxyservername
+systemProp.http.proxyPort=myproxyserverport
+systemProp.http.proxyUser=myproxyserverusername
+systemProp.http.proxyPassword=myproxyserverpassword
+systemProp.https.proxyHost=myproxyservername
+systemProp.https.proxyPort=myproxyserverport
+systemProp.https.proxyUser=myproxyserverusername
+systemProp.https.proxyPassword=myproxyserverpassword
+```
+* add proxy info to the gradle setting in C:\Users\mynetworkusername\.gradle\gradle.properties (create one if not existing):
+```
+org.gradle.daemon=true
+org.gradle.parallel=true
+systemProp.http.proxyHost=myproxyservername
+systemProp.http.proxyPort=myproxyserverport
+systemProp.http.proxyUser=myproxyserverusername
+systemProp.http.proxyPassword=myproxyserverpassword
+systemProp.https.proxyHost=myproxyservername
+systemProp.https.proxyPort=myproxyserverport
+systemProp.https.proxyUser=myproxyserverusername
+systemProp.https.proxyPassword=myproxyserverpassword
+```
+
+Now I can create a nativescript project and run it in emulator as follows:
+* `tns create myprojectname --ng`
+* `cd myprojectname`
+* run an Android emulator
+* `tns run android --emulator`
+The last command uses webpack to watch the source code change. So we can open the project in VS Code, develop there, and the emulator refreshes whenever we save code. 
+
 ##### Local Build
 First of all, tns can recognize the Android emulator installed from Visual Studio 2019 using `tns device android` as long as it is running. Notice that don’t use `tns device` which would prompt to install iTunes.
 
 I tried to make `tns run android —-emulator` to work. The document https://docs.nativescript.org/start/ns-setup-win shows the requirements for the machine for local build.
-* first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio. I have problem to change environmental variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME=`
+* first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio, which is C:\Program Files (x86)\Android\android-sdk on my machine. I have problem to change environment variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME=`
 * then it complained missing javac and JAVA_HOME. So I installed Java SDK, my machine already has a jre (Java runtime) but that is not enough. I downloaded the SDK as a zip file, unzip it then set JAVA_HOME
 * then it tried to download gradle from internet, https://services.gradle.org/distributions/gradle-5.4.1-all.zip to be exact, and got a connection timeout error.
   * since the error comes from Java, I tried to add proxy setting in Java Control Panel, but there is no place there to enter username and password, and that did not work. Then I tried to run `set https_proxy` in cmd right before running `tns`, still did not work
@@ -14,7 +55,7 @@ I tried to make `tns run android —-emulator` to work. The document https://doc
 Could not compile setting file settings.gradle". Found the reason in https://github.com/exercism/support/issues/73, which is the jdk I installed, version 13.0.2, is too new to gradle, I changed to jdk 12.0.2
 * then I got error "Could not resolve all artifacts for configuration ':classpath'", in detail, it is regarding the classpath set in platform/android/build.grade: could not resolve com.android.tools.build:gradle:3.5.1 and org.jetbrains.kotlin:kotlin-gradle-plugin:1.3.41. The internal error is Could not GET
 https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/3.5.1/gradle-3.5.1.pom and https://dl.google.com/dl/android/maven2//org/jetbrains/kotlin/kotlin-gradle-plugin-1.3.41.pom, probably still a proxy issue
-* finally I find the right place to add proxy setting for gradle, tanks to https://docs.kony.com/konylibrary/visualizer/visualizer_user_guide/Content/SUG_Android.htm. It is in C:\Users\myusername\\.gradle\gradle.properties. I create this file with the following content:  
+* finally I find the right place to add proxy setting for gradle, tanks to https://docs.kony.com/konylibrary/visualizer/visualizer_user_guide/Content/SUG_Android.htm. It is in C:\Users\mynetworkusername\\.gradle\gradle.properties. I create this file with the following content:  
   ```cmd
   org.gradle.daemon=true
   org.gradle.parallel=true
