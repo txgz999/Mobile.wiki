@@ -1,11 +1,11 @@
 ##### Local Build Summary
 * Install Android SDK and set the ANDROID_HOME environment variable. Since I already have it installed from Visual Studio 2019, I simply need to set ANDROID_HOME ( do that from cmd because the change in control panel is not saved) 
 ``` cmd
-setx ANDROID_HOME="C:\Program Files (x86)\Android\android-sdk"
+setx ANDROID_HOME "C:\Program Files (x86)\Android\android-sdk"
 ```
 * download JDK 12 (jdk-12.0.2_windows-x64_bin.zip) from oracle web site, unzip it to a folder, then set JAVA_HOME to point to it. Notice that don't use jdk 13 since it is currently not compatible to gradle
 ``` cmd
-setx JAVA_HOME="C:\Program Files (x86)\Java\jdk-12.0.2"
+setx JAVA_HOME "C:\Program Files (x86)\Java\jdk-12.0.2"
 ```
 * add proxy info to the gradle wrapper setting in C:\Users\mynetworkusername\AppData\Roaming\npm\node_modules\nativescript\vendor\gradle-plugin\gradle\wrapper\gradle-wrapper.properties:
 ```
@@ -44,7 +44,7 @@ The last command uses webpack to watch the source code change. So we can open th
 First of all, tns can recognize the Android emulator installed from Visual Studio 2019 using `tns device android` as long as it is running. Notice that don’t use `tns device` which would prompt to install iTunes.
 
 I tried to make `tns run android —-emulator` to work. The document https://docs.nativescript.org/start/ns-setup-win shows the requirements for the machine for local build.
-* first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio, which is C:\Program Files (x86)\Android\android-sdk on my machine. I have problem to change environment variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME=`
+* first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio, which is C:\Program Files (x86)\Android\android-sdk on my machine. I have problem to change environment variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME`
 * then it complained missing javac and JAVA_HOME. So I installed Java SDK, my machine already has a jre (Java runtime) but that is not enough. I downloaded the SDK as a zip file, unzip it then set JAVA_HOME
 * then it tried to download gradle from internet, https://services.gradle.org/distributions/gradle-5.4.1-all.zip to be exact, and got a connection timeout error.
   * since the error comes from Java, I tried to add proxy setting in Java Control Panel, but there is no place there to enter username and password, and that did not work. Then I tried to run `set https_proxy` in cmd right before running `tns`, still did not work
