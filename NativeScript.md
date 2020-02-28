@@ -3,7 +3,7 @@
 ``` cmd
 setx ANDROID_HOME="C:\Program Files (x86)\Android\android-sdk"
 ```
-* download JDK 12 (jdk-12.0.2_windows-x64_bin.zip) from oracle web site, unzip it to a folder, then set JAVA_HOME to point to it
+* download JDK 12 (jdk-12.0.2_windows-x64_bin.zip) from oracle web site, unzip it to a folder, then set JAVA_HOME to point to it. Notice that don't use jdk 13 since it is currently not compatible to gradle
 ``` cmd
 setx JAVA_HOME="C:\Program Files (x86)\Java\jdk-12.0.2"
 ```
