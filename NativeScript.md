@@ -80,18 +80,17 @@ https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/3.5.1/gra
 ##### NativeScript
 ```cmd
 npm install -g nativescript
-tns create MyApp
+tns create MyApp --ng
 cd MyApp
 tns preview
 ```
-
+Or 
 * `tns create foo` and then from prompt, choose Angular as style and "Hello World" as template; or enter directly `tns create foo --template tns-template-blank-ng`
-* `tns preview`
 
 Or
 * `ng new --collection=@nativescript/schematics foo --shared`
 
-We still need to do the following package in order to use commands like `ng g component`
+We still need to do the following in order to use commands like `ng g component`
 * `npm i -D @angular/cli`
 * `npm i -D @nativescript/schematics`
 
