@@ -37,6 +37,7 @@ Now I can create a nativescript project and run it in emulator as follows:
 * `cd myprojectname`
 * run an Android emulator
 * `tns run android --emulator`
+
 The last command uses webpack to watch the source code change. So we can open the project in VS Code, develop there, and the emulator refreshes whenever we save code. 
 
 ##### Local Build
