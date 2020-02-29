@@ -31,8 +31,7 @@ In the Android-specific project
 and select INTERNET in the Required permissions list 
 * Install the Xamarin.GooglePlayServices.Base Nuget package
 * Install the Xamarin.Firebase.Messaging Nuget package
-* Close the solution and then reload it
-* Add the google-services.json file (downloaded from FCM) and set its Build Action to GoogleServicesJson
+* Add the google-services.json file (downloaded from FCM) to project and set its Build Action to GoogleServicesJson (If not found in list, close the solution and then reopen it)
 * Modify the Properties/AndroidManifest.xml to add the following under the application section:
     ```xml
     <receiver
