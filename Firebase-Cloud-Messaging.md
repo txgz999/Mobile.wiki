@@ -27,11 +27,10 @@ Follow the following Microsoft document to enable Xamarin.Android app to support
 Create the mobile client app project in VS2019 using the Mobile App (Xamarin Forms) project template. Select the Blank template and the Android Platform.
 
 In the Android-specific project
-* In the Android Manifest tab of the Propeties window, set the package name to the name registered in FCM
-and select INTERNET in the Required permissions list 
 * Install the Xamarin.GooglePlayServices.Base Nuget package
 * Install the Xamarin.Firebase.Messaging Nuget package
 * Add the google-services.json file (downloaded from FCM) to project and set its Build Action to GoogleServicesJson (If not found in list, close the solution and then reopen it)
+* In the Android Manifest tab of the Propeties window (or click to open Properties/AndroidManifest.xml in Mac), set the package name to the name registered in FCM and select INTERNET in the Required permissions list
 * Modify the Properties/AndroidManifest.xml to add the following under the application section:
     ```xml
     <receiver
