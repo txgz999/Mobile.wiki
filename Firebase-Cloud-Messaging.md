@@ -6,10 +6,10 @@ Firebase Cloud Messaging (FCM) is a service provided by Google that facilitates 
 Follow the following Microsoft document to set up FCM:
 * [Firebase Cloud Messaging](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/firebase-cloud-messaging)
 
-In [Firebase Console](https://console.firebase.google.com/?pli=1)
-* Create a Firebase project (using Google account)
-* Register the Android app: select the Firebase project, and add the Android package name there (multiple Android apps can be added to one Firebase project)
-* Download the generated config file: google-services.json, we need to include it in the mobile client app project
+In [Firebase Console](https://console.firebase.google.com/?pli=1), login using a Google account
+* Create a Firebase project
+* Register the Android app: select the Firebase project, and add the Android package name there (multiple apps can be added to one Firebase project)
+* Download the generated config file: google-services.json, we need to include it in the Android app project
 
 ##### Credentials
 A few credentials are used by FCM:
