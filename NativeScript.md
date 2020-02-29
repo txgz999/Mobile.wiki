@@ -40,12 +40,12 @@ Now I can create a nativescript project and run it in emulator as follows:
 
 The last command uses webpack to watch the source code change. So we can open the project in VS Code, develop there, and the emulator refreshes whenever we save code. 
 
-My understanding is tsn converts typescript source code to java source code, then use jdk to compile java source code to bytecode, which can run on Android. The gradle is the build tool.
+My understanding is tns converts typescript source code to java source code, then uses jdk to compile java source code to bytecode, which can run on top of jre on Android. Gradle is the build tool.
 
-##### Explorer Local Build
+##### Explore Local Build
 First of all, tns can use the Android emulators installed from Visual Studio 2019. `tns device android` lists all the running emulators, and `tns device android --available-devices` lists all the installed emulators. Notice that don’t use `tns device` which would prompt to install iTunes.
 
-I tried to make `tns run android —-emulator` to work. The document https://docs.nativescript.org/start/ns-setup-win shows the requirements for the machine for local build. But that document requires first to install Chocolatey, and I could not make it to work in office. So I tried to explorer based on error messages returned from executing `tns run android --emulator`.
+I tried to make `tns run android —-emulator` to work. The document https://docs.nativescript.org/start/ns-setup-win shows the requirements for the machine for local build. But that document requires first to install Chocolatey, and I could not make it to work in office. So I tried to explore based on error messages returned from executing `tns run android --emulator`.
 * first it complained about missing ANDROID_HOME, so I set it to the folder that contains those sdk’s installed from Visual Studio, which is C:\Program Files (x86)\Android\android-sdk on my machine. I have problem to change environment variables from control panel UI, so I set it in cmd using `setx ANDROID_HOME`
 * then it complained missing javac and JAVA_HOME. So I installed Java SDK, my machine already has a jre (Java runtime) but that is not enough. I downloaded the SDK as a zip file, unzip it then set JAVA_HOME
 * then it tried to download gradle from internet, https://services.gradle.org/distributions/gradle-5.4.1-all.zip to be exact, and got a connection timeout error.
