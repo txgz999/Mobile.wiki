@@ -132,6 +132,8 @@ From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-f
     }
 ```
 
+Read more in [Broadcast Receivers in Xamarin.Android](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/broadcast-receivers)
+
 ##### Send Message from C#
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
