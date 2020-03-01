@@ -76,7 +76,33 @@ In the Android-specific project
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
 * Now we should be able to test the receiving of message by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
 
-##### Enable Server App to Send Message
+##### Broadcast Receiver
+From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background, but still not called when the app is not running, although the people there claimed it should still work in such situation.
+```C#
+[BroadcastReceiver(Enabled = true, Exported = true, Permission = "com.google.android.c2dm.permission.SEND")]
+    [IntentFilter(new[] { "com.google.android.c2dm.intent.RECEIVE" })]
+    public class FirebaseDataReceiver: BroadcastReceiver
+    {
+
+        const string TAG = "FirebaseDataReceiver";
+
+        public override void OnReceive(Context context, Intent intent)
+        {
+            Log.Debug(TAG, "Broadcast Service Called");
+            Bundle bundle = intent.Extras;
+            if (bundle != null)
+            {          
+                foreach(var key in bundle.KeySet())
+                {
+                    var value = bundle.Get(key);
+                    Log.Debug(TAG, key + ": " + value);
+                }
+            }
+        }
+    }
+```
+
+##### Send Message from C#
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
 * [Your server environment and FCM](https://firebase.google.com/docs/cloud-messaging/server)
 * [Add the Firebase Admin SDK to Your Server](https://firebase.google.com/docs/admin/setup#add-sdk)
@@ -134,6 +160,7 @@ var message = new Message()
 };
 ```
 
+##### Send Message from node Script
 Similarly we can do the following to send message from node script (see https://www.techotopia.com/index.php/Sending_Firebase_Cloud_Messages_from_a_Node.js_Server for details)
 * create node project
   ```cmd
