@@ -74,7 +74,37 @@ In the Android-specific project
     }
     ```
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
-* Now we should be able to test the receiving of message by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
+* Run the app and put in the background
+* Now we should be able to test the receiving of message in the notification tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
+
+##### FirebaseMessagingService
+
+There are two types of Firebase message:
+* notification message
+* data message
+
+Only notification message would appear in the notification tray when the app is running in the background. We can handle Firebase message using FirebaseMessagingService, no matter if the app is running in the foreground or background, and if the message is notification message or data message.
+```C#
+    [Service]
+    [IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
+    public class MyFirebaseMessagingService : FirebaseMessagingService
+    {
+        const string TAG = "MyFirebaseMsgService";
+        public override void OnMessageReceived(RemoteMessage message)
+        {
+            Log.Debug(TAG, "From: " + message.From);
+            if (message.GetNotification() != null)
+            {
+                Log.Debug(TAG, "Notification Message Body: " + message.GetNotification().Body);
+            }
+
+            foreach (var data in message.Data)
+            { 
+               Log.Debug(TAG, data.Key + ": " + data.Value);
+            }
+        }
+    }
+```
 
 ##### Broadcast Receiver
 From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background, but still not called when the app is not running, although the people there claimed it should still work in such situation.
