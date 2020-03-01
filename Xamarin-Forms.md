@@ -1,8 +1,40 @@
-* https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/data-binding-basics
+* https://docs.microsoft.com/en-us/xamarin/
 
-To make an app to contain multiple pages and support navigation among these pages:
+##### Dependency Service
+
+Xamarin Forms template creates a shared project, plus platform-specific projects say an Xamarin.Android project, and the latter has project reference to the former. How can these two share data? More specifically, my problem is I need to do something in the Android project, and display some information on screen, but the screen is defined in the shared project. The anger is dependency service.
+
+* define an interface in the shared project (states what you want)
+  ```C#
+  public interface IFCMService
+  {
+      string GetRegistrationToken();
+  }
+  ```
+* implement the interface in the Android project
+  ```C#
+  [assembly: Xamarin.Forms.Dependency(typeof(xf200229.Droid.FCMService))]
+  namespace xf200229.Droid
+  {
+      public class FCMService: IFCMService
+      {
+          public string GetRegistrationToken()
+          {
+              return FirebaseInstanceId.Instance.Token;
+          }
+      }
+  }
+  ```
+* finally use dependency service to call the implemented method in the shared project
+  ```C#
+  var token = DependencyService.Get<IFCMService>().GetRegistrationToken();
+  ```
+
+For mode details, see the Xamarin Forms Succinctly book Chapter 8 Accessing Platform-Specific APIs.
 
 ##### Navigation
+To make an app to contain multiple pages and support navigation among these pages:
+
 * in App.xaml.cs, change
 ```C#
 MainPage = new MainPage();
