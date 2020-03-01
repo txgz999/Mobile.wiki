@@ -138,3 +138,10 @@ var message = new Message()
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
 ![](https://i.stack.imgur.com/MyZ1e.jpg)
 There is no need to make any setting change inside the emulator phone.
+
+##### Broadcast Receiver
+
+https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/broadcast-receivers
+> The primary difference between the manifest-registered receiver and the context-registered receiver is that a context-registered receiver will only respond to broadcasts while an application is running, while a manifest-registered receiver can respond to broadcasts even though the app may not be running.
+
+
