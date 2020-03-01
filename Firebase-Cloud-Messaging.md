@@ -183,6 +183,10 @@ Similarly we can do the following to send message from node script (see https://
     console.log("Error sending message:", error);
   });
   ```
+* now we can send message from the command line
+  ```cmd
+  node index.js
+  ```
 
 ##### Proxy Setting
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
