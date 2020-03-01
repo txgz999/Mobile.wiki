@@ -106,10 +106,10 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
 
         var message = new Message()
         {
-            Data = new Dictionary<string, string>()
+            Notification = new Notification()
             {
-                { "score", "850" },
-                { "time", "2:45" },
+                Title = "First Test",
+                Body = "Hello World",
             },
             Token = registrationToken,
         };
@@ -120,6 +120,19 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
     }
     ```
 It looks like the code works since I do get a message ID, but the message does not appear on my Android emulator.
+
+Similarly a data message looks like the following
+```C#          
+var message = new Message()
+{
+    Data = new Dictionary<string, string>()
+    {
+        { "score", "850" },
+        { "time", "2:45" },
+    },
+    Token = registrationToken,
+};
+```
 
 ##### Proxy Setting
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
