@@ -134,17 +134,59 @@ var message = new Message()
 };
 ```
 
+Similarly we can do the following to send message from node script (see https://www.techotopia.com/index.php/Sending_Firebase_Cloud_Messages_from_a_Node.js_Server for details)
+* create node project
+  ```cmd
+  npm init my -y
+  ```
+* install firebase-admin package
+  ```cmd
+  nom install firebase-admin
+
+  ```
+* download the server private key from from FCM Developer Console. In the following we assume the file is saved in the current folder and named serviceAccountKey.json
+* create a node script file named index.js with the following content (the registration token is obtained from client): 
+  ```javascript
+  var admin = require("firebase-admin");
+  var serviceAccount = require("./serviceAccountKey.json");
+
+  admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+      databaseURL: "https://txgz999-xfh200229.firebaseio.com"
+  });
+ 
+  var registrationToken = "XXXXXXXXX";
+
+  var payload = {
+    /*
+    notification: {
+      title: "Test 103",
+      body: "A deposit to your savings account has just cleared."
+    }
+    */
+    data: {
+      account: "Saving",
+      balance: "$100,000"
+    }
+  };
+
+  var options = {
+    priority: "high",
+    timeToLive: 60 * 60 *24
+  };
+
+  admin.messaging().sendToDevice(registrationToken, payload, options)
+  .then(function(response) {
+    console.log("Successfully sent message:", response);
+  })
+  .catch(function(error) {
+    console.log("Error sending message:", error);
+  });
+  ```
+
 ##### Proxy Setting
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
 ![](https://i.stack.imgur.com/MyZ1e.jpg)
 There is no need to make any setting change inside the emulator phone.
-
-##### Broadcast Receiver
-
-https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/broadcast-receivers
-> The primary difference between the manifest-registered receiver and the context-registered receiver is that a context-registered receiver will only respond to broadcasts while an application is running, while a manifest-registered receiver can respond to broadcasts even though the app may not be running.
-A broadcast receiver may not display dialogs, and it is strongly discouraged to start an activity from within a broadcast receiver. If a broadcast receiver must notify the user, then it should publish a notification.
-
-> A broadcast receiver may not display dialogs, and it is strongly discouraged to start an activity from within a broadcast receiver. If a broadcast receiver must notify the user, then it should publish a notification.
 
 
