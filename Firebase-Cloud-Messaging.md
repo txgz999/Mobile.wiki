@@ -76,6 +76,7 @@ In the Android-specific project
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
 * Run the app and put in the background
 * Now we should be able to test the receiving of message in the notification tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
+* the message would appear in the notification tray of the phone. Open the tray and click the message would take the app to foreground.
 
 ##### FirebaseMessagingService
 
