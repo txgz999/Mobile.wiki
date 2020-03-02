@@ -4,6 +4,27 @@
 * https://www.nativescript.org/blog/how-to-add-firebase-analytics-to-your-nativescript-mobile-app
 * https://sweetcode.io/setting-firebase-push-notification-existing-nativescript-angular/
 
+1. register the Android package name in Firebase console (find the package name from the nativescript/id field in package.json)
+1. download google-services.json and save to App_Resources/Android folder
+1. run tns plugin add nativescript-plugin-firebase
+1. add to src/app/app.component.ts:
+   ```typescript
+   import * as firebase from "nativescript-plugin-firebase";
+   ```
+   ```typescript
+   ngOnInit(): void {
+       firebase.init({
+       }).then(
+           instance => {
+               console.log("firebase.init done");
+           },
+           error => {
+               console.log(`firebase.init error: ${error}`);
+           }
+       );
+   }
+   ```
+
 ##### Kotlin
 * https://blog.teamtreehouse.com/learn-kotlin-java
 * https://www.computer.org/publications/tech-news/trends/programming-languages-you-should-learn-in-2020 (Kotlin is #2 in the list)
