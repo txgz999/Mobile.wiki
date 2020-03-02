@@ -156,10 +156,10 @@ When registration through class decorators is still considered as manifest-regis
 > A broadcast receiver may not display dialogs, and it is strongly discouraged to start an activity from within a broadcast receiver. If a broadcast receiver must notify the user, then it should publish a notification.
 
 In summary,
-| --- | App in Foreground | App in Background | App Not Running |
+| | App in Foreground | App in Background | App Not Running |
 | --- | --- | --- | --- |
 | Notification Message | FirebaseMessagingService & BroadcastReceiver | Notification Tray & BroadcastReceiver | Notification Tray |
-| Data Message | FirebaseMessagingService & BroadcastReceiver | FirebaseMessagingService & BroadcastReceiver | --- |
+| Data Message | FirebaseMessagingService & BroadcastReceiver | FirebaseMessagingService & BroadcastReceiver | |
 
 ##### Send Message from C#
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
