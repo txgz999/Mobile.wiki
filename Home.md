@@ -1,5 +1,6 @@
 ##### FCM in Nativscript
 * https://github.com/EddyVerbruggen/nativescript-plugin-firebase
+* https://github.com/EddyVerbruggen/nativescript-plugin-firebase/blob/master/docs/MESSAGING.md
 * https://play.google.com/store/apps/details?id=org.nativescript.pluginshowcase
 * https://www.nativescript.org/blog/how-to-add-firebase-analytics-to-your-nativescript-mobile-app
 * https://sweetcode.io/setting-firebase-push-notification-existing-nativescript-angular/
@@ -14,6 +15,15 @@
    ```typescript
    ngOnInit(): void {
        firebase.init({
+           onPushTokenReceivedCallback: function (token) {
+               console.log("Firebase push token: " + token);
+           },
+           onMessageReceivedCallback: function (message) {
+               console.log("Title: " + message.title);
+               console.log("Body: " + message.body);
+               // if your server passed a custom property called 'foo', then do this:
+               console.log("Value of 'foo': " + message.data.foo);
+           }
        }).then(
            instance => {
                console.log("firebase.init done");
