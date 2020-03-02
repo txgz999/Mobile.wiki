@@ -4,6 +4,7 @@
 * https://play.google.com/store/apps/details?id=org.nativescript.pluginshowcase
 * https://www.nativescript.org/blog/how-to-add-firebase-analytics-to-your-nativescript-mobile-app
 * https://sweetcode.io/setting-firebase-push-notification-existing-nativescript-angular/
+* https://discourse.nativescript.org/t/where-is-the-console-log-output/4372/7
 
 1. register the Android package name in Firebase console (find the package name from the nativescript/id field in package.json)
 1. download google-services.json and save to App_Resources/Android folder
@@ -32,6 +33,16 @@
                console.log(`firebase.init error: ${error}`);
            }
        );
+   }
+   ```
+1. To find the registration token at any time, use code like the following, which can be bind to a button tap event:
+   ```C#
+   onTap(args: EventData) {
+       let button = args.object as Button;
+       firebase.getCurrentPushToken().then((token: string) => {
+           // may be null if not known yet
+           console.log(`Current push token: ${token}`);
+       });
    }
    ```
 
