@@ -82,11 +82,7 @@ The notification message goes to the notification tray of the phone when the app
 
 ##### FirebaseMessagingService
 
-There are two types of Firebase message:
-* notification message
-* data message: would never go to the notification tray
-
-FirebaseMessagingService can handle both notification message and data message no matter if the app is running in the foreground or background.
+FirebaseMessagingService can handle notification message when the app is running in the foreground.
 ```C#
     [Service]
     [IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
@@ -109,10 +105,12 @@ FirebaseMessagingService can handle both notification message and data message n
     }
 ```
 
-It seems to me that the FirebaseMessagingService does not get called when the app is not running.
+FirebaseMessagingService would not be called when the notification message comes at the time that the app is running at background.
+
+Besides notification message, there is another type of Firebase message called data message. Such message would never go to the notification tray. FirebaseMessagingService can handle data message no matter if the app is running in the foreground or background.
 
 ##### Broadcast Receiver
-From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background, but still not called when the app is not running, although the people there claimed it should still work in such situation.
+From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background and no matter the message is notification message or data message, but still is not called when the app is not running, although the people there claimed it should still work in such situation.
 ```C#
 [BroadcastReceiver(Enabled = true)]
 [IntentFilter(new[] { "com.google.android.c2dm.intent.RECEIVE" })]
@@ -261,5 +259,4 @@ Similarly we can do the following to send message from node script (see https://
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
 ![](https://i.stack.imgur.com/MyZ1e.jpg)
 There is no need to make any setting change inside the emulator phone.
-
 
