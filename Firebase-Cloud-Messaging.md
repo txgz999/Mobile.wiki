@@ -76,7 +76,20 @@ In the Android-specific project
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
 * Run the app and put in the background
 * Now we should be able to test the receiving of message in the notification tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
-* the message would appear in the notification tray of the phone
+* the message would appear in the notification tray of the phone. When user opens the notification tray and click the message, the app goes to the foreground. To inspect the message content inside the app, we can add the following code to the MainActivity:
+  ```C#
+  protected override void OnCreate(Bundle savedInstanceState)
+  {
+      Bundle bundle = Intent.Extras;
+      if (bundle != null)
+      {
+          foreach (var key in bundle.KeySet())
+          {
+              var value = bundle.Get(key);
+              Log.Debug(TAG, key + ": " + value);
+          }
+      }
+  ```
 
 The notification message goes to the notification tray of the phone when the app is running in the background or not running. User would hear a sound when message comes. When user opens the tray and click message, the app goes to the foreground. When the app is in the foreground, the notification message does not go to the tray and no sound is made. In order to handle the message in this situation, we need to use the FirebaseMessagingService.
 
