@@ -76,7 +76,7 @@ In the Android-specific project
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
 * Run the app and put in the background
 * Now we should be able to test the receiving of message in the notification tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
-* the message would appear in the notification tray of the phone. When user opens the notification tray and click the message, the app goes to the foreground. To inspect the message content inside the app, we can add the following code to the MainActivity:
+* the message would appear in the system tray of the phone. When user opens the notification tray and tap the message, the app goes to the foreground. To inspect the message content inside the app, we can add the following code to the MainActivity:
   ```C#
   protected override void OnCreate(Bundle savedInstanceState)
   {
@@ -91,7 +91,7 @@ In the Android-specific project
       }
   ```
 
-The notification message goes to the notification tray of the phone when the app is running in the background or not running. User would hear a sound when message comes. When user opens the tray and click message, the app goes to the foreground. When the app is in the foreground, the notification message does not go to the tray and no sound is made. In order to handle the message in this situation, we need to use the FirebaseMessagingService.
+The notification message goes to the system tray of the phone when the app is running in the background or not running. User would hear a sound when message comes. When user opens the tray and tap the message, the app goes to the foreground. When the app is in the foreground, the notification message does not go to the tray and no sound is made. In order to handle the message in this situation, we need to use the FirebaseMessagingService.
 
 ##### FirebaseMessagingService
 
@@ -121,10 +121,10 @@ FirebaseMessagingService can handle notification message when the app is running
 
 FirebaseMessagingService would not be called when the notification message comes at the time that the app is running at background.
 
-Besides notification message, there is another type of Firebase message called data message. Such message would never go to the notification tray. FirebaseMessagingService can handle data message no matter if the app is running in the foreground or background.
+Besides notification message, there is another type of Firebase message called data message. Such message would never go to the system tray. FirebaseMessagingService can handle data message no matter if the app is running in the foreground or background.
 
 ##### Broadcast Receiver
-From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background and no matter the message is notification message or data message.
+From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to handle Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background and no matter the message is notification message or data message.
 ```C#
 [BroadcastReceiver(Enabled = true)]
 [IntentFilter(new[] { "com.google.android.c2dm.intent.RECEIVE" })]
