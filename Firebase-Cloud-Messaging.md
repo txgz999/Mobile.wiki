@@ -107,7 +107,8 @@ FirebaseMessagingService can handle notification message when the app is running
             Log.Debug(TAG, "From: " + message.From); // SenderID
             if (message.GetNotification() != null)
             {
-                Log.Debug(TAG, "Notification Message Body: " + message.GetNotification().Body);
+                Log.Debug(TAG, "Notification Message Body: " 
+                    + message.GetNotification().Body);
             }
 
             foreach (var data in message.Data)
