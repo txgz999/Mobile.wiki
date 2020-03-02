@@ -137,6 +137,8 @@ Read more in [Broadcast Receivers in Xamarin.Android](https://docs.microsoft.com
 
 > The primary difference between the manifest-registered receiver and the context-registered receiver is that a context-registered receiver will only respond to broadcasts while an application is running, while a manifest-registered receiver can respond to broadcasts even though the app may not be running.
 
+When registeration through class decorators is still considered as manifest-registered because the registration information is added to the manifest file at build time.
+
 > A broadcast receiver may not display dialogs, and it is strongly discouraged to start an activity from within a broadcast receiver. If a broadcast receiver must notify the user, then it should publish a notification.
 
 ##### Send Message from C#
