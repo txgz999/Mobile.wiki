@@ -205,7 +205,6 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
         Console.ReadKey();
     }
     ```
-It looks like the code works since I do get a message ID, but the message does not appear on my Android emulator.
 
 Similarly a data message looks like the following
 ```C#          
@@ -220,7 +219,7 @@ var message = new Message()
 };
 ```
 
-##### Send Message from node Script
+##### Send Message from Node Script
 Similarly we can do the following to send message from node script (see https://www.techotopia.com/index.php/Sending_Firebase_Cloud_Messages_from_a_Node.js_Server for details)
 * create node project
   ```cmd
