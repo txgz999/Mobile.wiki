@@ -123,7 +123,7 @@ FirebaseMessagingService would not be called when the notification message comes
 Besides notification message, there is another type of Firebase message called data message. Such message would never go to the notification tray. FirebaseMessagingService can handle data message no matter if the app is running in the foreground or background.
 
 ##### Broadcast Receiver
-From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background and no matter the message is notification message or data message, but still is not called when the app is not running, although the people there claimed it should still work in such situation.
+From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background and no matter the message is notification message or data message.
 ```C#
 [BroadcastReceiver(Enabled = true)]
 [IntentFilter(new[] { "com.google.android.c2dm.intent.RECEIVE" })]
@@ -151,9 +151,15 @@ Read more in [Broadcast Receivers in Xamarin.Android](https://docs.microsoft.com
 
 > The primary difference between the manifest-registered receiver and the context-registered receiver is that a context-registered receiver will only respond to broadcasts while an application is running, while a manifest-registered receiver can respond to broadcasts even though the app may not be running.
 
-When registeration through class decorators is still considered as manifest-registered because the registration information is added to the manifest file at build time.
+When registration through class decorators is still considered as manifest-registered because the registration information is added to the manifest file at build time. But I feel the BroadcastReceiver is not called when the app is not running (I may need another way to confirm that besides the `Log.Debug`).
 
 > A broadcast receiver may not display dialogs, and it is strongly discouraged to start an activity from within a broadcast receiver. If a broadcast receiver must notify the user, then it should publish a notification.
+
+In summary,
+| --- | App in Foreground | App in Background | App Not Running |
+| --- | --- | --- | --- |
+| Notification Message | FirebaseMessagingService & BroadcastReceiver | Notification Tray & BroadcastReceiver | Notification Tray |
+| Data Message | FirebaseMessagingService & BroadcastReceiver | FirebaseMessagingService & BroadcastReceiver | --- |
 
 ##### Send Message from C#
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
