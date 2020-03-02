@@ -110,8 +110,7 @@ Only notification message would appear in the notification tray when the app is 
 ##### Broadcast Receiver
 From the discussion in https://stackoverflow.com/questions/53082790/how-to-get-fcm-notification-data-when-app-is-not-in-task-or-killed, I learned that there is one more way to receive Firebase message, which is creating a Broadcast Receiver. It is called when the app is in the foreground and in background, but still not called when the app is not running, although the people there claimed it should still work in such situation.
 ```C#
-[BroadcastReceiver(Enabled = true, Exported = true, 
-    Permission = "com.google.android.c2dm.permission.SEND")]
+[BroadcastReceiver(Enabled = true, Exported = true)]
 [IntentFilter(new[] { "com.google.android.c2dm.intent.RECEIVE" })]
 public class FirebaseDataReceiver: BroadcastReceiver
 {
