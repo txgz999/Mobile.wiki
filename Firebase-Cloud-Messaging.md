@@ -93,7 +93,7 @@ Only notification message would appear in the notification tray when the app is 
         const string TAG = "MyFirebaseMsgService";
         public override void OnMessageReceived(RemoteMessage message)
         {
-            Log.Debug(TAG, "From: " + message.From);
+            Log.Debug(TAG, "From: " + message.From); // SenderID
             if (message.GetNotification() != null)
             {
                 Log.Debug(TAG, "Notification Message Body: " + message.GetNotification().Body);
