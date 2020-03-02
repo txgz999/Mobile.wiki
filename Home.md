@@ -1,4 +1,5 @@
 ##### FCM in Nativscript
+* https://github.com/EddyVerbruggen/nativescript-plugin-firebase
 * https://play.google.com/store/apps/details?id=org.nativescript.pluginshowcase
 
 ##### Kotlin
