@@ -1,4 +1,4 @@
-=====Resolve the `tns` command slowness
+##### Resolve the `tns` command slowness
 Both `tns create` and `tns run` took quite a while to finish (often over half hour) and there was a long wait time before display anything on screen. That happened only in my office machine. Finally found the discussion
 * https://github.com/NativeScript/nativescript-cli/issues/3824
 * https://github.com/NativeScript/nativescript-cli/issues/3683#issuecomment-410378696
