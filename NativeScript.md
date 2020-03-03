@@ -10,6 +10,11 @@ setx NO_UPDATE_NOTIFIER 1
 ```
 Open a new window after executing the command above, now `tns create` and `tns run` show progress in one minute and finish in 5 minutes.
 
+There is also an option to give more details of progress in cmd:
+```cmd
+tns create ns1 --ng --log trace
+```
+
 ##### `tns debug`
 When I run `tns run android --emulator` in cmd, the output of the call to `consolog.log` goes to the cmd, and I have no easily to copy. Then I find
 ```cmd
