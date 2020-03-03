@@ -75,8 +75,8 @@ In the Android-specific project
     ```
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
 * Run the app and put in the background
-* Now we should be able to test the receiving of message in the notification tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
-* the message would appear in the system tray of the phone. When user opens the notification tray and tap the message, the app goes to the foreground. To inspect the message content inside the app, we can add the following code to the MainActivity:
+* Now we should be able to test the receiving of message in the system tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
+* the message would appear in the system tray of the phone. When user opens the system tray and tap the message, the app goes to the foreground. To inspect the message content inside the app, we can add the following code to the MainActivity:
   ```C#
   protected override void OnCreate(Bundle savedInstanceState)
   {
@@ -159,7 +159,7 @@ When registration through class decorators is still considered as manifest-regis
 In summary,
 | | App in Foreground | App in Background | App Not Running |
 | --- | --- | --- | --- |
-| Notification Message | FirebaseMessagingService & BroadcastReceiver | Notification Tray & BroadcastReceiver | Notification Tray |
+| Notification Message | FirebaseMessagingService & BroadcastReceiver | System Tray & BroadcastReceiver | System Tray |
 | Data Message | FirebaseMessagingService & BroadcastReceiver | FirebaseMessagingService & BroadcastReceiver | |
 
 ##### Send Message from C#
