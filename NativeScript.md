@@ -28,10 +28,11 @@ When I run this one, cmd displays an url e.g. chrome-devtools://devtools/bundled
 ``` cmd
 setx ANDROID_HOME "C:\Program Files (x86)\Android\android-sdk"
 ```
-* download JDK 12 (jdk-12.0.2_windows-x64_bin.zip) from oracle web site, unzip it to a folder, then set JAVA_HOME to point to it. Notice that don't use jdk 13 since it is currently not compatible to gradle
+* Install JDK and set the JAVA_HOME environment variable. The Visual Studio with Xamarin installation includes installation of a JDK since Xamarin needs it. We can find its path from "Java Development Kit Location" in Visual Studio menu Tools->Options->Xamarin->Android Settings, then simply needs to set JAVA_HOME:
 ``` cmd
-setx JAVA_HOME "C:\Program Files (x86)\Java\jdk-12.0.2"
+setx JAVA_HOME "C:\Program Files\Android\Jdk\microsoft_dist_openjdk_1.8.0.25"
 ```
+Alternatively we can download JDK 12 (jdk-12.0.2_windows-x64_bin.zip) from oracle web site, unzip it to a folder, then set JAVA_HOME to point to it. Notice that don't use jdk 13 since it is currently not compatible to gradle
 * add proxy info to the gradle wrapper setting in C:\Users\mynetworkusername\AppData\Roaming\npm\node_modules\nativescript\vendor\gradle-plugin\gradle\wrapper\gradle-wrapper.properties:
 ```
 systemProp.http.proxyHost=myproxyservername
