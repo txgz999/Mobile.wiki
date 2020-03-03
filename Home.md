@@ -6,7 +6,7 @@ There are two types of notifications
 * remote notification (push notification): sent from remote server
 
 Use https://github.com/EddyVerbruggen/nativescript-local-notifications to support local notification
-``cmd
+```cmd
 tns plugin add nativscript-local-notifications
 ```
 
