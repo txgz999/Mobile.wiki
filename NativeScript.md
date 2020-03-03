@@ -21,7 +21,7 @@ When I run `tns run android --emulator` in cmd, the output of the call to `conso
 ```cmd
 tns debug android --emulator`
 ```
-When I run this one, the cmd display an url e.g. chrome-devtools://devtools/bundled/inspector.html?experiments=true&ws=localhost:40000 that I can open in Chrome, then the output goes there as well.
+When I run this one, cmd displays an url e.g. chrome-devtools://devtools/bundled/inspector.html?experiments=true&ws=localhost:40000 that I can open in Chrome, then the output goes there as well.
 
 ##### Local Build Summary
 * Install Android SDK and set the ANDROID_HOME environment variable. Since I already have it installed from Visual Studio 2019, I simply need to set ANDROID_HOME ( do that from cmd because the change in control panel is not saved) 
