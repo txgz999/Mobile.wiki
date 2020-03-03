@@ -11,7 +11,7 @@ The solution is to stop npm's internal logic for checking if there's a newer ver
 ```cmd
 setx NO_UPDATE_NOTIFIER 1
 ```
-Open a new window after executing the command above, now `tns create` and `tns run` show progress in one minute and finish in 5 minutes.
+Open a new window after executing the command above, now `tns create` and `tns run` show progress in one minute and finish in 3 minutes.
 
 There is also an option to give more details of progress in cmd:
 ```cmd
