@@ -3,6 +3,7 @@ Both `tns create` and `tns run` took quite a while to finish (often over half ho
 * https://github.com/NativeScript/nativescript-cli/issues/3824
 * https://github.com/NativeScript/nativescript-cli/issues/3683#issuecomment-410378696
 * https://github.com/npm/npm/issues/20979
+
 The solution is to stop npm's internal logic for checking if there's a newer version by setting the environment variable NO_UPDATE_NOTIFIER
 ```cmd
 setx NO_UPDATE_NOTIFIER 1
