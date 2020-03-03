@@ -1,3 +1,14 @@
+=====Resolve the `tns` command slowness
+Both `tns create` and `tns run` took quite a while to finish (often over half hour) and there was a long wait time before display anything on screen. That happened only in my office machine. Finally found the discussion
+* https://github.com/NativeScript/nativescript-cli/issues/3824
+* https://github.com/NativeScript/nativescript-cli/issues/3683#issuecomment-410378696
+* https://github.com/npm/npm/issues/20979
+The solution is to stop npm's internal logic for checking if there's a newer version by setting the environment variable NO_UPDATE_NOTIFIER
+```cmd
+setx NO_UPDATE_NOTIFIER 1
+```
+Open a new window after executing the command above, now `tns create` and `tns run` show progress in one minute and finish in 5 minutes.
+
 ##### `tns debug`
 When I run `tns run android --emulator` in cmd, the output of the call to `consolog.log` goes to the cmd, and I have no easily to copy. Then I find
 ```cmd
