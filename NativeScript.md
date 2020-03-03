@@ -1,8 +1,8 @@
 ##### Deploy to device
-The recommended way is to use Nativescript Sidekick. But I believe we can also download and install the apk file directly, see https://www.androidpit.com/android-for-beginners-what-is-an-apk-file. The apk file is in platforms\android\app\build\outputs\apk\debug\app-debug.apk.
+The recommended way is to use Nativescript Sidekick, but I believe we can also download and install the apk file directly, see https://www.androidpit.com/android-for-beginners-what-is-an-apk-file. The apk file is in platforms\android\app\build\outputs\apk\debug\app-debug.apk.
 
 ##### Resolve the `tns` command slowness
-Both `tns create` and `tns run` took quite a while to finish (often over half hour) and there was a long wait time before display anything on screen. That happened only in my office machine. Finally found the discussion
+Both `tns create` and `tns run` took quite a while to finish (often over half hour) and there was a long wait time before seeing any progress on screen. That happened only in my office machine. Finally found the discussion
 * https://github.com/NativeScript/nativescript-cli/issues/3824
 * https://github.com/NativeScript/nativescript-cli/issues/3683#issuecomment-410378696
 * https://github.com/npm/npm/issues/20979
