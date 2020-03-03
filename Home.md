@@ -6,6 +6,8 @@
 * https://sweetcode.io/setting-firebase-push-notification-existing-nativescript-angular/
 * https://discourse.nativescript.org/t/where-is-the-console-log-output/4372/7
 
+* https://github.com/EddyVerbruggen/nativescript-local-notifications
+
 1. register the Android package name in Firebase console (find the package name from the nativescript/id field in package.json)
 1. download google-services.json and save to App_Resources/Android folder
 1. run tns plugin add nativescript-plugin-firebase
