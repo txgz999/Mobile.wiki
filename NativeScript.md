@@ -13,6 +13,7 @@ Open a new window after executing the command above, now `tns create` and `tns r
 There is also an option to give more details of progress in cmd:
 ```cmd
 tns create ns1 --ng --log trace
+tns run android --emulator --log trace
 ```
 
 ##### `tns debug`
