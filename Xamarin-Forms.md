@@ -33,6 +33,15 @@ Xamarin Forms template creates a shared project, plus platform-specific projects
 
 For mode details, see the Xamarin Forms Succinctly book Chapter 8 Accessing Platform-Specific APIs.
 
+The following is a good explanation found in https://forums.xamarin.com/discussion/158329/android-specific-event-in-event-handler:
+> DependencyService allows apps to call into platform-specific functionality from shared code. This functionality enables Xamarin.Forms apps to do anything that a native app can do.
+> 
+> Xamarin.Forms apps need four components to use DependencyService:
+* Interface – The required functionality is defined by an interface in shared code.
+* Implementation Per Platform – Classes that implement the interface must be added to each platform project.
+* Registration – Each implementing class must be registered with DependencyService via a metadata attribute. Registration enables DependencyService to find the implementing class and supply it in place of the interface at run time.
+* Call to DependencyService – Shared code needs to explicitly call DependencyService to ask for implementations of the interface.
+
 ##### Navigation
 To make an app to contain multiple pages and support navigation among these pages:
 
