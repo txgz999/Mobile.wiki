@@ -1,3 +1,18 @@
+##### Mobile App Development
+* Native Development
+  * iOS
+    * Swift/Objective-C in Xcode
+  * Android
+    * Kotlin/Java in Android Studio
+* Closs-Platform Development
+  * Xamarin in Visual Studio
+  * React Native
+  * Nativescript in Visual Studio Code
+* Hybrid Development (support both web and mobile)
+  * Cordova/PhoneGap
+  * Ionic
+
+
 ##### Nativescript
 * https://developer.android.com/guide/topics/ui/notifiers/notifications
 
