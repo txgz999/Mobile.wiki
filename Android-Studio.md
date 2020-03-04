@@ -12,4 +12,6 @@ In Firebase Console, “Add Firebase to your Android app” contains 4 steps
 This is the first time I finished all 4 steps, normally I stopped at step 3.  Since step is applicable only to Android Studio project. Xamarin project needs to install some Nuget packages, and Nativescript needs to install some plugins.
 
 
+##### Miscellaneous Resources
 * https://stackoverflow.com/questions/48249633/errorcannot-fit-requested-classes-in-a-single-dex-file-try-supplying-a-main-dex
+* https://stackoverflow.com/questions/39183674/java-lang-nullpointerexception-no-error-message
