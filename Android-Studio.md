@@ -1,6 +1,7 @@
 ##### Enable FCM
 
 * Google, [Add Firebase to your Android project](https://firebase.google.com/docs/android/setup)
+* Google, [Set up a Firebase Cloud Messaging client app on Android](https://firebase.google.com/docs/cloud-messaging/android/client)
 
 In Firebase Console, “Add Firebase to your Android app” contains 4 steps
 1. Register app: find the Android package name, also called application id, from app/build.gradle
