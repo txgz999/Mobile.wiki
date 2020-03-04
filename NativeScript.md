@@ -1,3 +1,15 @@
+##### Batch
+I write a small batch file ns.bat, to automate the process from creating the project to building and deploying to an emulator. The whole process lasts 5 minutes.
+```cmd
+if ("%1"=="") exit 1
+set pname=%1
+call tns create %pname% --template tns-template-hello-world-ng
+call cd %pname%
+call code .
+call tns run android --emulator
+```
+To use it, start an emulator, then in cmd run something like `ns.bat ns`'.
+
 ##### Deploy to device
 The recommended way is to use Nativescript Sidekick, but I believe we can also download and install the apk file directly, see https://www.androidpit.com/android-for-beginners-what-is-an-apk-file. The apk file is in platforms\android\app\build\outputs\apk\debug\app-debug.apk.
 
