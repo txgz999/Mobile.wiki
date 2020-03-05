@@ -22,7 +22,7 @@ There are two types of notifications
 
 Use https://github.com/EddyVerbruggen/nativescript-local-notifications to support local notification
 ```cmd
-tns plugin add nativscript-local-notifications
+tns plugin add nativescript-local-notifications
 ```
 
 items.component.html
