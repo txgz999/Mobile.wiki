@@ -181,11 +181,13 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
     static async System.Threading.Tasks.Task SendNotification()
     {
         var path = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        var configFile = Path.Combine(path, "txgz999-xf-firebase-adminsdk-p12ew-1cdce7f4bc.json");
+        var configFile = Path.Combine(path, "serviceAccountKey.json");
             
+        var json = File.ReadAllText(configFile);
+        var credential = GoogleCredential.FromJson(json);
         FirebaseApp.Create(new AppOptions()
         {
-            Credential = GoogleCredential.FromFile(configFile),
+            Credential = credential
         });
 
         var registrationToken = "XXXXXXXXXXXXX";
@@ -205,6 +207,11 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
         Console.ReadKey();
     }
     ```
+
+Notice the server key json file is in the project folder, and I have set its "Copy to Output Directory" property to "Copy Always", in this way, it will be deployed with the executable.
+
+I originally used the `GoogleCredential.FromFile`, instead of `GoogleCredential.FromJson`, and I got the following strange error randomly, so I switch to the new approach
+> Newtonsoft.Json.JsonReaderException: Unexpected character encountered while parsing value: <. Path '', line 0, position 0
 
 Similarly a data message looks like the following
 ```C#          
