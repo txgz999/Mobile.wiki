@@ -11,7 +11,7 @@ In Firebase Console, “Add Firebase to your Android app” contains 4 steps
 
 This is the first time I finished all 4 steps, normally I stopped at step 3.  Since this step is applicable only to Android Studio project. Xamarin project needs to install some Nuget packages, and Nativescript needs to install some plugins.
 
-After finishing these steps, the app is ready to receive notifications. But we need to know its registration token (a.k.a. instance ID) in order to send the message. So I add the following to the `OnCreate` method of the main activity class:
+After finishing these steps, the app is ready to receive notifications. But we need to know its registration token (a.k.a. instance ID) in order to send a message. So I add the following to the `OnCreate` method of the main activity class:
 ```kotlin
 FirebaseInstanceId.getInstance().instanceId.addOnCompleteListener(OnCompleteListener { task ->
     if (!task.isSuccessful) {
@@ -23,7 +23,7 @@ FirebaseInstanceId.getInstance().instanceId.addOnCompleteListener(OnCompleteList
 })
 ```
 
-To receive data message or notification message when the app is in foreground, we need to extend the FirebaseMessagingService class:
+To receive data message, or notification message when the app is in foreground, we need to extend the FirebaseMessagingService class:
 ```kotlin
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
@@ -143,32 +143,37 @@ and  register in AndroidManifest.xml:
     </intent-filter>
 </service>
 ```
-I originally got a runtime error when the app receives message: the app keeps on closing. From menu View->Tool Windows->Logcat, I realized the `android:name` is wrong (the sample is `.java.MyFirebaseMessagingService`. I need to change it to either `.MyFirebaseMessagingService` or `com.txgz999.ask1.MyFirebaseMessagingService`.
+I originally got a runtime error when the app receives messages: the app keeps on closing. From menu View->Tool Windows->Logcat, I realized the `android:name` is wrong (the sample is `.java.MyFirebaseMessagingService`. I need to change it to either `.MyFirebaseMessagingService` or `com.txgz999.ask1.MyFirebaseMessagingService`.
 
 This sample contains some good explanation and suggestions: the data message is handled by the app first, then send a local notification to inform user.
 
-In order to make the local notification to appear on screen instead of in the system tray, we need to use  'NotificationManager.IMPORTANCE_HIGH', instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the channel.
+In order to make the local notification to appear on screen (called head-up notification) instead of adding to the system tray, we need to use 'NotificationManager.IMPORTANCE_HIGH', instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the notification channel.
 
 ##### First Impression
 
-I like the dropdown on the top left corner. It is like adding a filter to the solution view in Visual Studio (e.g. Show All Files), but is better since it has options like Project Source Files, Project Non-Source Files, in addition to Project, which I believe shows all files.
+I like the dropdown on the top left corner. It is like adding a filter to the solution view in Visual Studio (e.g. Show All Files), but is better than that since it has options like Project Source Files, Project Non-Source Files, in addition to Project, which I believe shows all files.
 
 ##### classpath vs implementation
 
-If buildscript itself needs something to run, use classpath.
-    classpath 'com.google.gms:google-services:4.3.3'
+If buildscript itself needs something to run, use 
+```
+   classpath 'com.google.gms:google-services:4.3.3'
+```
 If your project needs something to run, use implementation.
-    implementation 'com.google.firebase:firebase-messaging:20.1.1'
+```
+   implementation 'com.google.firebase:firebase-messaging:20.1.1'
+```
 
+##### Referring to View
 
-##### Referral to View
+In Android, controls are called views.
 ```java
 TextView viewById = (TextView) this.findViewById(R.id.textView);
 viewById.setText("This is my test");
 ```
 
 ##### Navigation
-Create an `intent` object describe where you want to go, then call `startActivity` (remember activity means page/screen)
+Create an `intent` object to describe where you want to go, then call `startActivity` (remember activity means page/screen)
 ```java
     public void next(View view) {
         Intent intent = new Intent(this, Main2Activity.class);
@@ -177,7 +182,7 @@ Create an `intent` object describe where you want to go, then call `startActivit
 ```
 
 ##### Data Storage
-The last chapter of Android Succinctly introduces some way to store data. I have tried Shared Preferences. It is quite easy to use. The value saved survives after I kill the app. The book says it disappears after we uninstall the app.
+The last chapter of Android Succinctly introduces several ways to store data. I have tried Shared Preferences. It is quite easy to use. The value saved survives after I kill the app. The book says it disappears after we uninstall the app.
 ```java
 private static final String SHARED_PREFS_KEY="Count";
 ```
