@@ -149,6 +149,47 @@ This sample contains some good explanation and suggestions: the data message is 
 
 In order to make the local notification to appear on screen instead of in the system tray, we need to use  'NotificationManager.IMPORTANCE_HIGH', instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the channel.
 
+##### First Impression
+
+I like the dropdown on the top left corner. It is like adding a filter to the solution view in Visual Studio (e.g. Show All Files), but is better since it has options like Project Source Files, Project Non-Source Files, in addition to Project, which I believe shows all files.
+
+##### classpath vs implementation
+
+If buildscript itself needs something to run, use classpath.
+    classpath 'com.google.gms:google-services:4.3.3'
+If your project needs something to run, use implementation.
+    implementation 'com.google.firebase:firebase-messaging:20.1.1'
+
+
+##### Referral to View
+```java
+TextView viewById = (TextView) this.findViewById(R.id.textView);
+viewById.setText("This is my test");
+```
+
+##### Navigation
+Create an `intent` object describe where you want to go, then call `startActivity` (remember activity means page/screen)
+```java
+    public void next(View view) {
+        Intent intent = new Intent(this, Main2Activity.class);
+        startActivity(intent);
+    }
+```
+
+##### Data Storage
+The last chapter of Android Succinctly introduces some way to store data. I have tried Shared Preferences. It is quite easy to use. The value saved survives after I kill the app. The book says it disappears after we uninstall the app.
+```java
+private static final String SHARED_PREFS_KEY="Count";
+```
+```java
+SharedPreferences preferences = getPreferences(MODE_PRIVATE);
+int anInt = preferences.getInt(SHARED_PREFS_KEY, 0);
+
+anInt = anInt +1;
+SharedPreferences.Editor editor = preferences.edit();
+editor.putInt(SHARED_PREFS_KEY, anInt);
+editor.commit();
+```
 ##### Miscellaneous Resources
 * https://stackoverflow.com/questions/48249633/errorcannot-fit-requested-classes-in-a-single-dex-file-try-supplying-a-main-dex
 * https://stackoverflow.com/questions/39183674/java-lang-nullpointerexception-no-error-message
