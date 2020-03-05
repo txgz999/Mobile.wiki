@@ -147,6 +147,7 @@ I originally got a runtime error when the app receives message: the app keeps on
 
 This sample contains some good explanation and suggestions: the data message is handled by the app first, then send a local notification to inform user.
 
+In order to make the local notification to appear on screen instead of in the system tray, we need to use  'NotificationManager.IMPORTANCE_HIGH', instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the channel.
 
 ##### Miscellaneous Resources
 * https://stackoverflow.com/questions/48249633/errorcannot-fit-requested-classes-in-a-single-dex-file-try-supplying-a-main-dex
