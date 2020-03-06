@@ -74,8 +74,8 @@ In the Android-specific project
     }
     ```
 * Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
-* Run the app and put in the background
-* Now we should be able to test the receiving of message in the system tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
+* Run the app and put in the background (e.g. by clicking the home button)
+* Now we should be able to test the receiving of notification messages in the system tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
 * the message would appear in the system tray of the phone. When user opens the system tray and tap the message, the app comes to the foreground. To inspect the message content inside the app, we can add the following code to  MainActivity:
   ```C#
   protected override void OnCreate(Bundle savedInstanceState)
