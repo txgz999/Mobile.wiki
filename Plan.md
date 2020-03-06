@@ -1,5 +1,6 @@
 ##### 3/5/2020
 Use Xamarin, check if push notification can appear on screen directly, i.e. can be head-up, by giving channel as high priority.
+Verified.
 
 Check to see how to use BroadcastReceiver in Android Studio.
 
