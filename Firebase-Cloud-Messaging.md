@@ -301,7 +301,8 @@ void CreateNotificationChannel()
         Description = "Firebase Cloud Messages appear in this channel"
     };
 
-    var notificationManager = (NotificationManager)GetSystemService(Android.Content.Context.NotificationService);
+    var notificationManager = (NotificationManager)GetSystemService(
+        Android.Content.Context.NotificationService);
     notificationManager.CreateNotificationChannel(channel);
 }
 ```
