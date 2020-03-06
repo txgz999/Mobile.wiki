@@ -106,7 +106,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val pendingIntent = PendingIntent.getActivity(this, 0 /* Request code */, intent,
             PendingIntent.FLAG_ONE_SHOT)
 
-        val channelId = "0"
+        val channelId = "txgz999_test"
         val defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         val notificationBuilder = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.mipmap.ic_launcher_round)
@@ -150,6 +150,24 @@ I originally got a runtime error when the app receives messages: the app keeps o
 This sample contains some good explanation and suggestions: the data message is handled by the app first, then send a local notification to inform user.
 
 In order to make the local notification to appear on screen (called head-up notification) instead of adding to the system tray, we need to use `NotificationManager.IMPORTANCE_HIGH`, instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the notification channel.
+
+It seems to need to assign a unique id for each local notification, otherwise two messages with the same ID would collapse to one message in the system tray. Therefore we need to have a good way to generate the id (see https://stackoverflow.com/questions/25713157/):
+``java
+    ...
+    int id = getNextNotifId(this);
+    notificationManager.notify(id, notificationBuilder.build());
+}
+
+private static final String PREFERENCE_LAST_NOTIF_ID = "PREFERENCE_LAST_NOTIF_ID";
+
+private static int getNextNotifId(Context context) {
+    SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+    int id = preferences.getInt(PREFERENCE_LAST_NOTIF_ID, 0) + 1;
+    if (id == Integer.MAX_VALUE) { id = 0; }
+    preferences.edit().putInt(PREFERENCE_LAST_NOTIF_ID, id).apply();
+    return id;
+}
+```
 
 ##### First Impression
 
