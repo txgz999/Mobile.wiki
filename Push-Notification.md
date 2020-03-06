@@ -1,5 +1,6 @@
 ##### Push Notification
 
+* [Push Notification Best Practices: 35 Tips for Dramatically Better Messages](https://clevertap.com/blog/push-notification-best-practices/)
 * Apurv Pandey, [Push notifications using Firebase Cloud Messaging](https://www.tothenew.com/blog/push-notifications-using-firebase-cloud-messaging/)
 * Renzo Castro Jurado, [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb)
 * [Android Notifications Overview](https://developer.android.com/guide/topics/ui/notifiers/notifications)
