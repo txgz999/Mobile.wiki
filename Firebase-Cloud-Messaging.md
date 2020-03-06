@@ -308,8 +308,9 @@ void CreateNotificationChannel()
 
 Then when we send a message we can specify to use the channel we just created, or we can make that channel as the default channel inside the Application node in AndroidManifest.xml and don't specify channel we create the message:
 ```xml
-<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id"
-    android:value="txgz_test" />
+<meta-data 
+  android:name="com.google.firebase.messaging.default_notification_channel_id"
+  android:value="txgz_test" />
 ```
 
 ##### Proxy Setting
