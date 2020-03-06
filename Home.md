@@ -6,6 +6,7 @@
 
 ##### SQLite
 * Android Studio: see the Succinctly book
+* NativeScript: use the nativescript-sqlite plugin, see https://www.npmjs.com/package/nativescript-sqlite
 * Xamarin: use the sqlite-net-pcl package, see https://docs.microsoft.com/en-us/xamarin/get-started/quickstarts/database?pivots=macos
 
 ##### Mobile App Development
