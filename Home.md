@@ -3,6 +3,11 @@
 * choose push message type: data message vs notification message: plan to use data message with local message. It can behave the same no matter if the app is on foreground, on background, or not running
 * choose storage: shared preferences vs internal storage or SQLite 
 
+
+##### SQLite
+* Android Studio: see the Succinctly book
+* Xamarin: use the sqlite-net-pcl package, see https://docs.microsoft.com/en-us/xamarin/get-started/quickstarts/database?pivots=macos
+
 ##### Mobile App Development
 * Native Development
   * iOS
