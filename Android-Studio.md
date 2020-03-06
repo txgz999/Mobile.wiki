@@ -1,4 +1,4 @@
-Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. The other popular IDE is Eclipse, which is provided as part of the Android SDK.
+Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin.
 
 ##### Enable FCM
 
@@ -154,6 +154,8 @@ In order to make the local notification to appear on screen (called head-up noti
 ##### First Impression
 
 I like the dropdown on the top left corner. It is like adding a filter to the solution view in Visual Studio (e.g. Show All Files), but is better than that since it has options like Project Source Files, Project Non-Source Files, in addition to Project, which I believe shows all files.
+
+Logcat is the place we see output, the place the result of calls like `Log.w` goes. It is similar to the Output window in Visual Studio, but allows user to filter content.
 
 ##### classpath vs implementation
 
