@@ -149,7 +149,7 @@ I originally got a runtime error when the app receives messages: the app keeps o
 
 This sample contains some good explanation and suggestions: the data message is handled by the app first, then send a local notification to inform user.
 
-In order to make the local notification to appear on screen (called head-up notification) instead of adding to the system tray, we need to use 'NotificationManager.IMPORTANCE_HIGH', instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the notification channel.
+In order to make the local notification to appear on screen (called head-up notification) instead of adding to the system tray, we need to use `NotificationManager.IMPORTANCE_HIGH`, instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the notification channel.
 
 ##### First Impression
 
