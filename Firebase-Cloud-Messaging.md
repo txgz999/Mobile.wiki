@@ -213,6 +213,19 @@ Notice the server key json file is in the project folder, and I have set its "Co
 I originally used the `GoogleCredential.FromFile`, instead of `GoogleCredential.FromJson`, and I got the following strange error randomly, so I switch to the new approach
 > Newtonsoft.Json.JsonReaderException: Unexpected character encountered while parsing value: <. Path '', line 0, position 0
 
+But now I think it is caused by my machine's internet account getting locked, not related to the way I use the json file. So I changed to code to
+```C#
+try
+{
+    string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
+    Console.WriteLine("Successfully sent message: " + response);
+}    
+catch
+{
+    Console.WriteLine("Cannot send message, make sure you have internet connection");
+}
+```
+
 Similarly a data message looks like the following
 ```C#          
 var message = new Message()
