@@ -281,6 +281,37 @@ Similarly we can do the following to send message from node script (see https://
   node index.js
   ```
 
+##### Heap-up Notification
+So far the notification messages we sent to phone would appear in the system tray of the phone. Is it possible to make them appear on screen directly? Those messages are called head-up message. We can do that using high importance channels. We can register such channel in `OnCreate` of the main activity:
+```C# 
+void CreateNotificationChannel()
+{
+    if (Build.VERSION.SdkInt < BuildVersionCodes.O)
+    {
+        // Notification channels are new in API 26 (and not a part of the
+        // support library). There is no need to create a notification
+        // channel on older versions of Android.
+        return;
+    }
+
+    var channel = new NotificationChannel("txgz_test",
+                                          "FCM Notifications",
+                                          NotificationImportance.High)
+    {
+        Description = "Firebase Cloud Messages appear in this channel"
+    };
+
+    var notificationManager = (NotificationManager)GetSystemService(Android.Content.Context.NotificationService);
+    notificationManager.CreateNotificationChannel(channel);
+}
+```
+
+Then when we send a message we can specify to use the channel we just created, or we can make that channel as the default channel inside the Application node in AndroidManifest.xml and don't specify channel we create the message:
+```xml
+<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id"
+    android:value="txgz_test" />
+```
+
 ##### Proxy Setting
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
 ![](https://i.stack.imgur.com/MyZ1e.jpg)
