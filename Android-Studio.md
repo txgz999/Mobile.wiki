@@ -1,4 +1,4 @@
-Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro.
+Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. The other popular IDE is Eclipse, which is provided as part of the Android SDK.
 
 ##### Enable FCM
 
