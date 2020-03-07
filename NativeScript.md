@@ -243,7 +243,7 @@ Or
 Or
 * `ng new --collection=@nativescript/schematics foo --shared`
 
-We still need to do the following in order to use commands like `ng g component`
+We still need to do the following in order to use ng-cli commands such as `ng g component`
 * `npm i -D @angular/cli`
 * `npm i -D @nativescript/schematics`
 
