@@ -145,7 +145,8 @@ and  register in AndroidManifest.xml:
     </intent-filter>
 </service>
 ```
-I originally got a runtime error when the app receives messages: the app keeps on closing. From menu View->Tool Windows->Logcat, I realized the `android:name` is wrong (the sample is `.java.MyFirebaseMessagingService`. I need to change it to either `.MyFirebaseMessagingService` or `com.txgz999.ask1.MyFirebaseMessagingService`.
+I originally got a runtime error when the app receives messages: the app keeps on closing. From menu View->Tool Windows->Logcat, I realized the `android:name` is wrong (the sample is `.java.MyFirebaseMessagingService`. I need to change it to either `.MyFirebaseMessagingService` or `com.txgz999.ask1.MyFirebaseMessagingService`. Notice that (https://stuff.mit.edu/afs/sipb/project/android/docs/guide/topics/manifest/manifest-intro.html)
+> (Inside this file) as a shorthand, if the first character of the string is a period, the string is appended to the application's package name (as specified by the <manifest> element's package attribute). 
 
 This sample contains some good explanation and suggestions: the data message is handled by the app first, then send a local notification to inform user.
 
