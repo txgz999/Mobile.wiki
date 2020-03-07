@@ -153,7 +153,7 @@ This sample contains some good explanation and suggestions: the data message is 
 In order to make the local notification to appear on screen (called head-up notification) instead of adding to the system tray, we need to use `NotificationManager.IMPORTANCE_HIGH`, instead of `NotificationManager.IMPORTANCE_DEFAULT`, when creating the notification channel.
 
 It seems to need to assign a unique id for each local notification, otherwise two messages with the same ID would collapse to one message in the system tray. Therefore we need to have a good way to generate the id (see https://stackoverflow.com/questions/25713157/):
-``java
+```java
     ...
     int id = getNextNotifId(this);
     notificationManager.notify(id, notificationBuilder.build());
