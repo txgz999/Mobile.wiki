@@ -72,7 +72,7 @@ import { LocalNotifications } from "nativescript-local-notifications";
 
 1. register the Android package name in Firebase console (find the package name from the nativescript/id field in package.json)
 1. download google-services.json and save to App_Resources/Android folder
-1. run tns plugin add nativescript-plugin-firebase
+1. run `tns plugin add nativescript-plugin-firebase`
 1. add to src/app/app.component.ts:
    ```typescript
    import * as firebase from "nativescript-plugin-firebase";
