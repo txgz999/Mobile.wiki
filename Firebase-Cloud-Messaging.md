@@ -294,6 +294,32 @@ Similarly we can do the following to send message from node script (see https://
   node index.js
   ```
 
+When I tried the code above, I got the following error:
+> FirebaseAppError: Credential implementation provided to initializeApp() via the "credential" property failed to fetch a valid Google OAuth access token with the following error: "Error fetching access token: Error wile making request: connect ETIMEOUT 172.217.1045:443"
+
+Again it is the proxy that caused the error. Found the solution in https://medium.com/@tcguy/setup-firebase-admin-sdk-behind-proxy-network-47cec18a6142. I have to do the following:
+* `npm install tunnel2`
+* modify index.js to include
+  ```javascript
+  const tunnel = require("tunnel2");
+  // Create your Proxy Agent
+  // Please choose your tunneling method accordingly, my case
+  // is httpsoverHttp, yours might be httpsoverHttps
+  const proxyAgent = tunnel.httpsOverHttp({
+    proxy: {
+      host: "myproxyservername",
+      port: myproxyserverport,
+      proxyAuth: "myproxyserverusername:myproxyserverpassword" // Optional, required only if your proxy require authentication
+    }
+  });
+
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount, proxyAgent),
+    httpAgent: proxyAgent
+  });
+
+  ```
+
 ##### Heap-up Notification
 So far the notification messages we sent to phone would appear in the system tray of the phone. Is it possible to make them appear on screen directly? Those messages are called head-up message. We can do that using high importance channels. We can register such channel in `OnCreate` of the main activity:
 ```C# 
