@@ -80,6 +80,7 @@ lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
     }
 });
 ```
+Notice that once data is changed, we can call `notifyDataSetChanged` method of the adapter to refresh the screen.
 
 I have a need to have a list of items, and when tapping an item in the list, show the detail of that item. Found a discussion in https://stackoverflow.com/questions/12522348/how-can-i-make-a-cell-in-a-listview-in-android-expand-and-contract-vertically-wh. But it seems that it is easier to implement it using ExpandableListView instead of ListView
 * https://developer.android.com/reference/android/widget/ExpandableListView
