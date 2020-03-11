@@ -34,8 +34,61 @@ Create an `intent` object to describe where you want to go, then call `startActi
     }
 ```
 
+##### Layout
+The Chapter 4 of Android Programming Succinctly (https://www.syncfusion.com/ebooks/android), User Interface Layouts, discusses
+* linear layout
+* relative layout
+* listview
+* gridview
+
+listview and gridview are good for supporting dynamic data.
+> Data -> Adapter -> AdapterView
+```java
+public class Person {
+    public String firstName;
+    public String lastName;
+    public int age;
+    public int isNew;
+
+    public Person (String firstName, String lastName, int age) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
+        this.isNew = 1;
+    }
+
+    @Override
+    public String toString() {
+        return this.firstName + " " + this.lastName;
+    }
+}
+```
+```java
+// inside the onCreate method of the MainActivity class
+
+data = new ArrayList<Person>();
+data.add(new Person("John", "Smith", 24));
+data.add(new Person("Cindy", "Johnson", 36));
+
+adapter = new ArrayAdapter<Person>(this, android.R.layout.simple_list_item_1, data);
+ListView lv = (ListView) this.findViewById(R.id.listview);
+lv.setAdapter(adapter);
+lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+    public void onItemClick(AdapterView<?> parent, View v, int position, long id) {
+        data.remove(position);
+        adapter.notifyDataSetChanged();
+    }
+});
+```
+
 ##### Data Storage
-The last chapter of Android Succinctly introduces several ways to store data. I have tried Shared Preferences. It is quite easy to use. The value saved survives after I kill the app. The book says it disappears after we uninstall the app.
+The last chapter of Android Succinctly, Chapter 6 Application Data, introduces several ways to store data. 
+* Shared Preferences
+* Internal Storage
+* SQLite
+The values are private to this app. They survive when the app is closed/killed. The book says they are gone when we uninstall the app.
+
+Shared Preferences are quite easy to use.
 ```java
 private static final String SHARED_PREFS_KEY="Count";
 ```
@@ -48,6 +101,10 @@ SharedPreferences.Editor editor = preferences.edit();
 editor.putInt(SHARED_PREFS_KEY, anInt);
 editor.commit();
 ```
+
+I also tried SQLite. Although containing more code, this approach is still straightforward and is quite similar to what we do in SQL Server and Oracle.
+
+Shared Preferences are good to store key value pairs. Internal storage is good for store large amount of text. SQLite is good to store structured data.
 
 ##### How Service Inform Activity of Data Change
 
