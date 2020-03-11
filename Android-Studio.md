@@ -218,6 +218,53 @@ SharedPreferences.Editor editor = preferences.edit();
 editor.putInt(SHARED_PREFS_KEY, anInt);
 editor.commit();
 ```
+
+##### How Service Inform Activity of Data Change
+
+Use `LocalBroadcastManager`.
+
+In the service side, define and send intent
+```java
+LocalBroadcastManager manager = LocalBroadcastManager.getInstance(this);
+Intent intent = new Intent("NEW_STUDENT_REGISTERED")
+  .putExtra("LastName", "Smith")
+  .putExtra("FirstName", "John");
+manager.sendBroadcast(intent);
+```
+
+In the activity side, define and register a receiver
+```java
+public class MainActivity extends AppCompatActivity {
+    private MyBroadcastReceiver receiver;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        ...
+        receiver = new MyBroadcastReceiver();
+        LocalBroadcastManager.getInstance(this).registerReceiver(receiver, new IntentFilter("NEW_STUDENT_REGISTERED"));
+    }
+
+    @Override
+    protected void onDestroy() {
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(receiver);
+        super.onDestroy();
+    }
+
+    private void addStudent(String firstName, String lastName) {
+        ...
+    }
+
+    class MyBroadcastReceiver extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String firstName = intent.getStringExtra("FirstName");
+            String lastName = intent.getStringExtra("LastName");
+            MainActivity.this.addStudent(firstName, lastName);
+        }
+    }
+}
+```
+
 ##### Miscellaneous Resources
 * https://stackoverflow.com/questions/48249633/errorcannot-fit-requested-classes-in-a-single-dex-file-try-supplying-a-main-dex
 * https://stackoverflow.com/questions/39183674/java-lang-nullpointerexception-no-error-message
