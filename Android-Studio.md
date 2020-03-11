@@ -81,6 +81,24 @@ lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
 });
 ```
 
+I have a need to have a list of items, and when tapping an item in the list, show the detail of that item. Found a discussion in https://stackoverflow.com/questions/12522348/how-can-i-make-a-cell-in-a-listview-in-android-expand-and-contract-vertically-wh. But it seems that it is easier to implement it using ExpandableListView instead of ListView
+* https://developer.android.com/reference/android/widget/ExpandableListView
+* https://www.journaldev.com/9942/android-expandablelistview-example-tutorial
+
+```java
+expandableListView.setOnGroupExpandListener(new ExpandableListView.OnGroupExpandListener() {
+    @Override
+    public void onGroupExpand(int groupPosition) {
+        Person p = expandableListTitle.get(groupPosition);
+        p.isNew = 0;
+        expandableListView.invalidateViews();
+    }
+});
+```
+Notice after changing data, we can call `invalidateViews` to refresh the screen.
+ 
+Similar idea can be found for Xamarin Forms in https://www.c-sharpcorner.com/article/xamarin-forms-expandable-listview-with-a-sub-listview-mvvm-pattern/.
+
 ##### Data Storage
 The last chapter of Android Succinctly, Chapter 6 Application Data, introduces several ways to store data. 
 * Shared Preferences
