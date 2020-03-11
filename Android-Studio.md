@@ -221,9 +221,14 @@ editor.commit();
 
 ##### How Service Inform Activity of Data Change
 
-Use `LocalBroadcastManager`.
+There are several ways to achieve that, see
+* https://stackoverflow.com/questions/2468874/how-can-i-update-information-in-an-android-activity-from-a-background-service/2469646
+* https://www.websmithing.com/2011/02/01/how-to-update-the-ui-in-an-android-activity-using-data-from-a-background-service/
+* https://stackoverflow.com/questions/8802157/how-to-use-localbroadcastmanager
 
-In the service side, define and send intent
+It seems that using `LocalBroadcastManager` is the recommended approach.
+
+On the service side, define and send intent
 ```java
 LocalBroadcastManager manager = LocalBroadcastManager.getInstance(this);
 Intent intent = new Intent("NEW_STUDENT_REGISTERED")
@@ -232,7 +237,7 @@ Intent intent = new Intent("NEW_STUDENT_REGISTERED")
 manager.sendBroadcast(intent);
 ```
 
-In the activity side, define and register a receiver
+On the activity side, define and register a receiver
 ```java
 public class MainActivity extends AppCompatActivity {
     private MyBroadcastReceiver receiver;
