@@ -46,6 +46,9 @@ Then there some more advanced views take support dynamic data:
 * gridview
 
 > Data -> Adapter -> AdapterView
+
+The middle man is the adapter, it converts data to views, then the adapterView knows how to arrange these views. Both gridView and listView are adapterViews.
+
 ```java
 public class Person {
     public String firstName;
