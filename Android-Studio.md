@@ -41,7 +41,7 @@ The Chapter 4 of Android Programming Succinctly (https://www.syncfusion.com/eboo
 * grid layout
 These 3 provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed ammount of views that can be all defined in the xml file.
 
-Then there some more advanced views take support dynamic data:
+Then there are some more advanced views take support dynamic data:
 * listview
 * gridview
 
@@ -106,7 +106,7 @@ Notice after changing data, we can call `invalidateViews` to refresh the screen.
  
 Similar idea can be found for Xamarin Forms in https://www.c-sharpcorner.com/article/xamarin-forms-expandable-listview-with-a-sub-listview-mvvm-pattern/.
 
-it seems that listview and grid view are considered legacy now, the recyclerview replaces both of them, see https://stackoverflow.com/questions/50079026/why-are-some-views-inside-the-legacy-tab-in-android-studio-3-1-and-what-replaces.
+it seems that listview and grid view are considered legacy now, the recyclerview (https://developer.android.com/guide/topics/ui/layout/recyclerview就replaces both of them, see https://stackoverflow.com/questions/50079026/why-are-some-views-inside-the-legacy-tab-in-android-studio-3-1-and-what-replaces.
 
 ##### Data Storage
 The last chapter of Android Succinctly, Chapter 6 Application Data, introduces several ways to store data. 
