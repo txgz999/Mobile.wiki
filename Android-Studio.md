@@ -38,10 +38,13 @@ Create an `intent` object to describe where you want to go, then call `startActi
 The Chapter 4 of Android Programming Succinctly (https://www.syncfusion.com/ebooks/android), User Interface Layouts, discusses
 * linear layout
 * relative layout
+* grid layout
+These 3 provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed ammount of views that can be all defined in the xml file.
+
+Then there some more advanced views take support dynamic data:
 * listview
 * gridview
 
-listview and gridview are good for supporting dynamic data.
 > Data -> Adapter -> AdapterView
 ```java
 public class Person {
