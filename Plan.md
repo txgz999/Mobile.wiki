@@ -1,3 +1,7 @@
+##### 3/11/2020
+
+I feel the Android emulator is not stable. Sometimes it simply stops to receive messages. That happens even in house. I verified that by putting the app to the background, then send notification to this app from the FCM console. The solution is rebuild and deploy to phone.
+
 ##### 3/5/2020
 Use Xamarin, check if push notification can appear on screen directly, i.e. can be head-up, by giving channel as high priority.
 Verified.
