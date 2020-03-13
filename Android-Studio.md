@@ -106,7 +106,10 @@ Notice after changing data, we can call `invalidateViews` to refresh the screen.
  
 Similar idea can be found for Xamarin Forms in https://www.c-sharpcorner.com/article/xamarin-forms-expandable-listview-with-a-sub-listview-mvvm-pattern/.
 
-it seems that listview and grid view are considered legacy now, the recyclerview (https://developer.android.com/guide/topics/ui/layout/recyclerview replaces both of them, see https://stackoverflow.com/questions/50079026/why-are-some-views-inside-the-legacy-tab-in-android-studio-3-1-and-what-replaces. To expand item when clicking, see
+it seems that listview and grid view are considered legacy now, the recyclerview
+* https://developer.android.com/guide/topics/ui/layout/recyclerview 
+* https://guides.codepath.com/android/using-the-recyclerview
+replaces both of them, see https://stackoverflow.com/questions/50079026/why-are-some-views-inside-the-legacy-tab-in-android-studio-3-1-and-what-replaces. To expand item when clicking, see
 * https://medium.com/@nikola.jakshic/how-to-expand-collapse-items-in-recyclerview-49a648a403a6
 * https://stackoverflow.com/questions/27203817/recyclerview-expand-collapse-items
 
