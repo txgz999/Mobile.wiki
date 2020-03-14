@@ -1,6 +1,7 @@
-### AndroidManifest.xml
+##### AndroidManifest.xml
 
-##### Intent Filter
+Intent Filter
+
 https://stuff.mit.edu/afs/sipb/project/android/docs/guide/topics/manifest/manifest-intro.html
 > Components advertise their capabilities — the kinds of intents they can respond to — through intent filters. Since the Android system must learn which intents a component can handle before it launches the component, intent filters are specified in the manifest as <intent-filter> elements. A component may have any number of filters, each one describing a different capability.
 >
