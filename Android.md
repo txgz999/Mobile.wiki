@@ -83,8 +83,7 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
         mAdapter = new MyAdapter(myDataset);
         recyclerView.setAdapter(mAdapter);
 ```
-##### AndroidManifest.
-xml
+##### AndroidManifest.xml
 
 Intent Filter
 
