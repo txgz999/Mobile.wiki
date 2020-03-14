@@ -1,5 +1,9 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin.
 
+##### 03/13/2020
+
+I installed Android Studio on my work laptop. It took several times of opening and closing the software before completely finish installing emulator and building project. When I opens Android Studio, it asked for proxy info for grade, but it does not save password. So I need to add it to the global gradle.properties file. I don’t need to find it through file path, it is listed under Android/Gradle Scripts in a project, so I can add password there. Previously I didn’t do that in work desktop because I already add proxy info to gradle.properties file when setting up NativeScript.
+
 ##### First Impression
 
 I like the dropdown on the top left corner. It is like adding a filter to the solution view in Visual Studio (e.g. Show All Files), but is better than that since it has options like Project Source Files, Project Non-Source Files, in addition to Project, which I believe shows all files.
