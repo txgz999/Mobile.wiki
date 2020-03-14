@@ -21,8 +21,8 @@ ListView and GridView are both subset of AdapterView, and they know how to arran
 There are some built-in adapters for ListView and GridView, such as ArrayAdapter, but when using RecyclerView, developers have to create their own adapter class. 
 
 The basic steps to use RecyclerView as follows (see https://developer.android.com/guide/topics/ui/layout/recyclerview):
-* modify the activity layout xml file to include a RecyclerView
-* create a layout xml file for showing a data item
+* modify the activity xml layout file to include a RecyclerView
+* create an xml layout file for showing a data item
 * create an adapter class that based on given data set, create view holders and populate views
 ```java
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
