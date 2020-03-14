@@ -6,7 +6,6 @@ RecyclerView replaces ListView and GridView. There are multiple elements involve
 * ViewHolder
 * View
 * LayoutManager
-* RecyclerView
 
 A view holder holds a view, which provides a visual representation of one data item. The adapter is responsible to convert data set to a set of view holders and fill data to the view. The layout manager is responsible to ask the adapter to create view holders and arrange their positions on the screen.
 
@@ -19,10 +18,71 @@ ListView and GridView are a little bit simpler, they uses the following elements
 
 ListView and GridView are both subset of AdapterView, and they know how to arrange views. Now in RecyclerView this task is assigned to an external separate layout manager. This provides more flexibility of using RecyclerView. Meanwhile Android provides some built-in layout manager, such as LinearLayoutManager, and thus in simple uses, developers don't need to implement their own layout manager.
 
-ListView and GridView can use some built-in adapter, such as ArrayAdapter, but when using RecyclerView, developers have to create their own adapter class. 
+There are some built-in adapters for ListView and GridView, such as ArrayAdapter, but when using RecyclerView, developers have to create their own adapter class. 
 
+The basic steps to use RecyclerView as follows (see https://developer.android.com/guide/topics/ui/layout/recyclerview):
+* modify the activity layout xml file to include a RecyclerView
+* create a layout xml file for showing a data item
+* create an adapter class that based on given data set, create view holders and populate views
+```java
+public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
+    private String[] mDataset;
 
+    // Provide a reference to the views for each data item
+    // Complex data items may need more than one view per item, and
+    // you provide access to all the views for a data item in a view holder
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
+        // each data item is just a string in this case
+        public TextView textView;
+        public MyViewHolder(TextView v) {
+            super(v);
+            textView = v;
+        }
+    }
 
+    // Provide a suitable constructor (depends on the kind of dataset)
+    public MyAdapter(String[] myDataset) {
+        mDataset = myDataset;
+    }
+
+    // Create new views (invoked by the layout manager)
+    @Override
+    public MyAdapter.MyViewHolder onCreateViewHolder(ViewGroup parent,
+                                                     int viewType) {
+        // create a new view
+        TextView v = (TextView) LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.my_text_view, parent, false);
+
+        MyViewHolder vh = new MyViewHolder(v);
+        return vh;
+    }
+
+    // Replace the contents of a view (invoked by the layout manager)
+    @Override
+    public void onBindViewHolder(MyViewHolder holder, int position) {
+        // - get element from your dataset at this position
+        // - replace the contents of the view with that element
+        holder.textView.setText(mDataset[position]);
+
+    }
+
+    // Return the size of your dataset (invoked by the layout manager)
+    @Override
+    public int getItemCount() {
+        return mDataset.length;
+    }
+}
+```
+* in the activity class, add code to create and use data set, layout manager and adapter
+```java
+        recyclerView = (RecyclerView) this.findViewById(R.id.my_recycler_view);
+        layoutManager = new LinearLayoutManager(this);
+        recyclerView.setLayoutManager(layoutManager);
+
+        String[] myDataset = new String[] { "Test1", "Test2" };
+        mAdapter = new MyAdapter(myDataset);
+        recyclerView.setAdapter(mAdapter);
+```
 ##### AndroidManifest.
 xml
 
