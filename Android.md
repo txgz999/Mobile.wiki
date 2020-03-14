@@ -16,7 +16,7 @@ ListView and GridView are a little bit simpler, they uses the following elements
 * View
 * Adapter
 
-ListView and GridView are both subset of AdapterView, and they know how to arrange views. Now in RecyclerView this task is assigned to an external separate layout manager. This provides more flexibility of using RecyclerView. Meanwhile Android provides some built-in layout manager, such as LinearLayoutManager, and thus in simple uses, developers don't need to implement their own layout manager.
+ListView and GridView are both subset of AdapterView, and they know how to arrange views. Now in RecyclerView this task is assigned to an external separate layout manager. This provides more flexibility of using RecyclerView. Meanwhile Android provides some built-in layout manager, such as LinearLayoutManager and GridLayoutManager, and thus in simple uses, developers don't need to implement their own layout manager.
 
 There are some built-in adapters for ListView and GridView, such as ArrayAdapter, but when using RecyclerView, developers have to create their own adapter class. 
 
