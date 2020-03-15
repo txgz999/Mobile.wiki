@@ -16,7 +16,7 @@ ListView and GridView are a little bit simpler, they uses the following elements
 * View
 * Adapter
 
-ListView and GridView are both subset of AdapterView, and they know how to arrange views. Now in RecyclerView this task is assigned to an external separate layout manager. This provides more flexibility of using RecyclerView. Meanwhile Android provides some built-in layout manager, such as LinearLayoutManager and GridLayoutManager, and thus in simple uses, developers don't need to implement their own layout manager.
+ListView and GridView are both subset of AdapterView, and they know how to arrange views. Now in RecyclerView this task is assigned to an external separate layout manager. This provides more flexibility of using RecyclerView. Meanwhile Android provides some built-in layout manager, such as LinearLayoutManager and GridLayoutManager, and thus in simple uses, developers don't need to implement their own layout manager. The reason RecyclerView can cover both ListView and GridView is RecyclerView abstracts the difference of these two legacy views into layout manager level.
 
 There are some built-in adapters for ListView and GridView, such as ArrayAdapter, but when using RecyclerView, developers have to create their own adapter class. 
 
@@ -83,6 +83,17 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
         mAdapter = new MyAdapter(myDataset);
         recyclerView.setAdapter(mAdapter);
 ```
+
+##### Expandable RecyclerView
+
+How can we split the view of each data item into two parts: the top part is always visible, but the bottom becomes visible only when user clicks the top part? I found the following example:
+* https://android.jlelse.eu/get-expandable-recyclerview-in-a-simple-way-8946046b4573
+* https://github.com/RohitSurwase/AndroidDesignPatterns/blob/master/dynamic-recycler-view/src/main/java/com/rohitss/dynamicrecycler/RecyclerDataAdapter.java
+
+The item view xml layout file contains both the top and the bottom parts. In the OnBindViewHolder method of the adapter, we hide the detail part. We should not hide the detail part in the xml layout file because a view holder can be reused for different data items.
+
+We make the view holder as a click listener, and make it listens to the click of the top and bottom parts, then respond accordingly. For example, when user clicks the top part, we will make the bottom part visible. Notice that android does not support event bubbling.
+
 ##### AndroidManifest.xml
 
 Intent Filter
