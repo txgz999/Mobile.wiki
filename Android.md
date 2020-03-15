@@ -91,8 +91,72 @@ How can we split the view of each data item into two parts: the top part is alwa
 * https://github.com/RohitSurwase/AndroidDesignPatterns/blob/master/dynamic-recycler-view/src/main/java/com/rohitss/dynamicrecycler/RecyclerDataAdapter.java
 
 The item view xml layout file contains both the top and the bottom parts. In the OnBindViewHolder method of the adapter, we hide the detail part. We should not hide the detail part in the xml layout file because a view holder can be reused for different data items.
+```java
+public class PersonAdapter extends RecyclerView.Adapter<PersonViewHolder> {
+    private List<Person> mDataset;
+
+    public PersonAdapter(List<Person> dataset) {
+        this.mDataset = dataset;
+    }
+
+    @NonNull
+    @Override
+    public PersonViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.person, parent, false);
+        PersonViewHolder vh = new PersonViewHolder(v);
+        return vh;
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull PersonViewHolder holder, int position) {
+        Person p = this.mDataset.get(position);
+        ((TextView) holder.personView.findViewById(R.id.firstname)).setText(p.firstName);
+        ((TextView) holder.personView.findViewById(R.id.lastname)).setText(p.lastName);
+        ((TextView) holder.personView.findViewById(R.id.birthdate)).setText(p.birthDate.toString());
+        holder.personView.findViewById(R.id.detail).setVisibility(View.GONE);
+    }
+
+    @Override
+    public int getItemCount() {
+        return mDataset.size();
+    }
+}
+```
 
 We make the view holder as a click listener, and make it listens to the click of the top and bottom parts, then respond accordingly. For example, when user clicks the top part, we will make the bottom part visible. Notice that android does not support event bubbling.
+```java
+public class PersonViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
+    public View personView;
+    private LinearLayout mainView;
+    private LinearLayout detailView;
+
+    public PersonViewHolder(View view) {
+        super(view);
+        this.personView = view;
+        mainView = view.findViewById(R.id.main);
+        mainView.setOnClickListener(this);
+        detailView = view.findViewById(R.id.detail);
+        detailView.setOnClickListener(this);
+    }
+
+    @Override
+    public void onClick(View view) {
+        if(view.getId()==R.id.main) {
+            if (detailView.getVisibility() == View.GONE) {
+                detailView.setVisibility(View.VISIBLE);
+            }
+            else
+            {
+                detailView.setVisibility(View.GONE);
+            }
+        }
+        else {
+
+        }
+    }
+}
+```
 
 ##### AndroidManifest.xml
 
