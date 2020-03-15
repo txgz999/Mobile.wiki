@@ -143,6 +143,7 @@ public class PersonViewHolder extends RecyclerView.ViewHolder implements View.On
             {
                 detailView.setVisibility(View.GONE);
             }
+            mData.detailVisible = !mData.detailVisible;
         }
         else {
 
