@@ -84,52 +84,45 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
         recyclerView.setAdapter(mAdapter);
 ```
 
+The adaptor has a base class, and thus has a very clear methods signature to override:
+* onCreateViewHolder
+* onBindViewHolder
+* getItemCount
+
+The reason that RecyclerView can be used to display huge amount of data is it does not create one view holder for each data item. It only create enough that can occupy the screen and plus a few more, and when user scroll the screen, those view holders are reused to display new data item coming to the screen. The `onCreateViewHolder` method is called by the layout manager to create view holder, and the `onBindViewHolder` is called by the layout manager when it is going to display a new data item. We can easily verify that be loading a large amount of data, then in these two methods, log the position value passed to these method.
+
 ##### Expandable RecyclerView
 
-How can we split the view of each data item into two parts: the top part is always visible, but the bottom becomes visible only when user clicks the top part? I found the following example:
+How can we split the view of each data item into two portions: the top portion is always visible, but the bottom becomes visible only when user clicks the top portion? I found the following example:
 * https://android.jlelse.eu/get-expandable-recyclerview-in-a-simple-way-8946046b4573
 * https://github.com/RohitSurwase/AndroidDesignPatterns/blob/master/dynamic-recycler-view/src/main/java/com/rohitss/dynamicrecycler/RecyclerDataAdapter.java
 
-The item view xml layout file contains both the top and the bottom parts. In the OnBindViewHolder method of the adapter, we hide the detail part. We should not hide the detail part in the xml layout file because a view holder can be reused for different data items.
+The item view xml layout file contains both the top and the bottom portions. Where should we initially hide the bottom portion?
+* Can we do that in the view xml file to set the visibility for the bottom portion? We can't. This file is used when we create a view holder. If we do that way, when the view holder is reused to represent a new data item, the bottom portion of the new data item would be visible automatically if the one for the previous data item is visible
+* Can we do that in the `onBindViewHolder` method to hide the bottom portion? We can't. If we do that way, say we have a data item with visible bottom portion, now we scroll it off the screen then scroll it back to screen. At that time, this data item might be bound to a new view holder, and then the bottom portion is not visible anymore.
+
+To correct resolve this issue, we need to realize that whether the bottom portion is visible or not is a data item level information, and thus should be stored with the data item.
 ```java
-public class PersonAdapter extends RecyclerView.Adapter<PersonViewHolder> {
-    private List<Person> mDataset;
+public class Person {
+    public String lastName;
+    public String firstName;
+    public LocalDate birthDate;
+    public boolean detailVisible;
 
-    public PersonAdapter(List<Person> dataset) {
-        this.mDataset = dataset;
-    }
-
-    @NonNull
-    @Override
-    public PersonViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View v = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.person, parent, false);
-        PersonViewHolder vh = new PersonViewHolder(v);
-        return vh;
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull PersonViewHolder holder, int position) {
-        Person p = this.mDataset.get(position);
-        ((TextView) holder.personView.findViewById(R.id.firstname)).setText(p.firstName);
-        ((TextView) holder.personView.findViewById(R.id.lastname)).setText(p.lastName);
-        ((TextView) holder.personView.findViewById(R.id.birthdate)).setText(p.birthDate.toString());
-        holder.personView.findViewById(R.id.detail).setVisibility(View.GONE);
-    }
-
-    @Override
-    public int getItemCount() {
-        return mDataset.size();
+    public Person(String lastName, String firstName, LocalDate birthDate) {
+        this.lastName = lastName;
+        this.firstName = firstName;
+        this.birthDate = birthDate;
+        detailVisible = false;
     }
 }
 ```
-
-We make the view holder as a click listener, and make it listens to the click of the top and bottom parts, then respond accordingly. For example, when user clicks the top part, we will make the bottom part visible. Notice that android does not support event bubbling.
 ```java
 public class PersonViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
     public View personView;
     private LinearLayout mainView;
     private LinearLayout detailView;
+    private Person mData;
 
     public PersonViewHolder(View view) {
         super(view);
@@ -155,8 +148,47 @@ public class PersonViewHolder extends RecyclerView.ViewHolder implements View.On
 
         }
     }
+
+    public void bind(Person p) {
+        mData = p;
+        ((TextView) personView.findViewById(R.id.firstname)).setText(p.firstName);
+        ((TextView) personView.findViewById(R.id.lastname)).setText(p.lastName);
+        ((TextView) personView.findViewById(R.id.birthdate)).setText(p.birthDate.toString());
+        detailView.setVisibility((p.detailVisible)?View.VISIBLE:View.GONE);
+    }
 }
 ```
+```java
+public class PersonAdapter extends RecyclerView.Adapter<PersonViewHolder> {
+    private List<Person> mDataset;
+
+    public PersonAdapter(List<Person> dataset) {
+        this.mDataset = dataset;
+    }
+
+    @NonNull
+    @Override
+    public PersonViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.person, parent, false);
+        PersonViewHolder vh = new PersonViewHolder(v);
+        return vh;
+    }
+
+    public void onBindViewHolder(@NonNull PersonViewHolder holder, int position) {
+        Log.w("Adapter", Integer.toString(position));
+        Person p = this.mDataset.get(position);
+        holder.bind(p);
+    }
+
+    @Override
+    public int getItemCount() {
+        return mDataset.size();
+    }
+}
+```
+
+We make the view holder as a click listener, and make it listens to the click of the top and bottom parts, then respond accordingly. For example, when user clicks the top part, we will make the bottom part visible. Notice that android does not support event bubbling.
 
 ##### AndroidManifest.xml
 
