@@ -1,5 +1,9 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin.
 
+##### 03/15/2020
+
+In the morning when I reopen my laptop and start Android Studio, I noticed that the Logcat is empty when I run the app, and inside the Logcat, the emulator selection dropdown listed the emulator I use as offline while the emulator is running. Found the discussion in https://stackoverflow.com/questions/3152681/android-emulator-5554-offline. The solution what works for me is in Android Studio, go to Tools->AVD Manager, find the emulator I use from the list, make sure to turn if off, then select "Wipe Data" from the dropdown.
+
 ##### 03/13/2020
 
 I installed Android Studio on my work laptop. It took several times of opening and closing the software before completely finish installing emulator and building project. When I opens Android Studio, it asked for proxy info for grade, but it does not save password. So I need to add it to the global gradle.properties file. I don’t need to find it through file path, it is listed under Android/Gradle Scripts in a project, so I can add password there. Previously I didn’t do that in work desktop because I already add proxy info to gradle.properties file when setting up NativeScript.
