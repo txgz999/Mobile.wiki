@@ -79,12 +79,15 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
         layoutManager = new LinearLayoutManager(this);
         recyclerView.setLayoutManager(layoutManager);
 
-        String[] myDataset = new String[] { "Test1", "Test2" };
+        List<Person> data = new ArrayList<Person>();
+        for(int i=0; i<=100; i++) {
+            data.add(new Person("Smith" + i, "John", LocalDate.of(1980+ i, Month.MARCH, 12)));
+        }
         mAdapter = new MyAdapter(myDataset);
         recyclerView.setAdapter(mAdapter);
 ```
 
-The adaptor has a base class, and thus has a very clear methods signature to override:
+The adapter has a base class, and thus has a very clear methods signature to override:
 * onCreateViewHolder
 * onBindViewHolder
 * getItemCount
@@ -190,6 +193,15 @@ public class PersonAdapter extends RecyclerView.Adapter<PersonViewHolder> {
 ```
 
 We make the view holder as a click listener, and make it listens to the click of the top and bottom parts, then respond accordingly. For example, when user clicks the top part, we will make the bottom part visible. Notice that android does not support event bubbling.
+
+When data changes, we notify the screen to change according by calling the `notifyDataSetChanged` method of the adapter:
+```java
+private void addPerson(String lastName, String firstName, LocalDate birthDate) {
+         Person p = new Person(lastName, firstName, birthDate);
+         this.myDataset.add(0, p);
+         this.mAdapter.notifyDataSetChanged();
+    }
+```
 
 ##### AndroidManifest.xml
 
