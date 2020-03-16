@@ -5,7 +5,7 @@ I tried to setup NativeScript on my company laptop, after installing Android Stu
 
 Then I start the emulator and execute `tns run Android —-emulator` and it completes in a few minutes. I don’t even need to set NO_UPDATE_NOTIFIER.
 
-When I set up Android Studio, I had to add proxy information to gradle.properties file, so I don’t need to do it when setting up NativeScript. I didn’t add proxy information to the gradle wrapper properties file, may be it is copied from gradle.properties somehow.
+When I set up Android Studio, I had to add proxy information to gradle.properties file, so I don’t need to do it when setting up NativeScript. I didn’t add proxy information to the gradle wrapper properties file, and I checked that the proxy information is not in the global and local versions of this file. Therefore it is likely not needed.
 
 ##### Batch
 I write a small batch file ns.bat, to automate the process from creating the project to building and deploying to an emulator. The whole process lasts 5 minutes.
