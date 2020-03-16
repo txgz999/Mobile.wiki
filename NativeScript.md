@@ -1,3 +1,10 @@
+##### Company Laptop Setup
+I tried to setup NativeScript on my company laptop, after installing Android Studio. This time the setup is extremely smooth
+* set proxy info for tns
+* set the ANDROID_HOME and JAVA_HOME environment variables, both values can be copied from Android Studio menu Files->Project Structure
+
+Then I start the emulator and execute `tns run Android —-emulator` and it completes in a few minutes. I don’t even need to set NO_UPDATE_NOTIFIER.
+
 ##### Batch
 I write a small batch file ns.bat, to automate the process from creating the project to building and deploying to an emulator. The whole process lasts 5 minutes.
 ```cmd
