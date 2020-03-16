@@ -1,5 +1,9 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin.
 
+##### 03/16/2020
+
+Another nice feature: when I copy a bunch of code to a new java class file, I got prompted for bringing all the import clauses that are needed for this bunch of code.
+
 ##### 03/15/2020
 
 In the morning when I reopen my laptop and start Android Studio, I noticed that the Logcat is empty when I run the app, and inside the Logcat, the emulator selection dropdown listed the emulator I use as offline while the emulator is running. Found the discussion in https://stackoverflow.com/questions/3152681/android-emulator-5554-offline. The solution what works for me is in Android Studio, go to Tools->AVD Manager, find the emulator I use from the list, make sure to turn if off, then select "Wipe Data" from the dropdown.
