@@ -55,11 +55,13 @@ In the Android-specific project
 
     namespace xfApp1.Droid
     {
+        [Obsolete]
         [Service]
         [IntentFilter(new[] { "com.google.firebase.INSTANCE_ID_EVENT" })]
         public class MyFirebaseIIDService : FirebaseInstanceIdService
         {
             const string TAG = "MyFirebaseIIDService";
+            [Obsolete]
             public override void OnTokenRefresh()
             {
                 var token = FirebaseInstanceId.Instance.Token;
