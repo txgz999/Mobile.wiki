@@ -1,5 +1,11 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin.
 
+##### 03/17/2020 How to create icon
+Icons and images stored in the drawable folder by be used in xml layout file easily (e.g. ImasgeView has a src property). But how to create icons and images? Android supports images in xml and png format, but no in svg format. One easy approach is to down a svg file from internet, then convert it to xml file (https://stackoverflow.com/questions/33382390/)
+> a simple way would be to first download your desired image in SVG format, then go to drawable>New>Vector Asset and select Local file(SVG, PSD), locate your SVG File and click Next>Finish
+
+Once I have the xml file, I can easily modify the xml content to change color to be the one I like.
+
 ##### 03/16/2020
 
 Another nice feature: when I copy a bunch of code to a new java class file, I got prompted for bringing all the import clauses that are needed for this bunch of code.
