@@ -1,5 +1,7 @@
 ##### 3/18/2020
 
+One thing confused me is the AndroidManifest.xml contains a little different FCM related stuff (e.g. permission and intent filter) in different approaches. The reason is the packages they use can also bring permissions and intent filters. These things are combined with the ones set in AndroidManifest.xml to form the whole permissions and intent filters for the app.
+
 My emulator stoped received message yesterday evening. I wiped out the data on the emulator, then run the app again, and resolved the issue.
 
 ##### Mobile Challenge
