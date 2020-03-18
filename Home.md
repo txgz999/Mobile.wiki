@@ -1,3 +1,7 @@
+##### 3/18/2020
+
+My emulator stoped received message yesterday evening. I wiped out the data on the emulator, then run the app again, and resolved the issue.
+
 ##### Mobile Challenge
 
 * choose push message type: data message vs notification message: plan to use data message with local message. It can behave the same no matter if the app is on foreground, on background, or not running
