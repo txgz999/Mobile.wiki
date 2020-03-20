@@ -1,5 +1,35 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin.
 
+##### Useful Android Studio Shortcuts
+* Format file: Ctrl+Alt+L
+* Remove unused imports: Ctrl+Alt+O
+* Rename class: Shift+F6
+
+##### Code Structure
+Android Studio project templates suggest certain ways to organize code. The Login Activity templates shows the following structure:
+* data: LoginRepository, Result
+* data/model: LoginInUser
+* ui/login: LoginActivity, LoggedInUserView, LoginViewModel, LoginResult
+
+##### Screen Density
+We can provide different images with the same file name for different density
+* https://developer.android.com/training/multiscreen/screendensities
+To check the screen density of the emulator, I installed "Droid Info" from Google Store,
+which tells my emulator's software density is 420dpi, thus it belongs to the category of xhdpi: Resources for extra-high-density (xhdpi) screens (~320dpi).
+
+The following documents explains the status icon staandard
+* https://stuff.mit.edu/afs/sipb/project/android/docs/guide/practices/ui_guidelines/icon_design_status_bar.html
+
+For xhdpi (320 dpi) (Extra-high density screen), the proper status icon side is 48*48 px
+
+> You can also include a few pixels of padding in status bar icons to maintain a consistent visual weight with adjacent icons. For example, a 48 x 48 pixel xhdpi status bar icon can contain a 44 x 44 pixel shape with 2 pixels on each side for padding.
+
+##### Android version vs api version(level)
+
+https://stackoverflow.com/questions/9057396/what-does-api-level-mean
+> API level is basically the Android version. Instead of using the Android version name (eg 2.0, 2.3, 3.0, etc) an integer number is used. This number is increased with each version. Android 1.6 is API Level 4, Android 2.0 is API Level 5, Android 2.0.1 is API Level 6, and so on.
+
+
 ##### 03/17/2020 How to create icon
 Icons and images stored in the drawable folder by be used in xml layout file easily (e.g. ImasgeView has a src property). But how to create icons and images? Android supports images in xml and png format, but no in svg format. One easy approach is to down a svg file from internet, then convert it to xml file (https://stackoverflow.com/questions/33382390/)
 > a simple way would be to first download your desired image in SVG format, then go to drawable>New>Vector Asset and select Local file(SVG, PSD), locate your SVG File and click Next>Finish
