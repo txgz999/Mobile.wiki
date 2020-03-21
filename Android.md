@@ -1,3 +1,20 @@
+##### Referring to View
+
+In Android, controls are called views.
+```java
+TextView viewById = (TextView) this.findViewById(R.id.textView);
+viewById.setText("This is my test");
+```
+
+##### Navigation
+Create an `intent` object to describe where you want to go, then call `startActivity` (remember activity means page/screen)
+```java
+    public void next(View view) {
+        Intent intent = new Intent(this, Main2Activity.class);
+        startActivity(intent);
+    }
+```
+
 ##### Global String Constants
 
 In a .Net project, there is no standard way to define project level constants, used by multiple classes. In Android, we can define them in res/values/strings.xml, then we can refer the string anywhere in code using `R.string.`.
