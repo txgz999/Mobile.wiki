@@ -65,23 +65,6 @@ If your project needs something to run, use implementation.
    implementation 'com.google.firebase:firebase-messaging:20.1.1'
 ```
 
-##### Referring to View
-
-In Android, controls are called views.
-```java
-TextView viewById = (TextView) this.findViewById(R.id.textView);
-viewById.setText("This is my test");
-```
-
-##### Navigation
-Create an `intent` object to describe where you want to go, then call `startActivity` (remember activity means page/screen)
-```java
-    public void next(View view) {
-        Intent intent = new Intent(this, Main2Activity.class);
-        startActivity(intent);
-    }
-```
-
 ##### Layout
 The Chapter 4 of Android Programming Succinctly (https://www.syncfusion.com/ebooks/android), User Interface Layouts, discusses
 * linear layout
