@@ -149,7 +149,8 @@ The last chapter of Android Succinctly, Chapter 6 Application Data, introduces s
 * Shared Preferences
 * Internal Storage
 * SQLite
-The values are private to this app. They survive when the app is closed/killed. The book says they are gone when we uninstall the app.
+
+Values are private to this app. They survive when the app is closed/killed. They are gone when we uninstall the app.
 
 Shared Preferences are quite easy to use.
 ```java
