@@ -1,3 +1,7 @@
+##### 03/20/2020
+
+In a .Net project, there is no standard way to define project level constants, used by multiple classes. In Android, we can define them in res/values/strings.xml, then we can refer the string anywhere in code using `R.string.`.
+
 ##### RecyclerView
 
 RecyclerView replaces ListView and GridView. There are multiple elements involved in creating a RecyclerView:
