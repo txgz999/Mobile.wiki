@@ -1,3 +1,8 @@
+##### Communication with Server
+It seems that the Volley library is the recommended way. See https://developer.android.com/training/volley. Add 
+* implementation 'com.android.volley:volley:1.1.1'
+to the build.gradle at app level and do a sync. Then we can create either StringRequest or JsonObjectRequest, depends on the response data type, and send requests to server. The good thing of Volley if the sending request and waiting for response are done in worker threads, while the call to Volley is done at main thread, and the result is sending back to the main thread. So the use of work thread is just a implementation detail that the use of the Volley library does not need to care about.
+
 ##### How Service Informs Activity of Data Change
 
 There are several ways to achieve that, see
