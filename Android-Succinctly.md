@@ -114,4 +114,4 @@ editor.commit();
 
 I also tried SQLite. Although containing more code, this approach is still straightforward and is quite similar to what we do in SQL Server and Oracle.
 
-Shared Preferences are good to store key value pairs. Internal storage is good for store large amount of plain data. SQLite is good to store structured data.
+Shared Preferences are good for storing key value pairs. Internal storage is good for storing large amount of plain data. SQLite is good for storing structured data.
