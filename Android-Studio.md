@@ -29,7 +29,6 @@ For xhdpi (320 dpi) (Extra-high density screen), the proper status icon side is 
 https://stackoverflow.com/questions/9057396/what-does-api-level-mean
 > API level is basically the Android version. Instead of using the Android version name (eg 2.0, 2.3, 3.0, etc) an integer number is used. This number is increased with each version. Android 1.6 is API Level 4, Android 2.0 is API Level 5, Android 2.0.1 is API Level 6, and so on.
 
-
 ##### 03/17/2020 How to create icon
 Icons and images stored in the drawable folder by be used in xml layout file easily (e.g. ImasgeView has a src property). But how to create icons and images? Android supports images in xml and png format, but no in svg format. One easy approach is to down a svg file from internet, then convert it to xml file (https://stackoverflow.com/questions/33382390/)
 > a simple way would be to first download your desired image in SVG format, then go to drawable>New>Vector Asset and select Local file(SVG, PSD), locate your SVG File and click Next>Finish
