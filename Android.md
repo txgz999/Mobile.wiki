@@ -1,3 +1,54 @@
+##### How Service Informs Activity of Data Change
+
+There are several ways to achieve that, see
+* https://stackoverflow.com/questions/2468874/how-can-i-update-information-in-an-android-activity-from-a-background-service/2469646
+* https://www.websmithing.com/2011/02/01/how-to-update-the-ui-in-an-android-activity-using-data-from-a-background-service/
+* https://stackoverflow.com/questions/8802157/how-to-use-localbroadcastmanager
+
+It seems that using `LocalBroadcastManager` is the recommended approach.
+
+On the service side, define and send intent
+```java
+LocalBroadcastManager manager = LocalBroadcastManager.getInstance(this);
+Intent intent = new Intent("NEW_STUDENT_REGISTERED")
+  .putExtra("LastName", "Smith")
+  .putExtra("FirstName", "John");
+manager.sendBroadcast(intent);
+```
+
+On the activity side, define and register a receiver
+```java
+public class MainActivity extends AppCompatActivity {
+    private MyBroadcastReceiver receiver;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        ...
+        receiver = new MyBroadcastReceiver();
+        LocalBroadcastManager.getInstance(this).registerReceiver(receiver, new IntentFilter("NEW_STUDENT_REGISTERED"));
+    }
+
+    @Override
+    protected void onDestroy() {
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(receiver);
+        super.onDestroy();
+    }
+
+    private void addStudent(String firstName, String lastName) {
+        ...
+    }
+
+    class MyBroadcastReceiver extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String firstName = intent.getStringExtra("FirstName");
+            String lastName = intent.getStringExtra("LastName");
+            MainActivity.this.addStudent(firstName, lastName);
+        }
+    }
+}
+```
+
 ##### Referring to View
 
 In Android, controls are called views.
