@@ -169,57 +169,6 @@ I also tried SQLite. Although containing more code, this approach is still strai
 
 Shared Preferences are good to store key value pairs. Internal storage is good for store large amount of text. SQLite is good to store structured data.
 
-##### How Service Inform Activity of Data Change
-
-There are several ways to achieve that, see
-* https://stackoverflow.com/questions/2468874/how-can-i-update-information-in-an-android-activity-from-a-background-service/2469646
-* https://www.websmithing.com/2011/02/01/how-to-update-the-ui-in-an-android-activity-using-data-from-a-background-service/
-* https://stackoverflow.com/questions/8802157/how-to-use-localbroadcastmanager
-
-It seems that using `LocalBroadcastManager` is the recommended approach.
-
-On the service side, define and send intent
-```java
-LocalBroadcastManager manager = LocalBroadcastManager.getInstance(this);
-Intent intent = new Intent("NEW_STUDENT_REGISTERED")
-  .putExtra("LastName", "Smith")
-  .putExtra("FirstName", "John");
-manager.sendBroadcast(intent);
-```
-
-On the activity side, define and register a receiver
-```java
-public class MainActivity extends AppCompatActivity {
-    private MyBroadcastReceiver receiver;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        ...
-        receiver = new MyBroadcastReceiver();
-        LocalBroadcastManager.getInstance(this).registerReceiver(receiver, new IntentFilter("NEW_STUDENT_REGISTERED"));
-    }
-
-    @Override
-    protected void onDestroy() {
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(receiver);
-        super.onDestroy();
-    }
-
-    private void addStudent(String firstName, String lastName) {
-        ...
-    }
-
-    class MyBroadcastReceiver extends BroadcastReceiver {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            String firstName = intent.getStringExtra("FirstName");
-            String lastName = intent.getStringExtra("LastName");
-            MainActivity.this.addStudent(firstName, lastName);
-        }
-    }
-}
-```
-
 ##### Miscellaneous Resources
 * https://stackoverflow.com/questions/48249633/errorcannot-fit-requested-classes-in-a-single-dex-file-try-supplying-a-main-dex
 * https://stackoverflow.com/questions/39183674/java-lang-nullpointerexception-no-error-message
