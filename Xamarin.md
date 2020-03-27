@@ -1,3 +1,13 @@
+##### Add FCM Support to Android Xamarin Project
+
+I have problem to install Xamarin.GooglePlayServices.Base in a Xamarin Android project (have no problem in the Android project in Xamarin Forms projects). Got errors like the following:
+> Version conflict detected for Xamarin.Android.Support.Compat. Install/reference Xamarin.Android.Support.Compat 28.0.0.3 directly to project xaapp1 to resolve this issue. 
+ xaapp1 -> Xamarin.Essentials 1.3.1 -> Xamarin.Android.Support.Compat (>= 28.0.0.3) 
+ xaapp1 -> Xamarin.GooglePlayServices.Base 71.1610.0 -> Xamarin.GooglePlayServices.Basement 71.1620.0 -> Xamarin.Android.Support.v4 28.0.0.1 -> Xamarin.Android.Support.Compat (= 28.0.0.1).	xaapp1	C:\Notes\200327\xaapp1\xaapp1.csproj
+The reason is this project installs the Xamarin.Essentials 1.3.1 package, which depends on Xamarin.Android.Support.Compat 28.0.0.3 or above, but the Xamarin.GooglePlayServices.Base 71.1610.0 package depends on Xamarin.Android.Support.Compat 28.0.0.1.
+
+The solution is uninstall Xamarin.Essentials 1.3.1 package, then install Xamarin.Essentials 1.3.0 package, tne I am alble to install the additional packages to support FCM.
+
 ##### Installation
 On my work laptop, I installed Android Studio and then Visual Studio 2019 with Mobile development. After I install Android SDK and create Android emulation device, and no problem in build but when I try to run my Xamarin Android app, got the following error
 > Device error: PANIC: Broken AVD system path. Check your ANDROID_SDK_ROOT value [C:\Program Files (x86)\Android\android-sdk]!
