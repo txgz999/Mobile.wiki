@@ -1,3 +1,10 @@
+##### Hide Keyboard
+How can I hide keyboard, which was brought up by user typing in a text field, when user clicks a button? See the discussion in https://stackoverflow.com/questions/13593069/androidhide-keyboard-after-button-click:
+```java
+InputMethodManager imm = (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
+```
+
 ##### Communication with Server
 It seems that the Volley library is the recommended way. See https://developer.android.com/training/volley. First add 
 * implementation 'com.android.volley:volley:1.1.1'
