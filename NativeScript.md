@@ -68,7 +68,7 @@ systemProp.https.proxyPort=myproxyserverport
 systemProp.https.proxyUser=myproxyserverusername
 systemProp.https.proxyPassword=myproxyserverpassword
 ```
-* add proxy info to the gradle setting in C:\Users\mynetworkusername\.gradle\gradle.properties (create one if not existing):
+* add proxy info to the gradle setting in C:\Users\mynetworkusername\\.gradle\gradle.properties (create one if not existing):
 ```
 org.gradle.daemon=true
 org.gradle.parallel=true
