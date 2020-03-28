@@ -6,7 +6,30 @@ I have problem to install Xamarin.GooglePlayServices.Base in a Xamarin Android p
  xaapp1 -> Xamarin.GooglePlayServices.Base 71.1610.0 -> Xamarin.GooglePlayServices.Basement 71.1620.0 -> Xamarin.Android.Support.v4 28.0.0.1 -> Xamarin.Android.Support.Compat (= 28.0.0.1).	xaapp1	C:\Notes\200327\xaapp1\xaapp1.csproj
 The reason is this project installs the Xamarin.Essentials 1.3.1 package, which depends on Xamarin.Android.Support.Compat 28.0.0.3 or above, but the Xamarin.GooglePlayServices.Base 71.1610.0 package depends on Xamarin.Android.Support.Compat 28.0.0.1.
 
-The solution is uninstall Xamarin.Essentials 1.3.1 package, then install Xamarin.Essentials 1.3.0 package, tne I am alble to install the additional packages to support FCM.
+The solution is uninstall Xamarin.Essentials 1.3.1 package, then install Xamarin.Essentials 1.3.0 package, then I am able to install the additional packages to support FCM.
+
+From the package dependency tree, I can explain the reason I need to downgrade dependency of Xamarin.Essentials from 1.3.1  to 1.3.0:
+
+Xamarin.GooglePlayServices.Base 71.1610.0
+-> Xamarin.GooglePlayServices.Basement (>= 71.1620.0)
+
+Xamarin.GooglePlayServices.Basement 71.1620.0
+-> Xamarin.Android.Support.v4 28.0.0.1 
+-> Xamarin.Android.Support.Compat 28.0.0.1
+
+Android App (Xamarin) project
+-> Xamarin.Essentials 1.3.1  
+-> Xamarin.Android.Support.Compat (>= 28.0.0.3)
+
+Xamarin.Essentials 1.3.0 
+-> Xamarin.Android.Support.Compat (>= 28.0.0.1)
+
+But I cannot explain the same issue does not appear in Mobile App (Xamarin.Forms) Android Project, since it also uses Xamarin.Essentials 1.3.1:
+
+Mobile App (Xamarin.Forms) Android Project
+-> Mobile App (Xamarin.Forms) Shared project
+-> Xamarin.Essentials 1.3.1  
+-> Xamarin.Android.Support.Compat (>= 28.0.0.3)
 
 ##### Installation
 On my work laptop, I installed Android Studio and then Visual Studio 2019 with Mobile development. After I install Android SDK and create Android emulation device, and no problem in build but when I try to run my Xamarin Android app, got the following error
