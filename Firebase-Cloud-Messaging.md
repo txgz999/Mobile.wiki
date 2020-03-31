@@ -47,7 +47,7 @@ In the Android-specific project
       </intent-filter>
     </receiver>
     ```
-* Add a MyFirebaseIIDService.cs file with the following content:
+* Add a FCMService.cs file with the following content:
     ```C#
     using Android.App;
     using Firebase.Iid;
@@ -55,16 +55,14 @@ In the Android-specific project
 
     namespace xfApp1.Droid
     {
-        [Obsolete]
         [Service]
-        [IntentFilter(new[] { "com.google.firebase.INSTANCE_ID_EVENT" })]
-        public class MyFirebaseIIDService : FirebaseInstanceIdService
+        [IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
+        public class FCMService : FirebaseMessagingService
         {
-            const string TAG = "MyFirebaseIIDService";
-            [Obsolete]
-            public override void OnTokenRefresh()
+            const string TAG = "FCMService";
+
+            public overridevoid OnNewToken(string token)
             {
-                var token = FirebaseInstanceId.Instance.Token;
                 Log.Debug(TAG, "Token: " + token);
                 SendRegistrationToServer(token);
             }
@@ -75,10 +73,10 @@ In the Android-specific project
         }
     }
     ```
-* Set a breakpoint inside the `OnTokenRefresh` method and start debug, get the token there and save it
+* Set a breakpoint inside the `OnNewToken` method and start debug, get the token there and save it
 * Run the app and put in the background (e.g. by clicking the home button)
 * Now we should be able to test the receiving of notification messages in the system tray by sending one from the FCM console. From Grow->Cloud Messaging, click "Send your first message", then "Send test message"
-* the message would appear in the system tray of the phone. When user opens the system tray and tap the message, the app comes to the foreground. To inspect the message content inside the app, we can add the following code to  MainActivity:
+* the message would appear in the system tray of the phone. When user opens the system tray and tap the message, the app comes to the foreground. To inspect the message content inside the app, we can add the following code to MainActivity:
   ```C#
   protected override void OnCreate(Bundle savedInstanceState)
   {
@@ -93,35 +91,29 @@ In the Android-specific project
       }
   ```
 
-The notification message goes to the system tray of the phone when the app is running in the background or not running. User would hear a sound when message comes. When user opens the tray and tap the message, the app comes to the foreground. When the app is in the foreground, the notification message does not go to the tray and no sound is made. In order to handle the message in this situation, we need to use the `FirebaseMessagingService`.
+The notification message goes to the system tray of the phone when the app is running in the background or not running. User would hear a sound when message comes. When user opens the tray and tap the message, the app comes to the foreground. When the app is in the foreground, the notification message does not go to the tray and no sound is made. In order to handle the message in this situation, we need to use the `OnMessageReceived` method of `FirebaseMessagingService`.
 
 ##### FirebaseMessagingService
 
-`FirebaseMessagingService` handles notification messages when the app is running in the foreground.
+`FirebaseMessagingService` handles notification messages when the app is running in the foreground. We can handle it by adding the following code to our FCMService class:
 ```C#
-    [Service]
-    [IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
-    public class MyFirebaseMessagingService : FirebaseMessagingService
+public override void OnMessageReceived(RemoteMessage message)
+{
+    Log.Debug(TAG, "From: " + message.From); // SenderID
+    if (message.GetNotification() != null)
     {
-        const string TAG = "MyFirebaseMsgService";
-        public override void OnMessageReceived(RemoteMessage message)
-        {
-            Log.Debug(TAG, "From: " + message.From); // SenderID
-            if (message.GetNotification() != null)
-            {
-                Log.Debug(TAG, "Notification Message Body: " 
-                    + message.GetNotification().Body);
-            }
-
-            foreach (var data in message.Data)
-            { 
-               Log.Debug(TAG, data.Key + ": " + data.Value);
-            }
-        }
+        Log.Debug(TAG, "Notification Message Body: " 
+            + message.GetNotification().Body);
     }
+
+    foreach (var data in message.Data)
+    { 
+       Log.Debug(TAG, data.Key + ": " + data.Value);
+    }
+}
 ```
 
-FirebaseMessagingService would not be called when the notification message comes at the time that the app is running in background.
+`OnMessageReceived` would not be called when the notification message comes at the time that the app is running in background.
 
 Besides notification message, there is another type of Firebase message called data message. Such message would never go to the system tray and is left to the app to handle. FirebaseMessagingService can handle data message no matter if the app is running in the foreground or background or is not running.
 
@@ -154,15 +146,9 @@ Read more in [Broadcast Receivers in Xamarin.Android](https://docs.microsoft.com
 
 > The primary difference between the manifest-registered receiver and the context-registered receiver is that a context-registered receiver will only respond to broadcasts while an application is running, while a manifest-registered receiver can respond to broadcasts even though the app may not be running.
 
-When registration through class decorators is still considered as manifest-registered because the registration information is added to the manifest file at build time. But I feel the BroadcastReceiver is not called when the app is not running (I may need another way to confirm that besides the `Log.Debug`).
+When registration through class decorators is still considered as manifest-registered because the registration information is added to the manifest file at build time.
 
 > A broadcast receiver may not display dialogs, and it is strongly discouraged to start an activity from within a broadcast receiver. If a broadcast receiver must notify the user, then it should publish a notification.
-
-In summary,
-| | App in Foreground | App in Background | App Not Running |
-| --- | --- | --- | --- |
-| Notification Message | FirebaseMessagingService & BroadcastReceiver | System Tray & BroadcastReceiver | System Tray |
-| Data Message | FirebaseMessagingService & BroadcastReceiver | FirebaseMessagingService & BroadcastReceiver | |
 
 ##### Send Message from C#
 Follow the following Google documents to enable web server to support FCM through Firebase Admin SDK:
