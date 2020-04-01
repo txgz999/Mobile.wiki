@@ -170,9 +170,8 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
     {
         var path = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         var configFile = Path.Combine(path, "serviceAccountKey.json");
-            
-        var json = File.ReadAllText(configFile);
-        var credential = GoogleCredential.FromJson(json);
+
+        var credential = GoogleCredential.FromFile(configFile);
         FirebaseApp.Create(new AppOptions()
         {
             Credential = credential
@@ -190,29 +189,26 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
             Token = registrationToken,
         };
 
-        string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
-        Console.WriteLine("Successfully sent message: " + response);
+        try
+        {
+            string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
+            Console.WriteLine("Successfully sent message: " + response);
+        }    
+        catch (Exception ex)
+        {
+            Console.WriteLine("Cannot send message: " + ex.Message);
+        }
+
         Console.ReadKey();
     }
     ```
 
-Notice the server key json file is in the project folder, and I have set its "Copy to Output Directory" property to "Copy Always", in this way, it will be deployed with the executable.
+Notice that the server key json file is in the project folder, and I have set its "Copy to Output Directory" property to "Copy Always", in this way, it will be deployed with the executable.
 
-I originally used the `GoogleCredential.FromFile`, instead of `GoogleCredential.FromJson`, and I got the following strange error randomly, so I switch to the new approach
+In office, I sometime get the following error
 > Newtonsoft.Json.JsonReaderException: Unexpected character encountered while parsing value: <. Path '', line 0, position 0
 
-But now I think it is caused by my machine's internet account getting locked, not related to the way I use the json file. So I changed to code to
-```C#
-try
-{
-    string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
-    Console.WriteLine("Successfully sent message: " + response);
-}    
-catch
-{
-    Console.WriteLine("Cannot send message, make sure you have internet connection");
-}
-```
+I though it is complaining about the server key json file, but actually it is regarding the response file. In normal situation we get a json response, but when error occurrs, we may get a text response. One such situation is the my machine's internet account get locked, but tehre are other situations.
 
 Similarly a data message looks like the following
 ```C#          
