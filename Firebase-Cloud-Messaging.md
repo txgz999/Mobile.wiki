@@ -21,16 +21,16 @@ A few credentials are used by FCM:
 The google-services.json contains the sender ID (in project_info/project_number), the App ID (in client_info/mobilesdk_app_id) and the API Key (in api_key/current_key).
 
 ##### Enable Client App to Receive Message
-Follow the following Microsoft document to enable Xamarin.Android app to support FCM:
+Follow the following Microsoft document to enable Android App (Xamarin) projects or Mobile App (Xamarin.Forms) projects to support FCM:
 * [FCM Notifications Walkthrough](https://docs.microsoft.com/en-us/xamarin/android/data-cloud/google-messaging/remote-notifications-with-fcm?tabs=windows)
 
-Create the mobile client app project in VS2019 using the Mobile App (Xamarin Forms) project template. Select the Blank template and the Android Platform.
+Create the mobile client app project in VS2019 using the Android App (Xamarin) project template or the Mobile App (Xamarin Forms) project template.
 
 In the Android-specific project
 * Install the Xamarin.GooglePlayServices.Base Nuget package
 * Install the Xamarin.Firebase.Messaging Nuget package
 * Add the google-services.json file (downloaded from FCM) to project and set its Build Action to GoogleServicesJson (If not found in list, close the solution and then reopen it)
-* In the Android Manifest tab of the Propeties window (or click to open Properties/AndroidManifest.xml in Mac), set the package name to the name registered in FCM and select INTERNET in the Required permissions list
+* In the Android Manifest tab of the Properties window (or click to open Properties/AndroidManifest.xml in Mac), set the package name to the name registered in FCM and select INTERNET in the Required permissions list
 * Modify the Properties/AndroidManifest.xml to add the following under the application section:
     ```xml
     <receiver
@@ -61,7 +61,7 @@ In the Android-specific project
         {
             const string TAG = "FCMService";
 
-            public overridevoid OnNewToken(string token)
+            public override void OnNewToken(string token)
             {
                 Log.Debug(TAG, "Token: " + token);
                 SendRegistrationToServer(token);
@@ -159,6 +159,7 @@ Follow the following Google documents to enable web server to support FCM throug
 
 The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
 * `Install-Package FirebaseAdmin -Version 1.9.2`
+* download the server key json file from the Service Accounts tab in Project Overview/Project Settings in FCM console by clicking the "Generate new private key" button. Store the file in the project folder, and set its "Copy to Output Directory" property to "Copy Always", in this way, it will be deployed with the executable
 * for my console application, I have added the following code
     ```C#
     static async Task Main(string[] args)
@@ -203,12 +204,12 @@ The Admin .NET SDK requires .NET Framework 4.5+ or .Net Core 1.5+
     }
     ```
 
-Notice that the server key json file is in the project folder, and I have set its "Copy to Output Directory" property to "Copy Always", in this way, it will be deployed with the executable.
+Notice that the server key file is independent to the apps registered with the Firebase project, i.e. it is still valid when new apps added to the Firebase project after it gets generated. Every time we download this file, the content contains a different private_key_id and private_key. All of them should work.
 
-In office, I sometime get the following error
+I sometimes get the following error in office:
 > Newtonsoft.Json.JsonReaderException: Unexpected character encountered while parsing value: <. Path '', line 0, position 0
 
-I though it is complaining about the server key json file, but actually it is regarding the response file. In normal situation we get a json response, but when error occurrs, we may get a text response. One such situation is the my machine's internet account get locked, but tehre are other situations.
+I though it is complaining about the server key json file, but actually it is regarding the response file. In normal situation we get a json response, but when error occurs, we may get a text response. One such situation is the my machine's internet account get locked, but there are other situations.
 
 Similarly a data message looks like the following
 ```C#          
@@ -222,6 +223,8 @@ var message = new Message()
     Token = registrationToken,
 };
 ```
+
+Unlike a notification message can only contain a title and a body, a data message can contain any keys and values.
 
 ##### Send Message from Node Script
 Similarly we can do the following to send message from node script (see https://www.techotopia.com/index.php/Sending_Firebase_Cloud_Messages_from_a_Node.js_Server for details)
