@@ -119,3 +119,8 @@ It seems that we cannot run iOS simulator on Windows, which means if we develop 
 
 What is the difference between simulate and emulate?
 > The iOS simulators mimic iOS and run the required application inside it, by sitting on top of the computer's Operating System. Simulators unlike emulators, do not mimic hardware. Thus one cannot investigate certain functionalities like battery usage, cellular interrupts, etc. while using simulators for testing.
+
+##### Entry Flow
+1. `LoadApplication(new App());` MainActivity.OnCreate in Android project
+1. `MainPage = new MainPage();` App.App in Shared Project
+1. `InitializeComponent();` MainPage.MainPage in Shared Project
