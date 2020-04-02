@@ -93,6 +93,8 @@ In the Android-specific project
 
 The notification message goes to the system tray of the phone when the app is running in the background or not running. User would hear a sound when message comes. When user opens the tray and tap the message, the app comes to the foreground. When the app is in the foreground, the notification message does not go to the tray and no sound is made. In order to handle the message in this situation, we need to use the `OnMessageReceived` method of `FirebaseMessagingService`.
 
+Notice that for Android App (Xamarin) project, I got an package version conflict error when installing the Xamarin.GooglePlayServices.Base package. I resolved the issue by uninstalling Xamarin.Essentials 1.3.1 package and installing Xamarin.Essentials 1.3.0 package instead.
+
 ##### FirebaseMessagingService
 
 `FirebaseMessagingService` handles notification messages when the app is running in the foreground. We can handle it by adding the following code to our FCMService class:
@@ -344,4 +346,3 @@ Then when we send a message we can specify to use the channel we just created, o
 My Android emulator in office did not receive notification message for days until I heard the solution from a coworker. We need to add proxy setting for the emulator, see https://developer.android.com/studio/run/emulator-networking.html#proxy and https://stackoverflow.com/questions/1570627/how-to-set-up-android-emulator-proxy-settings.
 ![](https://i.stack.imgur.com/MyZ1e.jpg)
 There is no need to make any setting change inside the emulator phone.
-
