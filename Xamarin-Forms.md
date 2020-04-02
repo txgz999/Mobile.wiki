@@ -57,8 +57,9 @@ MainPage = new NavigationPage(new MainPage());
 * call `Navigation.PushAsync` to navigate
 
 
-* How to make a label clickable and take user to a different page, like a hyperlink?
-* The answer is to use a TapGesture
+How to make a label clickable and take user to a different page, like a hyperlink?
+
+The answer is to use a TapGesture
 ```xml
 <ListView ItemsSource="{Binding}">
     <ListView.ItemTemplate>
