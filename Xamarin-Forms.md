@@ -56,6 +56,7 @@ MainPage = new NavigationPage(new MainPage());
 * set title for each page
 * call `Navigation.PushAsync` to navigate
 
+
 * How to make a label clickable and take user to a different page, like a hyperlink?
 * The answer is to use a TapGesture
 ```xml
