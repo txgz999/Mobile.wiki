@@ -1,6 +1,9 @@
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
+##### CSS
+Xamarin Forms support CSS style sheets, see https://www.youtube.com/watch?v=va-Vb7vtan8.
+
 ##### String Localization
 In Native Android and Xamarin Android, we can store string constants in xml resource files. There is similar support in Xamarin Forms. Create a Resource file and enter name-value pairs there. The file extension is .resx and is in xml format. Make sure to select either Internal or Public as the Access Modifier of the Resource file. I guess Internal means it can be used within the shared project and Public means the value can be used in the Xamarin Android project. A Resource .resx file generates a .designer.cs file, which provides grammatical access to those string values defined in teh Resource file, e.g.
 ```C#
