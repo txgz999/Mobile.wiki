@@ -1,6 +1,31 @@
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
+##### String Localization
+In Native Android and Xamarin Android, we can store string constants in xml resource files. There is similar support in Xamarin Forms. Create a Resource file and enter name-value pairs there. The file extension is .resx and is in xml format. Make sure to select either Internal or Public as the Access Modifier of the Resource file. I guess Internal means it can be used within the shared project and Public means the value can be used in the Xamarin Android project. A Resource .resx file generates a .designer.cs file, which provides grammatical access to those string values defined in teh Resource file, e.g.
+```C#
+internal static string MainPageTitle {
+    get {
+        return ResourceManager.GetString("MainPageTitle", resourceCulture);
+    }
+}
+``` 
+
+The following is an example of using string values in a layout .xaml file:
+```xml
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:resx="clr-namespace:xfapp1"
+             mc:Ignorable="d" 
+             Title="{x:Static resx:Resource.MainPageTitle}"
+             x:Class="xfapp1.MainPage">
+```
+where the word `Resource` is used because it the file name of the Resource file
+
+See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/localization/text?pivots=windows for details.
+
 ##### Dependency Service
 
 Xamarin Forms template creates a shared project, plus platform-specific projects say an Xamarin.Android project, and the latter has project reference to the former. How can these two share data? More specifically, my problem is I need to do something in the Android project, and display some information on screen, but the screen is defined in the shared project. The anger is dependency service.
