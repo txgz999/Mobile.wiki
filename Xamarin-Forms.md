@@ -18,7 +18,7 @@ The following is an example of using string values in a layout .xaml file:
              Title="{x:Static resx:Resource.MainPageTitle}"
              ... >
 ```
-where the word `Resource` is used because it the file name of the Resource file. The word `resx` can be any word as long as it appears in both xmlns declaration and in the use of the string constants.
+where the word `Resource` is used because it the file name of the Resource file. The word `resx` can be replaced by any word as long as it appears in both xmlns declaration and in the use of the string constants.
 
 See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/localization/text?pivots=windows for details.
 
