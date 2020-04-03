@@ -27,7 +27,7 @@ See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/loca
 
 ##### Dependency Service
 
-Xamarin Forms template creates a shared project, plus platform-specific projects say an Xamarin.Android project, and the latter has project reference to the former. How can these two share data? More specifically, my problem is I need to do something in the Android project, and display some information on screen, but the screen is defined in the shared project. The anger is dependency service.
+Xamarin Forms template creates a shared project, plus platform-specific projects say an Xamarin.Android project, and the latter has project reference to the former. How can these two share data? More specifically, my problem is I need to do something in the Android project, and display some information on screen, but the screen is defined in the shared project. The answer is dependency service.
 
 * define an interface in the shared project (states what you want)
   ```C#
