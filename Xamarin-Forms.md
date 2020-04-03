@@ -136,6 +136,16 @@ public class TimeZoneDetail: INotifyPropertyChanged
 }
 ```
 
+##### FCM
+
+Is it possible we can install FCM in the shared project?
+
+Neither Xamarin.GooglePlayServices.Base nor Xamarin.Firebase.Messaging can be installed there. The error for  Xamarin.GooglePlayServices.Base is 
+
+> Package Xamarin.GooglePlayServices.Base 71.1610.0 is not compatible with netstandard2.0 (.NETStandard,Version=v2.0). Package Xamarin.GooglePlayServices.Base 71.1610.0 supports: monoandroid90 (MonoAndroid,Version=v9.0)
+
+I guess the reason it does not make sense to have Xamarin.GooglePlayServices.Base in the shared project because Google Play Service exists only in Android.
+
 ##### Mac
 I installed Visual Studio for MAC on my iMac machine over the weekend, and start to create Xamarin Forms projects. I need to install XCode, which includes iOS SDKs, from Apple Store. After rebooting the machine, now a list of iPhone’s appear in the Simulators drop down, where the default one is iPhone 11 iOS 13.3. Then I can hit hit Run to run the app in the iPhone simulator. Quite cool. The IDE look good, but the build is a little slow, it takes over a minute to build my simple Xamarin Forms app.
 
