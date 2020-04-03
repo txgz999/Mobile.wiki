@@ -81,7 +81,7 @@ Create an `intent` object to describe where you want to go, then call `startActi
 
 ##### Global String Constants
 
-In a .Net project, there is no standard way to define project level constants, used by multiple classes. In Android, we can define them in res/values/strings.xml, then we can refer the string anywhere in code using `R.string.`.
+In a .Net project, there is no standard way to define project level constants, used by multiple classes. In Android, we can define them in res/values/strings.xml, then we can refer the string anywhere in code using `R.string.`. A bigger advantage of approach is to support localization.
 
 ##### RecyclerView
 
