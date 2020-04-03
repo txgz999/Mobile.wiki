@@ -13,16 +13,12 @@ internal static string MainPageTitle {
 
 The following is an example of using string values in a layout .xaml file:
 ```xml
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+<ContentPage ...
              xmlns:resx="clr-namespace:xfapp1"
-             mc:Ignorable="d" 
              Title="{x:Static resx:Resource.MainPageTitle}"
-             x:Class="xfapp1.MainPage">
+             ... >
 ```
-where the word `Resource` is used because it the file name of the Resource file
+where the word `Resource` is used because it the file name of the Resource file. The word `resx` can be any word as long as it appears in both xmlns declaration and in the use of the string constants.
 
 See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/localization/text?pivots=windows for details.
 
