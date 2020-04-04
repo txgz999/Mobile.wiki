@@ -4,57 +4,58 @@ I have a class that extends `FirebaseMessagingService`, which receives Firebase 
 
 * in service class
 ```java
-    public void onMessageReceived(RemoteMessage remoteMessage) {
-        Map<String, String> data = remoteMessage.getData();
-        sendLocalNotification(data.get("title"), data.get("content"));
+public void onMessageReceived(RemoteMessage remoteMessage) {
+    Map<String, String> data = remoteMessage.getData();
+    sendLocalNotification(data.get("title"), data.get("content"));
 
-        LocalBroadcastManager manager = LocalBroadcastManager.getInstance(this);
-        Intent intent = new Intent(getResources().getString(R.string.new_notification_intent))
+    LocalBroadcastManager manager = LocalBroadcastManager.getInstance(this);
+    Intent intent = 
+        new Intent(getResources().getString(R.string.new_notification_intent))
                 .putExtra("messageId", remoteMessage.getMessageId())
                 .putExtra("sentTime", remoteMessage.getSentTime())
                 .putExtra("title", data.get("title"))
                 .putExtra("content", data.get("content"));
-        manager.sendBroadcast(intent);
-    }
+    manager.sendBroadcast(intent);
+}
 ```
 Notice that the message is defined as an `Intent`.
 * define a receiver class, in the following it is a inner class of the activity class:
 ```java
-    class NewNotificationReceiver extends BroadcastReceiver {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            String messageId = intent.getStringExtra("messageId");
-            long sentTime = intent.getLongExtra("sentTime", 0);
-            String title = intent.getStringExtra("title");
-            String content = intent.getStringExtra("content");
-            MainActivity.this.addNotification(messageId, sentTime, title, content);
-        }
+class NewNotificationReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        String messageId = intent.getStringExtra("messageId");
+        long sentTime = intent.getLongExtra("sentTime", 0);
+        String title = intent.getStringExtra("title");
+        String content = intent.getStringExtra("content");
+        MainActivity.this.addNotification(messageId, sentTime, title, content);
     }
+}
 ```
 * inside the activity class register and unregister an receiver instance:
 ```java
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        ...
-        newNotificationReceiver = new NewNotificationReceiver();
-        LocalBroadcastManager.getInstance(this).registerReceiver(newNotificationReceiver,
-                new IntentFilter(getResources().getString(R.string.new_notification_intent)));
-    }
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    ...
+    newNotificationReceiver = new NewNotificationReceiver();
+    LocalBroadcastManager.getInstance(this).registerReceiver(newNotificationReceiver,
+        new IntentFilter(getResources().getString(R.string.new_notification_intent)));
+}
 
-    @Override
-    protected void onDestroy() {
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(newNotificationReceiver);
-        ...
-    }
+@Override
+protected void onDestroy() {
+    LocalBroadcastManager.getInstance(this).unregisterReceiver(newNotificationReceiver);
+    ...
+}
 ```
 * the activity class also decides what to do when message comes
 ```java
-    private void addNotification(String messageId, long sentTime, String title, String content) {
-        Notification n = new Notification(0, messageId, sentTime, title, content, false);
-        this.notifications.add(0, n);
-        this.mAdapter.notifyDataSetChanged();
-        ...
-    }
+private void addNotification(String messageId, long sentTime, String title, String content) {
+    Notification n = new Notification(0, messageId, sentTime, title, content, false);
+    this.notifications.add(0, n);
+    this.mAdapter.notifyDataSetChanged();
+    ...
+}
 ```
 
 ##### Hide Keyboard
