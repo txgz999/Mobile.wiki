@@ -13,7 +13,9 @@ PreferenceManager | Preferences
 LocalBroadcastManager | MessagingCenter
 
 The Xamarin Android features mostly provided in Mono.Android.dll. The Xamarin Forms features mostly provided in Xamarin.Essentials.dll.
- 
+
+Certain features can be implemented in the Android project only, such as sending local notification. But if part of the feature can be implemented in the shared project, then we better do as much as possible there. One example is the receiving Firebase message. Once we receive a message in the Android project, we call a service class in the shared project to pass the message. Then it is totally in the shared project to implement how to handle the message.
+
 ##### CSS
 Xamarin Forms support CSS style sheets, see https://www.youtube.com/watch?v=va-Vb7vtan8.
 
