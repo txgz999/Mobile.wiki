@@ -1,3 +1,14 @@
+##### Native Android vs Xamarin Android
+
+Native Android project and Xamarin Android project have similar project file structure. The resources, including layout file, value files and image files, have identical content. The main difference is class definition, one in Java, the other in C#. Most of them can be transformed relatively straightforwardly, e.g.
+* activity class
+* firebase messaging service class
+* RecyclerView and it’s adapter and view holder
+* SQLite class
+* Preference manager
+
+The class that makes http communication to server is different. In Native Android project we use the Volley liberty, but in Xamarin Android project we use Microsoft’s System.Net.Http package.
+
 ##### Add FCM Support to Android Xamarin Project
 
 I have problem to install Xamarin.GooglePlayServices.Base in a Xamarin Android project (have no problem in the Android project in Xamarin Forms projects). Got errors like the following:
