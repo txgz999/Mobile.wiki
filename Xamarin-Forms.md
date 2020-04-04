@@ -1,6 +1,19 @@
+##### Documentation
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
+##### Xamarin Forms vs Xamarin Android
+
+Converting Xamarin Android project to Xamarin Forms projects take some effort. For every feature in Xamarin Android, we need to figure if it can be implemented in the shared project or in the Android project. The latter is more straightforward, but the former is the preference since then it can be shared by platform specific projects. It requires some research to see what is the counterpart of an Android feature in Xamarin Forms, and normally they are not identically.
+
+Xamarin Android | Xamarin Forms
+--------------- | -------------
+SQLiteDatabase | sqlite-net-pcl package
+PreferenceManager | Preferences
+LocalBroadcastManager | MessagingCenter
+
+The Xamarin Android features mostly provided in Mono.Android.dll. The Xamarin Forms features mostly provided in Xamarin.Essentials.dll.
+ 
 ##### CSS
 Xamarin Forms support CSS style sheets, see https://www.youtube.com/watch?v=va-Vb7vtan8.
 
