@@ -2,9 +2,9 @@
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
-##### Xamarin Forms vs Xamarin Android
+##### Xamarin Android vs Xamarin Forms
 
-Converting Xamarin Android project to Xamarin Forms projects take some effort. For every feature in Xamarin Android, we need to figure if it can be implemented in the shared project or in the Android project. The latter is more straightforward, but the former is the preference since then it can be shared by platform specific projects. It requires some research to see what is the counterpart of an Android feature in Xamarin Forms, and normally they are not identically.
+Converting Xamarin Android project to Xamarin Forms projects takes some effort. For every feature in Xamarin Android, we need to figure out if it can be implemented in the shared project or in the Android project. The latter is more straightforward, but the former is the preference since then it can be shared by platform specific projects. It requires some research to see what is the counterpart of an Android feature in Xamarin Forms, and normally they are not identically.
 
 Xamarin Android | Xamarin Forms
 --------------- | -------------
