@@ -2,6 +2,12 @@
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
+##### Load Image
+Images can be embedded in the shared project, or in platform-specific folder. See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/images?tabs=macos#using-xaml. In the following I want to use the same xml image file used in Native Android, so I u the second approach:
+```xml
+<Image Source="ic_new.xml" />
+``` 
+
 ##### HasUnevenRows
 
 I have a ListView that uses vertical-oriented StackLayout for each item. It did not display the whole content of the StackLayout, only the top part. The solution is to set the HasUnevenRows attribute to True for the ListView.
