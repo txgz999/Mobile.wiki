@@ -2,6 +2,10 @@
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
+##### XAML Hot Reload
+
+Noticed that when I make a change to the XAML layout file and save it, the emulator refreshes the screen immediately. I see a message "XAML Hot Reload Successful" on the bottom-left corner of the Visual Studio. This is a nice feature.
+
 ##### Xamarin Android vs Xamarin Forms
 
 Converting Xamarin Android project to Xamarin Forms projects takes some effort. For every feature in Xamarin Android, we need to figure out if it can be implemented in the shared project or in the Android project. The latter is more straightforward, but the former is the preference since then it can be shared by platform specific projects. It requires some research to see what is the counterpart of an Android feature in Xamarin Forms, and normally they are not identically.
