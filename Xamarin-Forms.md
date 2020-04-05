@@ -19,6 +19,7 @@ Xamarin Android | Xamarin Forms
 SQLiteDatabase | sqlite-net-pcl package
 PreferenceManager | Preferences
 LocalBroadcastManager | MessagingCenter
+AlertDialog | DisplayAlert
 
 The Xamarin Android features mostly provided in Mono.Android.dll. The Xamarin Forms features mostly provided in Xamarin.Essentials.dll.
 
