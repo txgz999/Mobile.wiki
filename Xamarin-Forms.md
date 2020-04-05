@@ -3,10 +3,11 @@
 * https://docs.microsoft.com/en-us/xamarin/android/
 
 ##### Load Image
-Images can be embedded in the shared project, or in platform-specific folder. See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/images?tabs=macos#using-xaml. In the following I want to use the same xml image file used in Native Android, so I u the second approach:
+Images can be embedded in the shared project, or in platform-specific folder. See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/images?tabs=macos#using-xaml. In the following I want to use the same xml image file used in Native Android, so I use the second approach:
 ```xml
 <Image Source="ic_new.xml" />
 ``` 
+This image is stored in the Resources/drawable folder of the Android project.
 
 ##### HasUnevenRows
 
