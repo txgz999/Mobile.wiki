@@ -2,6 +2,10 @@
 * https://docs.microsoft.com/en-us/xamarin/
 * https://docs.microsoft.com/en-us/xamarin/android/
 
+##### HasUnevenRows
+
+I have a ListView that uses vertical-oriented StackLayout for each item. It did not display the whole content of the StackLayout, only the top part. The solution is to set the HasUnevenRows attribute to True for the ListView.
+
 ##### XAML Hot Reload
 
 Noticed that when I make a change to the XAML layout file and save it, the emulator refreshes the screen immediately. I see a message "XAML Hot Reload Successful" on the bottom-left corner of the Visual Studio. This is a nice feature.
