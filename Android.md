@@ -134,7 +134,7 @@ viewById.setText("This is my test");
 Create an `intent` object to describe where you want to go, then call `startActivity` (remember activity means page/screen)
 ```java
     public void next(View view) {
-        Intent intent = new Intent(this, Main2Activity.class);
+        Intent intent = new Intent(this, MainActivity.class);
         startActivity(intent);
     }
 ```
