@@ -4,6 +4,7 @@ Android Studio is the official IDE for Android app development, see https://deve
 * Format file: Ctrl+Alt+L
 * Remove unused imports: Ctrl+Alt+O
 * Rename class: Shift+F6
+* Evaluate Expression Window: Alt+F8, similar to the Immediate Window in Visual Studio
 
 ##### Code Structure
 Android Studio project templates suggest certain ways to organize code. The Login Activity templates shows the following structure:
