@@ -1,3 +1,23 @@
+#####  4/6/2020
+I start to use NativeScript on my company laptop. 
+
+I can still only use `ng g` to create new elements. The command `tns generate` return error "Invalid rule result: Instance of class Promise". Based on the information in https://docs.nativescript.org/angular/tooling/angular-cli, it seems fine to use `ng g`.
+
+When build, got a complaint of the .spec.ts file that comes with the new component. That file is for unit testing only, and I simply deleted. There are ways to avoid creating this file, see https://github.com/angular/angular-cli/issues/1256.
+
+Another error I got is the following
+
+> Execution failed for task ':app:mergeDexDebug'.
+> Error: null, Canbnot fit requested classes in a single dex file (# methods: 103646 > 65536).
+> 
+> Command gradlew.bat failed witrh exit code 1.
+
+Found the solution in https://stackoverflow.com/questions/51109159/nativescript-cannot-fit-requested-classes-in-a-single-dex-file: add 
+```
+multiDexEnabled true
+```
+in the defaultConfig section in platforms/android/app/build.gradle file in the NativeScript project.
+
 ##### Company Laptop Setup
 I tried to setup NativeScript on my company laptop, after installing Android Studio. This time the setup is extremely smooth
 * set proxy info for tns
