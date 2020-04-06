@@ -3,7 +3,7 @@ I tried to setup NativeScript on my company laptop, after installing Android Stu
 * set proxy info for tns
 * set the ANDROID_HOME and JAVA_HOME environment variables, both values can be copied from Android Studio menu Files->Project Structure (C:\Users\myusername\AppData\Local\Android\Sdk and C:\Program Files\Android\Android Studio\jre on my machine)
 
-Then I start the emulator and execute `tns run Android —-emulator` and it completes in a few minutes. I don’t even need to set NO_UPDATE_NOTIFIER.
+Then I start the emulator and execute `tns run Android —-emulator` and it completes in a few minutes. I don’t even need to set NO_UPDATE_NOTIFIER. But later the execution becomes much slower, and again I have to resolve the issue by setting NO_UPDATE_NOTIFIER.
 
 When I set up Android Studio, I had to add proxy information to gradle.properties file, so I don’t need to do it when setting up NativeScript. I didn’t add proxy information to the gradle wrapper properties file, and I checked that the proxy information is not in the global and local versions of this file. Therefore it is likely not needed.
 
