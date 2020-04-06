@@ -1,11 +1,17 @@
-#####  4/6/2020
-I start to use NativeScript on my company laptop. 
+##### Company Laptop Setup
+I tried to setup NativeScript on my company laptop, after installing Android Studio. This time the setup is extremely smooth
+* set proxy info for tns
+* set the ANDROID_HOME and JAVA_HOME environment variables, both values can be copied from Android Studio menu Files->Project Structure (C:\Users\myusername\AppData\Local\Android\Sdk and C:\Program Files\Android\Android Studio\jre on my machine)
 
-I can still only use `ng g` to create new elements. The command `tns generate` return error "Invalid rule result: Instance of class Promise". Based on the information in https://docs.nativescript.org/angular/tooling/angular-cli, it seems fine to use `ng g`.
+Then I start the emulator and execute `tns run Android —-emulator` and it completes in a few minutes. I don’t even need to set NO_UPDATE_NOTIFIER. But later the execution becomes much slower, and again I have to resolve the issue by setting NO_UPDATE_NOTIFIER.
+
+When I set up Android Studio, I had to add proxy information to gradle.properties file, so I don’t need to do it when setting up NativeScript. I didn’t add proxy information to the gradle wrapper properties file, and I checked that the proxy information is not in the global and local versions of this file. Therefore it is likely not needed.
+
+Then I start to create my first NativeScript Angular project there. I start to use NativeScript on my company laptop. I can still only use `ng g` to create new elements. The command `tns generate` return error "Invalid rule result: Instance of class Promise". Based on the information in https://docs.nativescript.org/angular/tooling/angular-cli, it seems fine to use `ng g`.
 
 When build, got a complaint of the .spec.ts file that comes with the new component. That file is for unit testing only, and I simply deleted. There are ways to avoid creating this file, see https://github.com/angular/angular-cli/issues/1256.
 
-Another error I got is the following
+Another error I got is the following:
 
 > Execution failed for task ':app:mergeDexDebug'.
 > Error: null, Canbnot fit requested classes in a single dex file (# methods: 103646 > 65536).
@@ -17,15 +23,6 @@ Found the solution in https://stackoverflow.com/questions/51109159/nativescript-
 multiDexEnabled true
 ```
 in the defaultConfig section in platforms/android/app/build.gradle file in the NativeScript project.
-
-##### Company Laptop Setup
-I tried to setup NativeScript on my company laptop, after installing Android Studio. This time the setup is extremely smooth
-* set proxy info for tns
-* set the ANDROID_HOME and JAVA_HOME environment variables, both values can be copied from Android Studio menu Files->Project Structure (C:\Users\myusername\AppData\Local\Android\Sdk and C:\Program Files\Android\Android Studio\jre on my machine)
-
-Then I start the emulator and execute `tns run Android —-emulator` and it completes in a few minutes. I don’t even need to set NO_UPDATE_NOTIFIER. But later the execution becomes much slower, and again I have to resolve the issue by setting NO_UPDATE_NOTIFIER.
-
-When I set up Android Studio, I had to add proxy information to gradle.properties file, so I don’t need to do it when setting up NativeScript. I didn’t add proxy information to the gradle wrapper properties file, and I checked that the proxy information is not in the global and local versions of this file. Therefore it is likely not needed.
 
 ##### Batch
 I write a small batch file ns.bat, to automate the process from creating the project to building and deploying to an emulator. The whole process lasts 5 minutes.
