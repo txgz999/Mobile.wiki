@@ -1,3 +1,13 @@
+##### SQLite
+Just like we install a plugin to support Firebase messaging, there is also a plugin to support SQLite. According to https://docs.nativescript.org/core-concepts/plugins:
+> NativeScript plugins are npm packages with some added native functionality. Therefore, finding, installing, and removing NativeScript plugins works a lot like working with npm packages you might use in your Node.js or front-end web development.
+
+Therefore we can expect to add NativeScript plugins frequently when developing in NativeScript. To support SQLite, use
+```cmd
+tns plugin add nativescript-sqlite
+```
+For details, see https://www.thepolyglotdeveloper.com/2016/10/using-sqlite-in-a-nativescript-angular-2-mobile-app/. There are two versions of this plugin. The free version does not support Typescript directly, this requires some extra work to be sued in an Angular Typescript project.
+
 ##### Company Laptop Setup
 I tried to setup NativeScript on my company laptop, after installing Android Studio. This time the setup is extremely smooth. I only need to do the following:
 * set proxy info for tns: `tns proxy set`
