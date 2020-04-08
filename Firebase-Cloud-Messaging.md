@@ -273,9 +273,11 @@ Similarly we can do the following to send message from node script (see https://
   admin.messaging().sendToDevice(registrationToken, payload, options)
   .then(function(response) {
     console.log("Successfully sent message:", response);
+    process.exit(0);
   })
   .catch(function(error) {
     console.log("Error sending message:", error);
+    process.exit(1);
   });
   ```
 * now we can send message from the command line
