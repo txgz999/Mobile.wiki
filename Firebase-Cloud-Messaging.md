@@ -272,7 +272,14 @@ Similarly we can do the following to send message from node script (see https://
 
   admin.messaging().sendToDevice(registrationToken, payload, options)
   .then(function(response) {
-    console.log("Successfully sent message:", response);
+    console.log(response);
+    if (response.results) {
+      for (var i=0; i<response.results.length; i++) {
+        var result = response.results[i];
+        if (result.error) console.log('error:', result.error);
+        if (result.messageId) console.log('messageId:', result.messageId);
+      }
+    }
     process.exit(0);
   })
   .catch(function(error) {
