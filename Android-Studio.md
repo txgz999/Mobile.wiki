@@ -1,5 +1,12 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use Kotlin. 
 
+##### ADB Binary Obsolete Issue
+
+When running Android Studio project on emulator, got the following error:
+> "The ADB binary at C:\Users\myusername\AppData\Local\Android\Sdk\platform-tools\adb.exe is obsolete and has serious performance problems with the Android Emulator. Please update to a newer version to get significantly faster app / file transfer".
+
+Found the solution in https://stackoverflow.com/questions/51240223/adb-exe-is-obsolete-and-has-serious-performance-problems
+
 ##### Useful Android Studio Shortcuts
 * Format file: Ctrl+Alt+L
 * Remove unused imports: Ctrl+Alt+O
