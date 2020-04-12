@@ -1,3 +1,7 @@
+##### Data Binding
+
+https://developer.android.com/topic/libraries/data-binding
+
 ##### Communication Inside App
 
 I have a class that extends `FirebaseMessagingService`, which receives Firebase messages in its overridden `onMessageReceived` method. How can the new message be displayed on the screen in an activity? The solution is to use `LocalBroadcastManager` to broadcast a message in the service, then in the activity add a receiver to get the message.
