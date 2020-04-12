@@ -2,7 +2,7 @@
 
 When a new notification arrives, there will be an icon appears on the top status bar. Clicking it would bring the notification message on screen.
 
-How can we display a popup on top of the device screen when the new notification arrives? I achieve that at the channel level using `NotificationManager.IMPORTANCE_HIGH`, then put the new notification in this channel.
+* How can we display a popup on top of the device screen when the new notification arrives? I achieve that at the channel level using `NotificationManager.IMPORTANCE_HIGH`, then put the new notification in this channel.
 ```java
 // Since android Oreo notification channel is needed.
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -23,7 +23,7 @@ int id = getNextNotifId(this);
 notificationManager.notify(id, notificationBuilder.build());
 ```
 
-How to we make the popup stay on screen until user click it? I achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the local notification:
+* How can we make the popup stay on screen until user click it? I achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the local notification:
 ```java
 NotificationCompat.Builder notificationBuilder =
     new NotificationCompat.Builder(
