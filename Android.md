@@ -7,7 +7,15 @@ When jumping to a difference activity instance, the original activity instance s
 A task can be brought to background when user presses the Home button. So what are in the foreground or in the background are tasks not apps, although each task is initialized through an app.
 
 Once we understand task and activity stack, we can understand the need of the intent flags. Intent brings activity instance to the screen, i.e. on top of the activity stack of the foreground task. How would it affect the activity stack. The default behavior is to create a new activity instance and add to the activity stack. But sometimes that is not what we want, then we can use intent flag to change this behavior.
- 
+
+*  FLAG_ACTIVITY_SINGLE_TOP
+
+If the activity being started is the current activity (i.e. the one currently at the top of the activity stack), then no new instance of activity would’ve be created. The existing instance on the top of the activity stack receives a call to onNewIntent().
+
+As examples, consider the intent is for activity A
+* if the activity stack contains A,B,C (in the order for top bottom), after executing this intent, there is no change to the stack
+* if the activity stack contains B,A,C, then after the execution, the stack contains A,B,A,C
+
 ##### Data Binding
 
 https://developer.android.com/topic/libraries/data-binding
