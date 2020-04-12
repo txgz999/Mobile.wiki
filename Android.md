@@ -19,7 +19,7 @@ As examples, assume the intent is for activity A and use the single top flag alo
 
 * FLAG_ACTIVITY_CLEAR_TOP
 
-If the activity being started is already running in the current task (i.e. the activity stack contains an instance of that activity), then all of the other activities on top of that existing instance of that activity are destroyed and this intent is delivered to the resumed instance of the activity (now on top), through onNewIntent()).
+If the activity being started is already running in the current task (i.e. the activity stack contains an instance of that activity), then all of the other activities on top of that existing instance of that activity are destroyed and this intent is delivered to the resumed instance of the activity (now on top), through onNewIntent().
 
 Therefore clear top means removes all instances of other activities on top of the existing instance of the activity that the intent targets, in this way this instance becomes the top one on the activity stack.
 
