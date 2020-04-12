@@ -15,10 +15,19 @@ If the activity being started is the current activity (i.e. the one currently at
 As examples, consider the intent is for activity A
 1. if the activity stack contains A,B,C (in the order for top bottom), after executing this intent, there is no change to the stack
 1. if the activity stack contains B,A,C, then after the execution, the stack contains A,B,A,C
+1. if the activity stack contains B,C, then after the execution, the stack contains A,B,C
 
 * FLAG_ACTIVITY_CLEAR_TOP
 
 If the activity being started is already running in the current task (i.e. the activity stack contains an instance of that activity), then all of the other activities on top of that existing instance of that activity are destroyed and this intent is delivered to the resumed instance of the activity (now on top), through onNewIntent()).
+
+Therefore clear top means removes all instances of other activities on top of the existing instance of the activity that the intent targets, in this way this instance becomes the top one on the activity stack.
+
+As examples, consider the intent is for activity A
+
+1. if the activity stack contains A,B,C, after executing this intent, there is no change to the stack
+1. if the activity stack contains B,A,C, then after the execution, the stack contains A,C
+1. If the activity stack contains B,C, then after the execution, the stack contains A,B,C
 
 ##### Data Binding
 
