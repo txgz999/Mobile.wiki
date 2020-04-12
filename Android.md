@@ -16,6 +16,10 @@ As examples, consider the intent is for activity A
 * if the activity stack contains A,B,C (in the order for top bottom), after executing this intent, there is no change to the stack
 * if the activity stack contains B,A,C, then after the execution, the stack contains A,B,A,C
 
+* FLAG_ACTIVITY_CLEAR_TOP
+
+If the activity being started is already running in the current task (i.e. the activity stack contains an instance of that activity), then all of the other activities on top of that existing instance of that activity are destroyed and this intent is delivered to the resumed instance of the activity (now on top), through onNewIntent()).
+
 ##### Data Binding
 
 https://developer.android.com/topic/libraries/data-binding
