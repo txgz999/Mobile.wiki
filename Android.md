@@ -1,8 +1,12 @@
 ##### Task and Activity Stack
 
-Each app defines one or several activities. When we run an app, an instance of the main activity of this app appears in screen. From there we can jump to another activity instance, can be an instance of the same activity, or an instance of a different activity of the same app, or even an instance of an activity of a different app.
+Each app defines one or several activities. When we run an app, an instance of the main activity of this app appears in screen. From there we can jump to another activity instance (i.e. using Intent), which can be an instance of the same activity, or an instance of a different activity of the same app, or even an instance of an activity of a different app.
 
-When jumping to a difference activity instance, the original activity instance still exists in memory. The forms an activity stack, with the new activity instance is on top of the original activity instance, so called first in last out. The activity stack is also called back stack, because when user clicks the Back button, 
+When jumping to a difference activity instance, the original activity instance still exists in memory. They forms an activity stack, with the new activity instance is on top of the original activity instance, so called first in last out. The activity stack is also called back stack, because when user clicks the Back button, the new activity instance is popped up from the activity stack and is destroyed, the original activity instance now is on the top of the activity stack and thus appears on screen. This activity stack forms a task.
+
+A task can be brought to background when user presses the Home button. So what are in the foreground or in the background are tasks not apps, although each task is initialized through an app.
+
+Once we understand task and activity stack, we can understand the need of the intent flags. Intent brings activity instance to the screen, i.e. on top of the activity stack of the foreground task. How would it affect the activity stack. The default behavior is to create a new activity instance and add to the activity stack. But sometimes that is not what we want, then we can use intent flag to change this behavior.
  
 ##### Data Binding
 
