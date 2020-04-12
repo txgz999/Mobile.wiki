@@ -28,9 +28,9 @@ How to we make the popup stay on screen until user click it? I achieve that by c
 NotificationCompat.Builder notificationBuilder =
     new NotificationCompat.Builder(
         this, getResources().getString(R.string.notification_channel))
-        ...
-        .setFullScreenIntent(pendingIntent, false);
-        //.setContentIntent(pendingIntent);
+    ...
+    .setFullScreenIntent(pendingIntent, false);
+    //.setContentIntent(pendingIntent);
 
 NotificationManager notificationManager =
     (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
