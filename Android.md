@@ -28,8 +28,10 @@ As examples, assume the intent is for activity A, and we call the instance of A 
 1. if the activity stack contains Ao,B,C, after executing the intent, the stack contains An,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains An,C
 
-If we use. Both flags together, then
-
+If we use both flags together, then
+1. if the activity stack contains B,C, then after the execution, the stack contains An,B,C
+1. if the activity stack contains Ao,B,C, after executing the intent, the stack contains Ao,B,C
+1. if the activity stack contains B,Ao,C, then after the execution, the stack contains Ao,C
 
 For details, see https://developer.android.com/guide/components/activities/tasks-and-back-stack
 
