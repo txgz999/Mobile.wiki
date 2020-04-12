@@ -1,3 +1,5 @@
+Android Programming Succinctly book: https://www.syncfusion.com/ebooks/android.
+
 Each screen in an Android app is represented by a custom subclass of Activity. The subclass defines the behavior of the activity, and it’s also responsible for loading user interface from an XML layout file.
 
 Intent objects are used to switch between the various activities that compose your app. For example, when the user clicks a button to navigate to another screen, you create an Intent object and pass the destination activity to it. Then, you “execute” the intent to tell Android to switch to the next page.
@@ -12,11 +14,12 @@ Layout inflation is the term used within the context of Android to indicate when
 https://wundermanthompsonmobile.com/2013/05/layout-inflation-as-intended/
 
 ##### Layout
-The Chapter 4 of Android Programming Succinctly (https://www.syncfusion.com/ebooks/android), User Interface Layouts, discusses
+Chapter 4: User Interface Layouts, discusses
 * linear layout
 * relative layout
 * grid layout
-These 3 provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed ammount of views that can be all defined in the xml file.
+
+These 3 provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed amount of views that can be all defined in the xml file.
 
 Then there are some more advanced views take support dynamic data:
 * listview
