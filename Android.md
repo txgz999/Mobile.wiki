@@ -13,8 +13,8 @@ Once we understand task and activity stack, we can understand the need of the in
 If the activity being started is the current activity (i.e. the one currently at the top of the activity stack), then no new instance of activity would’ve be created. The existing instance on the top of the activity stack receives a call to onNewIntent().
 
 As examples, consider the intent is for activity A
-* if the activity stack contains A,B,C (in the order for top bottom), after executing this intent, there is no change to the stack
-* if the activity stack contains B,A,C, then after the execution, the stack contains A,B,A,C
+1. if the activity stack contains A,B,C (in the order for top bottom), after executing this intent, there is no change to the stack
+1. if the activity stack contains B,A,C, then after the execution, the stack contains A,B,A,C
 
 * FLAG_ACTIVITY_CLEAR_TOP
 
