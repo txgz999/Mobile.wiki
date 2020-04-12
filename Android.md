@@ -8,13 +8,20 @@ A task can be brought to background when user presses the Home button. So what a
 
 Once we understand task and activity stack, we can understand the need of the intent flags. Intent brings activity instance to the screen, i.e. on top of the activity stack of the foreground task. How would it affect the activity stack. The default behavior is to create a new activity instance and add to the activity stack. But sometimes that is not what we want, then we can use intent flag to change this behavior.
 
+As examples, assume the intent is for activity A and has no flag, and we call the instance of A created before the intent execution Ao, and the one created by the intent An:
+
+1. if the activity stack contains B,C (in the order from top to bottom), then after the execution, the stack contains An,B,C
+1. if the activity stack contains Ao,B,C, then after the execution, the stack contains An,Ao,B,C
+1. if the activity stack contains B,Ao,C, then after the execution, the stack contains An,B,Ao,C
+
+
 *  FLAG_ACTIVITY_SINGLE_TOP
 
 If the activity being started is the current activity (i.e. the one currently at the top of the activity stack), then no new instance of activity would’ve be created. The existing instance on the top of the activity stack receives a call to onNewIntent().
 
-As examples, assume the intent is for activity A and use the single top flag alone, and we call the instance of A created before the intent execution Ao, and the one created by the intent An:
-1. if the activity stack contains B,C (in the order from top to bottom), then after the execution, the stack contains An,B,C
-1. if the activity stack contains Ao,B,C, after executing the intent, then after the execution, the stack has no change and still contains Ao,B,C
+As examples, assume the intent is for activity A and use the single top flag alone:
+1. if the activity stack contains B,C, then after the execution, the stack contains An,B,C
+1. if the activity stack contains Ao,B,C, then after the execution, the stack has no change and still contains Ao,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains An,B,Ao,C
 
 * FLAG_ACTIVITY_CLEAR_TOP
@@ -30,7 +37,7 @@ As examples, assume the intent is for activity A and use the clear top flag alon
 
 If we use both flags together, then (see the discussion in https://stackoverflow.com/questions/12572227/flag-activity-clear-top-calls-oncreate-instead-of-onresume)
 1. if the activity stack contains B,C, then after the execution, the stack contains An,B,C
-1. if the activity stack contains Ao,B,C, after executing the intent, the stack contains Ao,B,C
+1. if the activity stack contains Ao,B,C, then after the execution, the stack contains Ao,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains Ao,C
 
 For details, see https://developer.android.com/guide/components/activities/tasks-and-back-stack
