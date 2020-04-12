@@ -8,7 +8,7 @@ When creating an Android project in Android Studio, the AndroidManifest.xml cont
 ```xml
 <application android:theme="@style/AppTheme" ...>
 ```
-which points to the res/values/styles.xml file
+which points to the res/values/styles.xml file:
 ```xml
 <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
@@ -17,6 +17,12 @@ which points to the res/values/styles.xml file
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
     </style>
+```
+which points to the colors defined in the res/values/colors.xml file:
+```xml
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#3700B3</color>
+    <color name="colorAccent">#03DAC5</color>
 ```
 The default colors that appear in the app come from here. colorPrimary is used as the background color of the title bar, the colorPrimaryDark is used as the background color of the status bar, and colorAccent is used as the underline color when an EdiutText view gets focus.
 
