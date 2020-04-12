@@ -1,5 +1,25 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use Kotlin. 
 
+##### Default Color
+
+When we create a vanilla app in Android Studio, the app already has some colors, e.g. the title bar has a purple color. Here is it defined and how can we change it?
+
+When creating an Android project in Android Studio, the AndroidManifest.xml contains the following code
+```xml
+<application android:theme="@style/AppTheme" ...>
+```
+which points to the res/values/styles.xml file
+```xml
+<!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+```
+The default colors that appear in the app come from here. colorPrimary is used as the background color of the title bar, the colorPrimaryDark is used as the background color of the status bar, and colorAccent is used as the underline color when an EdiutText view gets focus.
+
 ##### ADB Binary Obsolete Issue
 
 When running Android Studio project on emulator, got the following error:
