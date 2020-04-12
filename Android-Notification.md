@@ -22,7 +22,19 @@ int id = getNextNotifId(this);
 notificationManager.notify(id, notificationBuilder.build());
 ```
 
-How to we make the popup stay on screen until user click it? I achieve that by using a special pending intent
+How to we make the popup stay on screen until user click it? I achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the local notification:
+```java
+NotificationCompat.Builder notificationBuilder =
+    new NotificationCompat.Builder(this, getResources().getString(R.string.notification_channel))
+        ...
+        .setFullScreenIntent(pendingIntent, false);
+        //.setContentIntent(pendingIntent);
+
+NotificationManager notificationManager =
+    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+int id = getNextNotifId(this);
+notificationManager.notify(id, notificationBuilder.build());
+```
 
 ##### Notification
 
