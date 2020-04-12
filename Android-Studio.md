@@ -5,7 +5,7 @@ Android Studio is the official IDE for Android app development, see https://deve
 When running Android Studio project on emulator, got the following error:
 > "The ADB binary at C:\Users\myusername\AppData\Local\Android\Sdk\platform-tools\adb.exe is obsolete and has serious performance problems with the Android Emulator. Please update to a newer version to get significantly faster app / file transfer".
 
-Found the solution in https://stackoverflow.com/questions/51240223/adb-exe-is-obsolete-and-has-serious-performance-problems
+Found the solution in https://stackoverflow.com/questions/51240223/adb-exe-is-obsolete-and-has-serious-performance-problems. Went to Tools -> SDK Manager, select Android SDK -> SDK Tools, I saw the first item in the list "Android SDK Build-Tools" has a bar icon,instead of a check icon, in front of it. I checked the "Show Package Details" box, then I saw newer versions of build tools in the list, select the newest one to install.
 
 ##### Useful Android Studio Shortcuts
 * Format file: Ctrl+Alt+L
