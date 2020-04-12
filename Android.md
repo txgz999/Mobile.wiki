@@ -12,7 +12,7 @@ Once we understand task and activity stack, we can understand the need of the in
 
 If the activity being started is the current activity (i.e. the one currently at the top of the activity stack), then no new instance of activity would’ve be created. The existing instance on the top of the activity stack receives a call to onNewIntent().
 
-As examples, assume the intent is for activity A, and we call the instance of A created before the intent execution Ao, and the one created by the intent An:
+As examples, assume the intent is for activity A and use the single top flag alone, and we call the instance of A created before the intent execution Ao, and the one created by the intent An:
 1. if the activity stack contains B,C (in the order from top to bottom), then after the execution, the stack contains An,B,C
 1. if the activity stack contains Ao,B,C, after executing the intent, then after the execution, the stack has no change and still contains Ao,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains An,B,Ao,C
@@ -23,7 +23,7 @@ If the activity being started is already running in the current task (i.e. the a
 
 Therefore clear top means removes all instances of other activities on top of the existing instance of the activity that the intent targets, in this way this instance becomes the top one on the activity stack.
 
-As examples, assume the intent is for activity A, and we call the instance of A created before the intent execution Ao, and the one created by the intent An:
+As examples, assume the intent is for activity A and use the clear top flag alone:
 1. if the activity stack contains B,C, then after the execution, the stack contains An,B,C
 1. if the activity stack contains Ao,B,C, after executing the intent, the stack contains An,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains An,C
