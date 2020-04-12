@@ -28,7 +28,7 @@ As examples, assume the intent is for activity A, and we call the instance of A 
 1. if the activity stack contains Ao,B,C, after executing the intent, the stack contains An,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains An,C
 
-If we use both flags together, then
+If we use both flags together, then (see the discussion in https://stackoverflow.com/questions/12572227/flag-activity-clear-top-calls-oncreate-instead-of-onresume)
 1. if the activity stack contains B,C, then after the execution, the stack contains An,B,C
 1. if the activity stack contains Ao,B,C, after executing the intent, the stack contains Ao,B,C
 1. if the activity stack contains B,Ao,C, then after the execution, the stack contains Ao,C
