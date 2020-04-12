@@ -12,10 +12,10 @@ Once we understand task and activity stack, we can understand the need of the in
 
 If the activity being started is the current activity (i.e. the one currently at the top of the activity stack), then no new instance of activity would’ve be created. The existing instance on the top of the activity stack receives a call to onNewIntent().
 
-As examples, consider the intent is for activity A
-1. if the activity stack contains A,B,C (in the order for top bottom), after executing this intent, there is no change to the stack
+As examples, assume the intent is for activity A
+1. if the activity stack contains B,C (in the order from top to bottom), then after the execution, the stack contains A,B,C
+1. if the activity stack contains A,B,C, after executing the intent, there is no change to the stack
 1. if the activity stack contains B,A,C, then after the execution, the stack contains A,B,A,C
-1. if the activity stack contains B,C, then after the execution, the stack contains A,B,C
 
 * FLAG_ACTIVITY_CLEAR_TOP
 
@@ -25,9 +25,9 @@ Therefore clear top means removes all instances of other activities on top of th
 
 As examples, consider the intent is for activity A
 
-1. if the activity stack contains A,B,C, after executing this intent, there is no change to the stack
+1. if the activity stack contains B,C, then after the execution, the stack contains A,B,C
+1. if the activity stack contains A,B,C, after executing the intent, there is no change to the stack
 1. if the activity stack contains B,A,C, then after the execution, the stack contains A,C
-1. If the activity stack contains B,C, then after the execution, the stack contains A,B,C
 
 ##### Data Binding
 
