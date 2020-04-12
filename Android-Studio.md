@@ -27,6 +27,7 @@ which points to the colors defined in the res/values/colors.xml file:
 The default colors that appear in the app come from here. colorPrimary is used as the background color of the title bar, the colorPrimaryDark is used as the background color of the status bar, and colorAccent is used as the underline color when an EditText view gets focus.
 
 ![](https://i.stack.imgur.com/auSbY.png)
+
 For details, see https://stackoverflow.com/questions/22192291/how-to-change-the-status-bar-color-in-android
 
 ##### ADB Binary Obsolete Issue
