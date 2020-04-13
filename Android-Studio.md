@@ -1,4 +1,8 @@
-Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use Kotlin. 
+Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use 
+
+##### Where are libraries stored?
+
+https://stackoverflow.com/questions/39163015/android-studio-where-the-library-classes-are-stored
 
 ##### Default Color
 
