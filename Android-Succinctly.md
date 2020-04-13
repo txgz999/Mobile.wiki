@@ -13,11 +13,14 @@ When you compile a project, Android automatically generates a View instance from
 Layout inflation is the term used within the context of Android to indicate when an XML layout resource is parsed and converted into a hierarchy of View objects.
 https://wundermanthompsonmobile.com/2013/05/layout-inflation-as-intended/
 
+##### Basic View Attributes
+Chapter discusses the setting of size, padding and margin for views. For size, we can set explicit size, or match parent, or wrap content. But we cannot specify the size as percentage of the parent size. To achieve that, we use the `weight` attribute. It works only inside linear layout.
+
 ##### Layout
 Chapter 4: User Interface Layouts, discusses
-* linear layout
-* relative layout
-* grid layout
+* linear layout (one direction)
+* relative layout (one dimension)
+* grid layout (two dimensions)
 
 These 3 provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed amount of views that can be all defined in the xml file.
 
