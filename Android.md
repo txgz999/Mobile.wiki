@@ -186,6 +186,8 @@ button.setBackgroundColor(Color.parseColor("#FF0000"));
 setContentView(button);
 ```
 
+In conclusion, a xml layout file represents a View instance.
+
 ##### Referring to View
 
 In Android, controls are called views.
