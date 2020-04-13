@@ -99,6 +99,14 @@ replaces both of them, see https://stackoverflow.com/questions/50079026/why-are-
 * https://medium.com/@nikola.jakshic/how-to-expand-collapse-items-in-recyclerview-49a648a403a6
 * https://stackoverflow.com/questions/27203817/recyclerview-expand-collapse-items
 
+##### User Interface Widgets
+
+Tint is an interesting feature for ImageView, which can change image display color:
+```xml
+<ImageView android:tint="#8800ff00" ...
+```
+I need to learn more to achieve what I expect, e.g. say my image has two colors, white and red, can I use tint to make the red part become blue, while keeping the white part unaffected?
+
 ##### Data Storage
 The last chapter of Android Succinctly, Chapter 6 Application Data, introduces several ways to store data. 
 * Shared Preferences
