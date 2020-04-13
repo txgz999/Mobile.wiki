@@ -170,6 +170,14 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
+##### How Does Activity Relate to Layout
+
+Activity is defined in a java class, layout is defined in an xml file. There are related through the following code in `OnCreate`:
+```java
+setContentView(R.layout.activity_xxx);
+```
+where `activity_xxx` is the name of the xml file. When we compile the project, Android automatically create a View instance from each of the xml layout file. Therefore `R.layout.activity_xxx` is a View instance.
+
 ##### Referring to View
 
 In Android, controls are called views.
