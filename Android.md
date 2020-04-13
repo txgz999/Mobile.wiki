@@ -178,6 +178,14 @@ setContentView(R.layout.activity_xxx);
 ```
 where `activity_xxx` is the name of the xml file. When we compile the project, Android automatically create a View instance from each of the xml layout file. Therefore `R.layout.activity_xxx` is a View instance.
 
+To illustrate that a View instance does not have to come from a xml layout file, consider the following code where a View instance is created in code directly:
+```java
+Button button = new Button(this);
+button.setText("Click Me");
+button.setBackgroundColor(Color.parseColor("#FF0000"));
+setContentView(button);
+```
+
 ##### Referring to View
 
 In Android, controls are called views.
