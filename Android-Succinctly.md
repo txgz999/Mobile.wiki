@@ -101,6 +101,14 @@ replaces both of them, see https://stackoverflow.com/questions/50079026/why-are-
 
 ##### User Interface Widgets
 
+* ImageView
+* Button/ImageButton
+* TextView: label
+* EditText: text box
+* CheckBox
+* RadioGroup/RadioButton
+* Spinner: drop down list
+
 Tint is an interesting feature for ImageView, which can change image display color:
 ```xml
 <ImageView android:tint="#8800ff00" ...
