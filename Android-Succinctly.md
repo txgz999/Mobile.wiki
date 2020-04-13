@@ -19,14 +19,13 @@ Chapter discusses the setting of size, padding and margin for views. For size, w
 ##### Layout
 Chapter 4: User Interface Layouts, discusses
 * linear layout (one direction)
-* relative layout (one dimension)
-* grid layout (two dimensions)
+* relative layout (two dimensions)
 
-These 3 provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed amount of views that can be all defined in the xml file.
+These 3 layouts provide the basic one-dimensional and two-dimensional arrange of positions of normally fixed amount of views that can be all defined in the xml file.
 
-Then there are some more advanced views take support dynamic data:
-* listview
-* gridview
+Then there are some more advanced views take support dynamic data, they are adapter views:
+* list view
+* grid view
 
 > Data -> Adapter -> AdapterView
 
