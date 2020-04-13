@@ -27,6 +27,8 @@ Then there are some more advanced views take support dynamic data, they are adap
 * list view
 * grid view
 
+In Android Studio, these views belong to the category of containers.
+
 > Data -> Adapter -> AdapterView
 
 The middle man is the adapter, it converts data to views, then the adapterView knows how to arrange these views. Both gridView and listView are adapterViews.
