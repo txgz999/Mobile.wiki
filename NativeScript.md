@@ -1,3 +1,76 @@
+##### Data Binding
+I encountered two issues on making screen to refresh as consequence of data change when using data binding in NativeScript Angular. These issues seems happen only when the new item is added in an asynchronous call. 
+
+1) my list view is bound to a data list. When a new item is added to the data list, the new item does not appear on the screen until I do something on the screen (e.g. clicking an item to expand it). Any way I fix the issue by calling the refresh method of the list view object manually 
+```xml
+<ListView id="lv" [items]="notifications">
+  <ng-template let-item="item" let-i="index">
+  <StackLayout>
+    <GridLayout columns="auto, auto, auto, *" orientation="horizontal" style="padding: 0;" (tap)="toggleDetailVisibility(item.id)">
+      <Label col="0" [text]="i+1" style="margin: 0; font-size: 20px; font-weight: bold;"></Label>
+```
+```javascript
+import { getViewById, Page } from 'tns-core-modules/ui/page/page';
+import { ListView } from 'tns-core-modules/ui/list-view';
+...
+constructor(private repository: NotificationRepository, private page: Page) { }
+
+ngOnInit(): void {
+  this.repository.getRecords().then(r => {
+    this.notifications = r;
+  });
+  this.subscription = this.repository.NewNotificationReceived$.subscribe((id: number) => {
+    this.repository.getRecord(id).then(n => {
+      if (n){
+        this.notifications.unshift(n);
+        (<ListView> this.page.getViewById('lv')).refresh();
+      }
+    });
+  });    
+}
+```
+See https://stackoverflow.com/questions/41139922/listview-not-refreshing-fully-in-nativescript-with-angular for more details.
+
+2) My page title should contain a fixed part (the app name) plus the number of items in the list. I first tried to bind the title to a get property:
+```xml
+<ActionBar [title]="title"></ActionBar>
+```
+```javascript
+get title(): string {
+  var title = "Notifications";
+  if (this.notifications) title += " (" +  this.notifications.length + ")";
+  return title;
+}
+```
+but that does not work well when new item comes through asynchronous call. So I finally manually update the title as follows:
+<ActionBar id="title"></ActionBar>
+```
+```javascript
+import { ActionBar } from 'tns-core-modules/ui/action-bar';
+...
+ngOnInit(): void {
+  this.repository.getRecords().then(r => {
+    this.notifications = r;
+    this.updateTitle();
+  });
+  this.subscription = this.repository.NewNotificationReceived$.subscribe((id: number) => {
+    this.repository.getRecord(id).then(n => {
+      if (n){
+        this.notifications.unshift(n);
+        (<ListView> this.page.getViewById('lv')).refresh();
+        this.updateTitle();
+      }
+    });
+  });    
+}
+
+updateTitle() {
+  var title =  "Notifications";
+  if (this.notifications) title += " (" +  this.notifications.length + ")";
+  (<ActionBar> this.page.getViewById("title")).title = title;
+}
+```
+
 ##### SQLite
 Just like we install a plugin to support Firebase messaging, there is also a plugin to support SQLite. According to https://docs.nativescript.org/core-concepts/plugins:
 > NativeScript plugins are npm packages with some added native functionality. Therefore, finding, installing, and removing NativeScript plugins works a lot like working with npm packages you might use in your Node.js or front-end web development.
@@ -24,7 +97,7 @@ When build, got a complaint of the .spec.ts file that comes with the new compone
 Another error I got is the following:
 
 > Execution failed for task ':app:mergeDexDebug'.
-> Error: null, Canbnot fit requested classes in a single dex file (# methods: 103646 > 65536).
+> Error: null, Cannot fit requested classes in a single dex file (# methods: 103646 > 65536).
 > 
 > Command gradlew.bat failed with exit code 1.
 
