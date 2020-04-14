@@ -10,3 +10,5 @@ Linear Layout | Stack Layout
 Text View     | Label
 Button        | Button
 Edit Text     | Entry
+Image View | Image
+List View | List View
