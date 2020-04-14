@@ -1,6 +1,10 @@
-##### Documentation
-* https://docs.microsoft.com/en-us/xamarin/
-* https://docs.microsoft.com/en-us/xamarin/android/
+##### Activity Indicator
+
+Tried to find counterpart of the progress bar in Android. First tried the program bar in Xamarin Forms. That is not want I want since it is displayed as a line that I need to calculate the progress but I have no idea when a login call will finish and just want an indication that the call is executing. The answer is the `ActivityIndicator` control. It looks and behaves quite similar to the `ProgressBar` in Android.
+```xml
+<ActivityIndicator x:Name="LoadingIndicator" Color="Orange" Margin="16" />
+```
+But instead of toggling `IsVisible` property in progress bar in Android, here we toggle the `IsRunning` property.
 
 ##### Load Image
 Images can be embedded in the shared project, or in platform-specific folder. See https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/images?tabs=macos#using-xaml. In the following I want to use the same xml image file used in Native Android, so I use the second approach:
@@ -191,3 +195,7 @@ What is the difference between simulate and emulate?
 1. `LoadApplication(new App());` MainActivity.OnCreate in Android project
 1. `MainPage = new MainPage();` App.App in Shared Project
 1. `InitializeComponent();` MainPage.MainPage in Shared Project
+
+##### Documentation
+* https://docs.microsoft.com/en-us/xamarin/
+* https://docs.microsoft.com/en-us/xamarin/android/
