@@ -12,3 +12,5 @@ Button        | Button
 Edit Text     | Entry
 Image View | Image
 List View | List View
+
+I like the ItemTemplate in ListView in Xamarin Forms, in this way the item layout can be defined with the ListView layout together, and therefore there is no need to define an data adapter in code.
