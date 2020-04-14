@@ -43,6 +43,7 @@ get title(): string {
 }
 ```
 but that does not work well when new item comes through asynchronous call. So I finally manually update the title as follows:
+```xml
 <ActionBar id="title"></ActionBar>
 ```
 ```javascript
