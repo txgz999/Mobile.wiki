@@ -5,7 +5,7 @@
 ##### Controls Comparisons
 
 Android Views | Xamarin Forms Controls | NativeScript Components
-------- | ------------- | —————-
+------- | ------------- |  ------------- 
 Linear Layout | Stack Layout | Stack Layout
 Text View     | Label | Label
 Button        | Button | Button
