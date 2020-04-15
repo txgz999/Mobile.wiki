@@ -1,3 +1,46 @@
+##### Calling Native Android API
+
+The nativescript-local-notification plugin allows user to specify the channel a local notification belongs to, but it did not include ways to create notification channel. That does not stop us from creating channel since NativeScript support calling native Android (and iOS) API's, see
+* [Accessing native iOS and Android APIs through JavaScript](https://docs.nativescript.org/core-concepts/accessing-native-apis-with-javascript)
+* [tns-platform-declarations](https://github.com/NativeScript/NativeScript/tree/master/tns-platform-declarations)
+
+There are a few steps we need to do to add this support
+* install tns-platform-declarations
+```cmd
+npm install tns-platform-declarations -D
+```
+* create reference.d.ts in the root project directory to contain the following:
+```
+/// <reference path="node_modules/tns-platform-declarations/android-26.d.ts" />
+```
+The reason I use 26 is notification channel added to Android API in version 26.
+* modify tsconfig.json to change in the compilerOptions section
+```json
+"paths": {
+  "~/*": [
+    "src/*"
+  ],
+  "*": [
+    "./node_modules/*"
+  ]
+}
+```
+to
+```json
+"paths": {
+  "~/*": [
+    "src/*"
+  ],
+  "*": [
+    "./node_modules/tns-core-modules/*",
+    "./node_modules/*"
+  ]
+}
+```
+
+Now we can add code to create notification channel following the article
+* Renzo Castro Jurado, [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb) 
+
 ##### Data Binding
 I encountered two issues on making screen to refresh as consequence of data change when using data binding in NativeScript Angular. These issues seems happen only when the new item is added in an asynchronous call. 
 
@@ -277,5 +320,6 @@ Resources
 * https://docs.nativescript.org/angular/code-sharing/creating-a-new-project
 * https://play.nativescript.org
 * https://docs.nativescript.org/ns-framework-modules/http
-* David Coffin, [The Missing Introduction to NativeScript](https://ultimatecourses.com/blog/the-missing-introduction-to-nativescript) 
+* David Coffin, [The Missing Introduction to NativeScript](https://ultimatecourses.com/blog/the-missing-introduction-to-nativescript)
+* Renzo Castro Jurado, [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb) 
 * Kiril Stanoev, [Creating native Android packages and using them in NativeScript](https://www.nativescript.org/blog/plugins-and-jars)
