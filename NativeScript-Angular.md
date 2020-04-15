@@ -56,7 +56,7 @@ export function createNotificationChannel(id: string, name: string) {
 ```
 * call the function defined above in app.component.ts to create notification channel:
 ```javascript
-import { createNotificationChannel  } from './utils/androidUtils';
+import { createNotificationChannel } from './utils/androidUtils';
 ...
 createNotificationChannel("My Notification Channel", "Channel human readable title");
 ```
