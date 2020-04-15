@@ -38,8 +38,28 @@ to
 }
 ```
 
-Now we can add code to create notification channel following the article
-* Renzo Castro Jurado, [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb) 
+Now we can add code to create notification channel following the article by Renzo Castro Jurado: [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb) 
+* create utils/androidUtils.ts:
+```javascript
+import * as utils from 'tns-core-modules/utils/utils';
+
+export function createNotificationChannel(id: string, name: string) {
+  const ANDROID_OREO_SDK_VERSION = 26;
+
+  if (android.os.Build.VERSION.SDK_INT >= ANDROID_OREO_SDK_VERSION) {
+    const notificationChannel = new android.app.NotificationChannel(id, name, android.app.NotificationManager.IMPORTANCE_HIGH);
+    const context = utils.ad.getApplicationContext();
+    const notificationManager = context.getSystemService(android.app.NotificationManager.class);
+    notificationManager.createNotificationChannel(notificationChannel);
+  }
+}
+```
+* call the function defined above in app.component.ts to create notification channel:
+```javascript
+import { createNotificationChannel  } from './utils/androidUtils';
+...
+createNotificationChannel("My Notification Channel", "Channel human readable title");
+```
 
 ##### Data Binding
 I encountered two issues on making screen to refresh as consequence of data change when using data binding in NativeScript Angular. These issues seems happen only when the new item is added in an asynchronous call. 
