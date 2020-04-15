@@ -1,3 +1,16 @@
+##### App Name
+App Name appears in the status bar when notification arrives. It also appears in the notification when displayed in the notification list. By default in NatievScript project we don't need to set it explicitly. It is derived from the project folder name (e.g. ns-local-notification-test1 becomes nslocalnotificationtest1). We can set it explicitly be providing app_name value in /App_Resources/Android/values/strings.xml, see https://stackoverflow.com/questions/48172584/renaming-app-name-when-using-nativescript-advanced-seed
+```xml
+<string name="app_name">My Test App</string>
+```
+If we change the project folder name later after running the project, the app name would not change automatically. We can do the following to make it change:
+```cmd
+tns platform remove android
+tns platform add android
+tns run android --emulator
+```
+see https://github.com/NativeScript/nativescript-cli/issues/1836.
+
 ##### Local Notification
 
 There are two types of notifications (https://developer.android.com/guide/topics/ui/notifiers/notifications)
@@ -11,7 +24,7 @@ tns plugin add nativescript-local-notifications
 
 items.component.html
 ```html
-<StackLayout class="page">
+<StackLayout>
     <Button (tap)="schedule()" text="Schedule"></Button>
 </StackLayout>
 ```
@@ -21,44 +34,13 @@ items.component.ts
 import { LocalNotifications } from "nativescript-local-notifications";
 ```
 ```typescript
-    public constructor() {
-        LocalNotifications.addOnMessageReceivedCallback(notificationData => {
-            console.log("Notification received: " + JSON.stringify(notificationData));
-        });
-    }
-
-
     schedule(): void {
         LocalNotifications.schedule(
             [{
-                id: 5,
-                thumbnail: true,
-                title: 'Richard wants your input',
-                body: '"Hey man, what do you think of the new design?" (swipe down to reply, or tap to open the app)',
-                forceShowWhenInForeground: true,
-                ongoing: true,
-                at: new Date(new Date().getTime() + 10 * 1000),
-                actions: [
-                    {
-                        id: "input-richard",
-                        type: "input",
-                        title: "Tap here to reply",
-                        placeholder: "Type to reply..",
-                        submitLabel: "Reply",
-                        launch: true,
-                        editable: true,
-                        // choices: ["Red", "Yellow", "Green"] // TODO Android only, but yet to see it in action
-                    }
-                ]
+                title: 'Greeting',
+                body: 'Hello World'
             }])
-            .then(() => {
-                alert({
-                    title: "Notification scheduled",
-                    message: "ID: 5",
-                    okButtonText: "OK, thanks"
-                });
-            })
-            .catch(error => console.log("doScheduleId5WithInput error: " + error));
+            .catch(error => console.log("Send local notification error: " + error));
     }
 ```
 
