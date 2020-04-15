@@ -277,4 +277,5 @@ Resources
 * https://docs.nativescript.org/angular/code-sharing/creating-a-new-project
 * https://play.nativescript.org
 * https://docs.nativescript.org/ns-framework-modules/http
-* David Coffin , [The Missing Introduction to NativeScript](https://ultimatecourses.com/blog/the-missing-introduction-to-nativescript) 
+* David Coffin, [The Missing Introduction to NativeScript](https://ultimatecourses.com/blog/the-missing-introduction-to-nativescript) 
+* Kiril Stanoev, [Creating native Android packages and using them in NativeScript](https://www.nativescript.org/blog/plugins-and-jars)
