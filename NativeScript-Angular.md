@@ -1,3 +1,10 @@
+##### Button Width
+
+There is no something similar to the wrap_content in setting button width, an dby default it matches the parent width. One possible solution is to set a `horizontalAlignment` value, found in https://github.com/NativeScript/NativeScript/issues/5794
+```xml
+   <Button text="Schedule" horizontalAlignment="right"></Button>
+```
+
 ##### Calling Native Android API
 
 The nativescript-local-notification plugin allows user to specify the channel a local notification belongs to, but it did not include ways to create notification channel. That does not stop us from creating channel since NativeScript support calling native Android (and iOS) API's, see
