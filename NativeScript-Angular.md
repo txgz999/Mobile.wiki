@@ -39,7 +39,7 @@ to
 ```
 
 Now we can add code to create notification channel following the article by Renzo Castro Jurado: [NativeScript: Push Notifications with Firebase Cloud Messaging](https://medium.com/@renzocastro/nativescript-push-notifications-with-firebase-cloud-messaging-2a4a8643a8cb) 
-* create utils/androidUtils.ts:
+* create utils/androidUtils.ts (look the code is almost identical to the native Android java code):
 ```javascript
 import * as utils from 'tns-core-modules/utils/utils';
 
