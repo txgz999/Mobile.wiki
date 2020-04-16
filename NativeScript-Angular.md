@@ -27,7 +27,7 @@ There is no something similar to the wrap_content in setting button width, and b
 
 ##### Calling Native Android API
 
-The nativescript-local-notification plugin allows user to specify the channel a local notification belongs to, but it did not include ways to create notification channel. That does not stop us from creating channel since NativeScript support calling native Android (and iOS) API's, see
+The nativescript-local-notification plugin allows user to specify the channel a local notification belongs to, but it did not include ways to create notification channel. It seems it create a default notification with high importance. But what if we what to create our own channel? NativeScript supports that by allowing us to call native Android (and iOS) API's directly, see
 * [Accessing native iOS and Android APIs through JavaScript](https://docs.nativescript.org/core-concepts/accessing-native-apis-with-javascript)
 * [tns-platform-declarations](https://github.com/NativeScript/NativeScript/tree/master/tns-platform-declarations)
 
