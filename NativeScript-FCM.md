@@ -65,7 +65,8 @@ An notification may appear in several places
   1. The second part contains body, which can take multiple lines if the bigTextStyle option is set to true (default is false)
   1. The third part contains image, it only appear when bigTextStyle is not set to true
   1. The fourth part contains a list of actions
-  Once the item is clicked, it disappears from the notification list, and user is taken to the main activity of the app
+  
+Once the item is clicked, it disappears from the notification list, and user is taken to the main activity of the app
 
 ##### FCM in Nativescript
 * https://github.com/EddyVerbruggen/nativescript-plugin-firebase
