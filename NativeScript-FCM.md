@@ -59,7 +59,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * actions
 
 A notification may appear in several places
-* as a popup, called head-up message. That box shows a title and body. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification list
+* as a popup, called head-up message. That box shows the title and body. The body shows up in one line even if bigTextStyle is set to true. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification list
 * if user does not click it and it disappears by itself, then the status bar would display the silhouette icon of the notification
 * when user clicks that silhouette icon, the icon turn to the color specified for the notification. the notification list would appear. This notification appears as one item in the list, which may contain the following contents from top to bottom. Once the item is clicked, it disappears from the notification list, and user is taken to the main activity of the app
   1. The top part contains icon with color if specified, then app name, then subtitle of provided, then time passed since receiving this notification (e.g. now, 2m)
