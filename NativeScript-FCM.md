@@ -45,6 +45,7 @@ import { LocalNotifications } from "nativescript-local-notifications";
 ```
 
 There are many options we can set in `LocalNotifications.schedule` call
+* id
 * title
 * body
 * subtitle
