@@ -1,6 +1,26 @@
+##### Theme
+* https://docs.nativescript.org/ui/theme
+
+NativeScript provides a core theme, which contains 12 color themes. When we create a NativeScript project using `tns create`, the project template uses the default color theme. We can change to use a different color theme in src/app.css, e.g.
+```css
+@import "~@nativescript/theme/css/core.css";
+@import '~@nativescript/theme/css/blue.css';
+```
+Notice that changes both the action bar background color, and the status bar background color.
+
+
+NativeScript supports CSS. It also provides many class names  that can be applied to various elements, similar to Bootstrap classes.
+* Headings: h1, ..., h6
+* Text: body, footnote, text-left/right/center, text-lowercase/uppercase/capitalize
+* Font: font-weight-normal/bold
+* Padding and Margin: m-t-2, valid values are 0, 2, 5, 10, 15, 20, 25, 30
+* Contextual Colors: text-primary/muted/danger, bg-primary/danger
+* Button: -primary, -outline, -rounded-sm/lg
+* Forms: nt-form, nt-input, nt-label, -border, -rounded (I guess nt means NativeScript Forms)
+
 ##### Button Width
 
-There is no something similar to the wrap_content in setting button width, an dby default it matches the parent width. One possible solution is to set a `horizontalAlignment` value, found in https://github.com/NativeScript/NativeScript/issues/5794
+There is no something similar to the wrap_content in setting button width, and by default it matches the parent width. One possible solution is to set a `horizontalAlignment` value, found in https://github.com/NativeScript/NativeScript/issues/5794
 ```xml
    <Button text="Schedule" horizontalAlignment="right"></Button>
 ```
