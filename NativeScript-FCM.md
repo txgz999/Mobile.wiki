@@ -68,7 +68,7 @@ A notification may appear in several places
   1. The fourth part contains image, it only appear when bigTextStyle is not set to true
   1. The fifth part contains a list of actions
 
-![](https://developer.android.com/images/ui/notifications/notification-basic_2x.png)
+![](https://developer.android.com/images/ui/notifications/notification-basic_2x.png?dcb_=0.5941153965225254)
 
 ##### FCM in Nativescript
 * https://github.com/EddyVerbruggen/nativescript-plugin-firebase
