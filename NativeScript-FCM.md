@@ -63,9 +63,12 @@ A notification may appear in several places
 * if user does not click it and it disappears by itself, then the status bar would display the silhouette icon of the notification
 * when user clicks that silhouette icon, the icon turn to the color specified for the notification. the notification list would appear. This notification appears as one item in the list, which may contain the following contents from top to bottom. Once the item is clicked, it disappears from the notification list, and user is taken to the main activity of the app
   1. The top part contains icon with color if specified, then app name, then subtitle of provided, then time passed since receiving this notification (e.g. now, 2m)
-  1. The second part contains body, which can take multiple lines if the bigTextStyle option is set to true (default is false)
-  1. The third part contains image, it only appear when bigTextStyle is not set to true
-  1. The fourth part contains a list of actions
+  1. The second part displays the title
+  1. The third part contains body, which can take multiple lines if the bigTextStyle option is set to true (default is false)
+  1. The fourth part contains image, it only appear when bigTextStyle is not set to true
+  1. The fifth part contains a list of actions
+
+![](https://developer.android.com/images/ui/notifications/notification-basic_2x.png)
 
 ##### FCM in Nativescript
 * https://github.com/EddyVerbruggen/nativescript-plugin-firebase
