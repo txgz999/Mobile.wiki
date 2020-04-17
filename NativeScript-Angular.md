@@ -1,4 +1,17 @@
-##### Theme
+##### App Name
+App Name appears in the status bar when notification arrives. It also appears in the notification when displayed in the notification list. By default in NatievScript project we don't need to set it explicitly. It is derived from the project folder name (e.g. ns-local-notification-test1 becomes nslocalnotificationtest1). We can set it explicitly be providing app_name value in /App_Resources/Android/values/strings.xml, see https://stackoverflow.com/questions/48172584/renaming-app-name-when-using-nativescript-advanced-seed
+```xml
+<string name="app_name">My Test App</string>
+```
+If we change the project folder name later after running the project, the app name would not change automatically. We can do the following to make it change:
+```cmd
+tns platform remove android
+tns platform add android
+tns run android --emulator
+```
+see https://github.com/NativeScript/nativescript-cli/issues/1836.
+
+#### Theme
 * https://docs.nativescript.org/ui/theme
 
 NativeScript provides a core theme, which contains 12 color themes. When we create a NativeScript project using `tns create`, the project template uses the default color theme. We can change to use a different color theme in src/app.css, e.g.
