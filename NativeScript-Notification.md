@@ -1,10 +1,6 @@
 ##### Local Notification
 
-There are two types of notifications (https://developer.android.com/guide/topics/ui/notifiers/notifications)
-* local notification: set from app on the current device
-* remote notification (push notification): sent from remote server
-
-Use https://github.com/EddyVerbruggen/nativescript-local-notifications to support local notification
+Install the nativescript-local-notifications plugin from https://github.com/EddyVerbruggen/nativescript-local-notifications to support local notification
 ```cmd
 tns plugin add nativescript-local-notifications
 ```
