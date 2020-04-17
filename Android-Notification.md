@@ -4,12 +4,12 @@
 * https://developer.android.com/training/notify-user/build-notification
 * https://developer.android.com/training/notify-user/custom-notification
 
-Notification can come from a local app on the device, which is called a local notification, or come remotely, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Depends on message content, some of them becomes push notification if the target app is in the background or is not running.
+Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message goes to the target app and user would not get notified.
 
-When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or it does not appear as popup and only an icon appears on the status bar. In early versions of Android, a notification is a a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and it is a head-up notification if it’s channel has importance set to high or maximum.
+When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and it is a head-up notification if it’s channel has importance set to high or maximum.
 
 ##### Local Notification
-We can have the following method in an Activity class. When called, popups up a head-up notification:
+We can have the following method in an Activity class. When called, sends a local notification:
 ```java
 private void sendMessage() {
   Intent intent = new Intent(this, MainActivity.class);
@@ -55,7 +55,8 @@ NotificationCompat.Builder notificationBuilder =
     .setFullScreenIntent(pendingIntent, false);
     //.setContentIntent(pendingIntent);
 ```
-We better assign a unique id for each local notification, because an app creates two notifications with the same ID, then the new one would replace the old one in the notification list. Therefore we need to have a good way to generate the id (see https://stackoverflow.com/questions/25713157/):
+
+We may want to assign a unique id for each local notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification tray. Therefore we need to have a good way to generate the id (see https://stackoverflow.com/questions/25713157/):
 ```java
     ...
     int id = getNextNotifId(this);
