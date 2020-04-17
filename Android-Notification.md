@@ -6,7 +6,11 @@
 
 Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message goes to the target app and user would not get notified.
 
-When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and it is a head-up notification if it’s channel has importance set to high or maximum.
+When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and it is a head-up notification if it’s channel has importance set to high or maximum.
+
+A non head-up notification goes to the notification list when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise all go to the notification list when it disappears from the screen. User can click the notification icon on the status bar to open the notification list and find that notification. When user clicks that notification item, the notification list will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification list, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification list. If we set it to true, then it is dismissed from the notification list once user clicks it in the notification list.
+
+
 
 ##### Local Notification
 We can have the following method in an Activity class. When called, sends a local notification:
