@@ -32,7 +32,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * title
 * body
 * subtitle
-* channel
+* channel：in Native Android app, this is required to set for newer devices. But it is optional here, because this plugin creates a channel named Channel with high importance. If this option is not set, the notifications belong to that default channel
 * silhouette icon
 * icon
 * color
