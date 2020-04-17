@@ -60,22 +60,9 @@ NotificationCompat.Builder notificationBuilder =
     //.setContentIntent(pendingIntent);
 ```
 
-We may want to assign a unique id for each local notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification tray. Therefore we need to have a good way to generate the id (see https://stackoverflow.com/questions/25713157/):
+We may want to assign a unique id for each local notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification tray. See https://stackoverflow.com/questions/25713157/):
 ```java
-    ...
-    int id = getNextNotifId(this);
-    notificationManager.notify(id, notificationBuilder.build());
-}
-
-private static final String PREFERENCE_LAST_NOTIF_ID = "PREFERENCE_LAST_NOTIF_ID";
-
-private static int getNextNotifId(Context context) {
-    SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
-    int id = preferences.getInt(PREFERENCE_LAST_NOTIF_ID, 0) + 1;
-    if (id == Integer.MAX_VALUE) { id = 0; }
-    preferences.edit().putInt(PREFERENCE_LAST_NOTIF_ID, id).apply();
-    return id;
-}
+notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder.build());
 ```
 
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
