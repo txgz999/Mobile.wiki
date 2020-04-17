@@ -40,6 +40,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
+* ongoing: normally user can swipe the notification in the notification list left or right to remove that notification unless this option is set to true, which is called ongoing. One going notification can be removed by the app.
 
 A notification may appear in several places
 * as a popup, called head-up message. That box shows the title and body. The body shows up in one line even if bigTextStyle is set to true. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification list
