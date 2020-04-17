@@ -1,7 +1,7 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use 
 
 ##### Module
-An Android Studio project when created contains one sub-project also called module named `app`, and we can add additional modules in this project. A module can be either app module or a library module. An android app is created from one app module only. One reason we may want to have multiple modules in the same project is we can have some library modules in the project, that are used by multiple app modules. For details, see https://stackoverflow.com/questions/32419621/can-we-have-multiple-apps-in-one-android-studio-project. In this sense, Android Studio Project is like Visual Studio Solution, and Android Styudio Module is lie Visual Studio Project.
+An Android Studio project when created contains one sub-project also called module named `app`, and we can add additional modules in this project. A module can be either app module or a library module. An android app is created from one app module only. One reason we may want to have multiple modules in the same project is we can have some library modules in the project, that are used by multiple app modules. For details, see https://stackoverflow.com/questions/32419621/can-we-have-multiple-apps-in-one-android-studio-project. In this sense, Android Studio Project is like Visual Studio Solution, and Android Studio Module is like Visual Studio Project.
 
 ##### Where are libraries stored?
 
