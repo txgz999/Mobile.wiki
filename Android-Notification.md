@@ -73,3 +73,7 @@ private static int getNextNotifId(Context context) {
 }
 ```
 
+* Britt Barak, [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
+
+![](https://miro.medium.com/max/960/1*B_togQzMtPoQdp-kxC2PUg.gif)
+
