@@ -1,3 +1,7 @@
+##### Splash Screen
+
+The splash screen is the first screen user would see when fires up the app. It would be disappear when the main screen is loaded. See https://android.jlelse.eu/right-way-to-create-splash-screen-on-android-
+
 ##### Task and Activity Stack
 
 Each app defines one or several activities. When we run an app, an instance of the main activity of this app appears in screen. From there we can jump to another activity instance (i.e. using Intent), which can be an instance of the same activity, or an instance of a different activity of the same app, or even an instance of an activity of a different app.
