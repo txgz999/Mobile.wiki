@@ -8,32 +8,45 @@ Notification can come from a local app on the device, which is called a local no
 
 When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or it does not appear as popup and only an icon appears on the status bar. In early versions of Android, a notification is a a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and it is a head-up notification if it’s channel has importance set to high or maximum.
 
-##### Notification Popup
-
-When a new notification arrives, there will be an icon appears on the top status bar. Clicking it would bring the notification message on screen.
-
-* How can we display a popup on top of the device screen when the new notification arrives? I achieve that at the channel level using `NotificationManager.IMPORTANCE_HIGH`, then put the new notification in this channel.
+##### Local Notification
+We can have the following method in an Activity class. When called, popups up a head-up notification:
 ```java
-// Since android Oreo notification channel is needed.
-if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-    NotificationChannel channel = new NotificationChannel(
-        getResources().getString(R.string.notification_channel),
-        "Channel human readable title",
-        NotificationManager.IMPORTANCE_HIGH);
-    notificationManager.createNotificationChannel(channel);
+private void sendMessage() {
+  Intent intent = new Intent(this, MainActivity.class);
+  intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+  PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent,
+          PendingIntent.FLAG_ONE_SHOT);
+
+  String channelId = "txgz999_test";
+
+  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setContentIntent(pendingIntent);
+
+  NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+  notificationManager.notify(0 /* ID of notification */, notificationBuilder.build());
 }
 ```
+
+We also need to create a notification channel, which can be called from the `OnCreate` method of the activity, or be part of the previous method
 ```java
-NotificationCompat.Builder notificationBuilder =
-    new NotificationCompat.Builder(
-        this, getResources().getString(R.string.notification_channel))...;
-NotificationManager notificationManager =
-    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-int id = getNextNotifId(this);
-notificationManager.notify(id, notificationBuilder.build());
+  String channelId = "txgz999_test";
+  NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    NotificationChannel channel = new NotificationChannel(channelId,
+      "Channel human readable title",
+      NotificationManager.IMPORTANCE_HIGH);
+      notificationManager.createNotificationChannel(channel);
+  }
 ```
 
-* How can we make the popup stay on screen until user click it? I achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the local notification:
+`NotificationManager.IMPORTANCE_HIGH` makes the notification appears as a popup. Otherwise there is only notification icon appears on the status bar. Read the following article to design the notification message box style:
+* [Local notifications on Android](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/notifications/local-notifications) 
+> Whether the notification is displayed in the Heads-up notification format (Android 5.0 and later). Only high and maximum priority notifications are displayed as Heads-up notifications.
+
+Normally a head-up notification would disappear automatically in a few seconds even if we don't click it. How can we make it stay on screen until we click it? We can achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the local notification:
 ```java
 NotificationCompat.Builder notificationBuilder =
     new NotificationCompat.Builder(
@@ -41,21 +54,22 @@ NotificationCompat.Builder notificationBuilder =
     ...
     .setFullScreenIntent(pendingIntent, false);
     //.setContentIntent(pendingIntent);
+```
+We better assign a unique id for each local notification, because an app creates two notifications with the same ID, then the new one would replace the old one in the notification list. Therefore we need to have a good way to generate the id (see https://stackoverflow.com/questions/25713157/):
+```java
+    ...
+    int id = getNextNotifId(this);
+    notificationManager.notify(id, notificationBuilder.build());
+}
 
-NotificationManager notificationManager =
-    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-int id = getNextNotifId(this);
-notificationManager.notify(id, notificationBuilder.build());
+private static final String PREFERENCE_LAST_NOTIF_ID = "PREFERENCE_LAST_NOTIF_ID";
+
+private static int getNextNotifId(Context context) {
+    SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+    int id = preferences.getInt(PREFERENCE_LAST_NOTIF_ID, 0) + 1;
+    if (id == Integer.MAX_VALUE) { id = 0; }
+    preferences.edit().putInt(PREFERENCE_LAST_NOTIF_ID, id).apply();
+    return id;
+}
 ```
 
-##### Notification
-
-* https://developer.android.com/guide/topics/ui/notifiers/notifications
-
-Android supports two types of notification:
-* local notification: notification comes from local app
-* remote notification (a.k.a push notification): notification comes from remote sender
-
-Read the following article to design the notification message box style:
-* [Local notifications on Android](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/notifications/local-notifications) 
-> Whether the notification is displayed in the Heads-up notification format (Android 5.0 and later). Only high and maximum priority notifications are displayed as Heads-up notifications.
