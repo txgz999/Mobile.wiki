@@ -10,7 +10,7 @@ When a notification arrives, it may appear as a popup box on the screen, which i
 
 A non head-up notification goes to the notification list when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise all go to the notification list when it disappears from the screen. User can click the notification icon on the status bar to open the notification list and find that notification. When user clicks that notification item, the notification list will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification list, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification list. If we set it to true, then it is dismissed from the notification list once user clicks it in the notification list.
 
-
+Normally a notification can be dismissed from the notification list when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if we set it to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
 
 ##### Local Notification
 We can have the following method in an Activity class. When called, sends a local notification:
