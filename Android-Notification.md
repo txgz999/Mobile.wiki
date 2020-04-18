@@ -14,6 +14,8 @@ A non head-up notification goes to the notification drawer when it comes. A head
 
 Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
 
+There is a feature called notification badge or notification dots, which puts a little number or dot on the top right corner of the app icon on the home screen when that app has unread notifications. When long press the app icon, details of those unread notifications would appear as a popup below the normal App Info link. As I understand user can choose a badge to be a number, which represents number of unread notifications, or a dot. But on my Android version 28 emulator, there is no such selection and only dot is available.
+ 
 ##### Local Notification
 We can have the following method in an Activity class. When called, creates a local notification:
 ```java
