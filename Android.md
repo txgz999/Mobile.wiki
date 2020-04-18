@@ -7,7 +7,7 @@ When we create a emulator, we need to choose a System Image for the Android vers
 
 When we choose the System Image, we better to choose the one having Google Play Store. It is not needed to support FCM, but we may have the need to download useful software, e.g. home launcher, from the store.
 
-##### Launcher
+##### Home Screen Launcher
 
 > Apps, often called launchers, that replace the Home screens on your Android device and give you access to the contents and features of your devices.
 
