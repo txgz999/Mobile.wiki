@@ -5,6 +5,8 @@ At first, I feel the Android version is hard to remember, until I realized the f
 
 When we create a emulator, we need to choose a System Image for the Android version, as well as Device (e.g. Pixel 2), since there are various Android devices and each may have different version of Android OS installed.
 
+When we choose the System Image, we better to choose the one having Google Play Store. It is not needed to support FCM, but we may have the need to download useful software, e.g. home launcher, from the store.
+
 ##### Splash Screen
 
 The splash screen is the first screen user would see when fires up the app. It would be disappear when the main screen is loaded. See https://android.jlelse.eu/right-way-to-create-splash-screen-on-android-
