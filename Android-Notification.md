@@ -4,16 +4,18 @@
 * https://developer.android.com/training/notify-user/build-notification
 * https://developer.android.com/training/notify-user/custom-notification
 
-Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message goes to the target app and user would not get notified.
+> A notification is a message that Android displays outside your app's UI to provide the user with reminders, communication from other people, or other timely information from your app. 
 
-When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and it is a head-up notification if it’s channel has importance set to high or maximum.
+Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes a push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message is not visible to user and only the target app gets the message.
 
-A non head-up notification goes to the notification list when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise all go to the notification list when it disappears from the screen. User can click the notification icon on the status bar to open the notification list and find that notification. When user clicks that notification item, the notification list will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification list, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification list. If we set it to true, then it is dismissed from the notification list once user clicks it in the notification list.
+When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
 
-Normally a notification can be dismissed from the notification list when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if we set it to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
+A non head-up notification goes to the notification drawer when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. User can click the notification icon on the status bar to open the notification drawer and find that notification. When user clicks that notification there, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. If That value is set to true, then the notification is dismissed once user clicks it in the notification d.
+
+Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
 
 ##### Local Notification
-We can have the following method in an Activity class. When called, sends a local notification:
+We can have the following method in an Activity class. When called, creates a local notification:
 ```java
 private void sendMessage() {
   Intent intent = new Intent(this, MainActivity.class);
@@ -34,7 +36,7 @@ private void sendMessage() {
 }
 ```
 
-We also need to create a notification channel, which can be called from the `OnCreate` method of the activity, or be part of the previous method
+We also need to create a notification channel, which can be called from the `OnCreate` method of the activity, or be part of the method above
 ```java
   String channelId = "txgz999_test";
   NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -50,7 +52,7 @@ We also need to create a notification channel, which can be called from the `OnC
 * [Local notifications on Android](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/notifications/local-notifications) 
 > Whether the notification is displayed in the Heads-up notification format (Android 5.0 and later). Only high and maximum priority notifications are displayed as Heads-up notifications.
 
-Normally a head-up notification would disappear automatically in a few seconds even if we don't click it. How can we make it stay on screen until we click it? We can achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the local notification:
+Normally a head-up notification would disappear automatically in a few seconds even if we don't click it. How can we make it stay on screen until user clicks it? We can achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the notification:
 ```java
 NotificationCompat.Builder notificationBuilder =
     new NotificationCompat.Builder(
@@ -60,7 +62,7 @@ NotificationCompat.Builder notificationBuilder =
     //.setContentIntent(pendingIntent);
 ```
 
-We may want to assign a unique id for each local notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification tray. See https://stackoverflow.com/questions/25713157/):
+We may want to assign a unique id for each notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification drawer. See https://stackoverflow.com/questions/25713157/):
 ```java
 notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder.build());
 ```
@@ -69,4 +71,3 @@ notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder
 * Britt Barak, [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
 
 ![](https://miro.medium.com/max/960/1*B_togQzMtPoQdp-kxC2PUg.gif)
-
