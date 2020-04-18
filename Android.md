@@ -1,3 +1,8 @@
+##### Android Version History
+* https://en.m.wikipedia.org/wiki/Android_version_history#Overview
+
+At first, I feel the Android version is hard to remember, until I realized the first letter of each version is named alphabetically. The current version is 10.0 (Q), and the corresponding SDK version is 29. The one before that is 9.0 (P: Pie) and SDK version 28. The one coming some is 11.0 (R) and SDK version 30.
+
 ##### Splash Screen
 
 The splash screen is the first screen user would see when fires up the app. It would be disappear when the main screen is loaded. See https://android.jlelse.eu/right-way-to-create-splash-screen-on-android-
