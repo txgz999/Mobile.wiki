@@ -47,7 +47,7 @@ We also need to create a notification channel, which can be called from the `OnC
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
 ##### Head-up Notification
-When a notification arrives, an notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can click the icon to open the notification drawer and view the notification detail there. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called head-up notification. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
+When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called head-up notification. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
 ```java
     NotificationChannel channel = new NotificationChannel(channelId,
       "Channel human readable title",
