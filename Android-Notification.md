@@ -102,7 +102,18 @@ At the notification channel level, there is an option to show badge or not, but 
 
 ##### Change Notification Icon Color
 
-https://stackoverflow.com/questions/56914743/change-color-of-notification-title-android
+We can set the color of notification small icon as well as the app name that appear in the notification drawer as follows:
+```java
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setColor(0x0000FF)
+    .setContentIntent(pendingIntent);
+```
+
+But on my Android SDK version 28 emulator, only the small icon changes color, not the app name. confirmed in  https://stackoverflow.com/questions/56914743/change-color-of-notification-title-android
 
 ##### Add Large Icon
 
