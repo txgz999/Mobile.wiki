@@ -79,7 +79,7 @@ Normally when a notification arrives, only a notification icon would appear on t
 
 There is another way to create heads-up notification, which is to create full-screen activity.
 
-The heads-up popup box contains the notification content title, content text, actions and large icon, i.e. similar to the notification entry in the notification drawer, without the first line there. This popup box can be customized as well.
+I saw in some article, the heads-up message box looks just like the notification entry in the notification drawer. But on my Android SDK version 28 emulator, the first line of the notification entry (small icon,app name, sub text and when) does not appear in the heads-up box. Confirmed in https://stackoverflow.com/questions/61135069/android-9-device-misses-icon-on-application-in-heads-up-notification. This popup box can be customized as well.
 
 ##### Full-screen Activity
 * https://developer.android.com/training/notify-user/time-sensitive
