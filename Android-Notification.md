@@ -43,12 +43,14 @@ We also need to create a notification channel, which can be called from the `OnC
   }
 ```
 
+There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
+
 When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. The notification entry in the notification drawer normally contains the following content:
-* first line contains small notification icon, app name, optionally a sub text, a time stamp
+* first line contains small notification icon, app name, optionally a sub text, a when time stamp
   * the time stamp represents the time that notification arrives, but may be display in different format, e.g. now, 2m
-* second line contains notification title
-* third line contains notification text
-* optionally a large icon at the right side
+* second line contains content title
+* third line contains content text
+* optionally a large icon at the right side, within the second and third lines
 
 All these elements can be set as follows:
 ```java
@@ -62,10 +64,10 @@ All these elements can be set as follows:
     .setContentIntent(pendingIntent);
 ```
 
-There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
+Android has standard layout for notification message, but also developers to provide custom layout. Those custom layout are not limited to display the standard contents (small icon, app name, sub text, when, content title, content text, and large icon), they can display any custom contents. We will discuss that later.
 
 ##### Heads-up Notification
-When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called heads-up notification. In early versions of Android, a notification is a heads-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a heads-up notification if it’s channel has importance set to high or maximum.
+Normally when a notification arrives, only a notification icon would appear on the status bar, and user needs to swipe down on the status bar to see the notification detail in the notification drawer. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called heads-up notification. In early versions of Android, a notification is a heads-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a heads-up notification if it’s channel has importance set to high or maximum.
 ```java
     NotificationChannel channel = new NotificationChannel(channelId,
       "Channel human readable title",
@@ -73,6 +75,8 @@ When a notification arrives, a notification icon (specified as the small icon in
 ```
 
 There is another way to create heads-up notification, which is to create full-screen activity.
+
+The heads-up popup box contains the notification content title, content text, and large icon, i.e. similar to the notification entry in the notification drawer, without the first line there. This popup box can be customized as well.
 
 ##### Full-screen Activity
 * https://developer.android.com/training/notify-user/time-sensitive
