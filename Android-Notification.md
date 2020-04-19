@@ -18,7 +18,8 @@ private void sendMessage() {
 
   String channelId = "txgz999_test";
 
-  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
     .setContentText("Hello World")
@@ -32,7 +33,8 @@ private void sendMessage() {
 We also need to create a notification channel, which can be called from the `OnCreate` method of the activity, or be part of the method above
 ```java
   String channelId = "txgz999_test";
-  NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+  NotificationManager notificationManager = 
+    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     NotificationChannel channel = new NotificationChannel(channelId,
       "Channel human readable title",
@@ -54,7 +56,8 @@ When a notification arrives, it may appear as a popup box on the screen, which i
 ##### Auto-cancel Notification
 A non head-up notification goes to the notification drawer when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. User can click the notification icon on the status bar to open the notification drawer and find that notification. When user clicks that notification there, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. If That value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
 ```java
-  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
     .setContentText("Hello World")'
@@ -65,7 +68,8 @@ A non head-up notification goes to the notification drawer when it comes. A head
 ##### OnGoing Notification
 Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
 ```java
-  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
     .setContentText("Hello World")
@@ -78,7 +82,8 @@ Normally a notification can be dismissed from the notification drawer when user 
 
 Normally a head-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
 ```java
-  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
     .setContentText("Hello World")
@@ -99,10 +104,10 @@ At the notification channel level, there is an option to show badge or not, but 
 
 ![](https://miro.medium.com/max/960/1*B_togQzMtPoQdp-kxC2PUg.gif)
 
-
 ##### Notification ID
 We may want to assign a unique id for each notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification drawer. See https://stackoverflow.com/questions/25713157/):
 ```java
-notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder.build());
+notificationManager.notify((int) System.currentTimeMillis(), 
+    notificationBuilder.build());
 ```
 
