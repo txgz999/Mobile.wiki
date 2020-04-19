@@ -45,8 +45,8 @@ We also need to create a notification channel, which can be called from the `OnC
 
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
-##### Head-up Notification
-When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called head-up notification. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
+##### Heads-up Notification
+When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called heads-up notification. In early versions of Android, a notification is a heads-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a heads-up notification if it’s channel has importance set to high or maximum.
 ```java
     NotificationChannel channel = new NotificationChannel(channelId,
       "Channel human readable title",
@@ -54,7 +54,7 @@ When a notification arrives, a notification icon (specified as the small icon in
 ```
 
 ##### Auto-cancel Notification
-A non head-up notification goes to the notification drawer when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. User can click the notification icon on the status bar to open the notification drawer and find that notification. When user clicks that notification there, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. If That value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
+A non heads-up notification goes to the notification drawer when it comes. A heads-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. When user clicks that notification entry in the notification drawer, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. But if that value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
 ```java
   NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -66,7 +66,7 @@ A non head-up notification goes to the notification drawer when it comes. A head
 ```
 
 ##### OnGoing Notification
-Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
+Normally a notification can be dismissed from the notification drawer when user swipe it left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
 ```java
   NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -80,7 +80,7 @@ Normally a notification can be dismissed from the notification drawer when user 
 ##### Full-screen Intent
 * https://developer.android.com/training/notify-user/time-sensitive
 
-Normally a head-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
+Normally a heads-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
 ```java
   NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
