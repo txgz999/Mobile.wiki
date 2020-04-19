@@ -67,7 +67,7 @@ All these elements can be set as follows:
     .setContentIntent(pendingIntent);
 ```
 
-Android has standard layout for notification message, but also developers to provide custom layout. Those custom layout are not limited to display the standard contents (small icon, app name, sub text, when, content title, content text, actions and large icon), they can display any custom contents. We will discuss that later.
+Android provides standard layout for notification message, but also allow developers to provide custom layout. Those custom layout are not limited to display the standard contents (small icon, app name, sub text, when, content title, content text, actions and large icon), they can display any custom contents. We will discuss that later.
 
 ##### Heads-up Notification
 Normally when a notification arrives, only a notification icon would appear on the status bar, and user needs to swipe down on the status bar to see the notification detail in the notification drawer. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called heads-up notification. In early versions of Android, a notification is a heads-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a heads-up notification if it’s channel has importance set to high or maximum.
