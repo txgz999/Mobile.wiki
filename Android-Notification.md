@@ -53,6 +53,8 @@ When a notification arrives, a notification icon (specified as the small icon in
 * optionally fourth line contains a list of actions
 * optionally a large icon at the right side, within the second and third lines
 
+![](https://miro.medium.com/max/1400/1*RrtA2TdJXR4RIK7hxgW27Q.png)
+
 All these elements can be set as follows:
 ```java
   NotificationCompat.Builder notificationBuilder = 
@@ -159,3 +161,7 @@ We may want to assign a unique id for each notification, because if an app creat
 notificationManager.notify((int) System.currentTimeMillis(), 
     notificationBuilder.build());
 ```
+
+##### Resources
+
+* https://medium.com/exploring-android/android-n-introducing-upgraded-notifications-d4dd98a7ca92
