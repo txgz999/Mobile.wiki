@@ -6,28 +6,8 @@
 
 > A notification is a message that Android displays outside your app's UI to provide the user with reminders, communication from other people, or other timely information from your app. 
 
-Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes a push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message is not visible to user and only the target app gets the message.
+Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes a push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message is not visible to user and only the target app gets the message. In the following, we concentrate one local notification.
 
-##### Head-up Notification
-When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
-
-##### Auto-cancel Notification
-A non head-up notification goes to the notification drawer when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. User can click the notification icon on the status bar to open the notification drawer and find that notification. When user clicks that notification there, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. If That value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
-
-##### OnGoing Notification
-Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
-
-##### Full-screen Intent
-* https://developer.android.com/training/notify-user/time-sensitive
-
-Normally a head-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
-
-##### Notification Badge or Dots
-There is a feature called notification badge or notification dots, which puts a little number or dot on the top right corner of the app icon on the home screen when that app has unread notifications. When long press the app icon, details of those unread notifications would appear as a popup below the normal App Info link. As I understand user can choose a badge to be a number, which represents number of unread notifications, or a dot. But on my Android version 28 emulator, there is no such selection and only dot is available. Even that takes me a while to figure out. First I checked in Settings->Apps & notifications->Notifications->Allow notification dots is enabled as default, then on the same screen, the individual app is listed there, only I click it, there is a place to enable or disable notification dots for this app, again it is enabled as default. But the dot is not appearing. Then I read the article https://www.techrepublic.com/article/how-to-enable-notification-dots-in-android-oreo/, which says that there is a caveat that the home screen launcher needs to support notification dots. So I went to Settings->Apps & notifications->Default Apps->Home app, found that the Home app is the Pixel Launcher. clicking it and found this is the only launcher available on that emulator. Then I click the tools icon next to Home App, the Home Steeing screen appears. the first item there is Notification dots, and there is a triangle exclamation icon next to it, and with the word Notification Access needed. I clicked there and enabled the Pixel Launcher (home app) to have access to notifications to all apps. Now the dot appears on app icons on the home screen. Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launcher that support number badge from the Google Play Store.
-
-At the notification channel level, there is an option to show badge or not, but it makes no different on my emulator. That is confirmed in https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse, which days it is up to the home screen launcher to decide if they want to use this flag, and many don’t use it.
- 
-##### Create Local Notification
 We can have the following method in an Activity class. When called, creates a local notification:
 ```java
 private void sendMessage() {
@@ -45,7 +25,7 @@ private void sendMessage() {
     .setContentIntent(pendingIntent);
 
   NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-  notificationManager.notify(0 /* ID of notification */, notificationBuilder.build());
+  notificationManager.notify(0, notificationBuilder.build());
 }
 ```
 
@@ -56,31 +36,72 @@ We also need to create a notification channel, which can be called from the `OnC
   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     NotificationChannel channel = new NotificationChannel(channelId,
       "Channel human readable title",
-      NotificationManager.IMPORTANCE_HIGH);
+      NotificationManager.IMPORTANCE_DEFAULT);
       notificationManager.createNotificationChannel(channel);
   }
 ```
 
-`NotificationManager.IMPORTANCE_HIGH` makes the notification appears as a popup. Otherwise there is only notification icon appears on the status bar. Read the following article to design the notification message box style:
-* [Local notifications on Android](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/notifications/local-notifications) 
-> Whether the notification is displayed in the Heads-up notification format (Android 5.0 and later). Only high and maximum priority notifications are displayed as Heads-up notifications.
+There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
-Normally a head-up notification would disappear automatically in a few seconds even if we don't click it. How can we make it stay on screen until user clicks it? We can achieve that by calling `setFullScreenIntent`, instead of `setContentIntent` when build the notification:
+##### Head-up Notification
+When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
 ```java
-NotificationCompat.Builder notificationBuilder =
-    new NotificationCompat.Builder(
-        this, getResources().getString(R.string.notification_channel))
-    ...
-    .setFullScreenIntent(pendingIntent, false);
-    //.setContentIntent(pendingIntent);
+    NotificationChannel channel = new NotificationChannel(channelId,
+      "Channel human readable title",
+      NotificationManager.IMPORTANCE_HIGH);
 ```
 
-We may want to assign a unique id for each notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification drawer. See https://stackoverflow.com/questions/25713157/):
+##### Auto-cancel Notification
+A non head-up notification goes to the notification drawer when it comes. A head-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. User can click the notification icon on the status bar to open the notification drawer and find that notification. When user clicks that notification there, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. If That value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
 ```java
-notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder.build());
+  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")'
+    .setAutoCancel(true)
+    .setContentIntent(pendingIntent);```
+
+##### OnGoing Notification
+Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
+```java
+  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setOnGoing(true)
+    .setContentIntent(pendingIntent);
 ```
+
+##### Full-screen Intent
+* https://developer.android.com/training/notify-user/time-sensitive
+
+Normally a head-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
+```java
+  NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setFullContentIntent(pendingIntent, false);
+```
+##### Notification Badge or Dots
+There is a feature called notification badge or notification dots, which puts a little number or dot on the top right corner of the app icon on the home screen when that app has unread notifications. When long press the app icon, details of those unread notifications would appear as a popup below the normal App Info link. As I understand user can choose a badge to be a number, which represents number of unread notifications, or a dot. But on my Android version 28 emulator, there is no such selection and only dot is available. Even that takes me a while to figure out. First I checked in Settings->Apps & notifications->Notifications->Allow notification dots is enabled as default, then on the same screen, the individual app is listed there, only I click it, there is a place to enable or disable notification dots for this app, again it is enabled as default. But the dot is not appearing. Then I read the article https://www.techrepublic.com/article/how-to-enable-notification-dots-in-android-oreo/, which says that there is a caveat that the home screen launcher needs to support notification dots. So I went to Settings->Apps & notifications->Default Apps->Home app, found that the Home app is the Pixel Launcher. clicking it and found this is the only launcher available on that emulator. Then I click the tools icon next to Home App, the Home Steeing screen appears. the first item there is Notification dots, and there is a triangle exclamation icon next to it, and with the word Notification Access needed. I clicked there and enabled the Pixel Launcher (home app) to have access to notifications to all apps. Now the dot appears on app icons on the home screen. Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launcher that support number badge from the Google Play Store.
+
+At the notification channel level, there is an option to show badge or not, but it makes no different on my emulator. That is confirmed in https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse, which days it is up to the home screen launcher to decide if they want to use this flag, and many don’t use it.
+ 
+##### Notification Message Box Style
+
+
+##### Custom Notification Message Box
 
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
 * Britt Barak, [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
 
 ![](https://miro.medium.com/max/960/1*B_togQzMtPoQdp-kxC2PUg.gif)
+
+
+##### Notification ID
+We may want to assign a unique id for each notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification drawer. See https://stackoverflow.com/questions/25713157/):
+```java
+notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder.build());
+```
+
