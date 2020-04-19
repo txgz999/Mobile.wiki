@@ -6,7 +6,7 @@
 
 > A notification is a message that Android displays outside your app's UI to provide the user with reminders, communication from other people, or other timely information from your app. 
 
-Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes a push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message is not visible to user and only the target app gets the message. In the following, we concentrate one local notification.
+Notification can come from a local app on the device, which is called a local notification, or from a remote sender, which is called a remote notification or a push notification. The most famous type of push notifications is the Firebase Cloud Message (FCM). Not every FCM message is a push notification. Only when the FCM message contains a notification section, it becomes a push notification if the target app is in the background or is not running. If the target app is in the foreground or the FCM message does not contain a notification section, the message is not visible to user and only the target app gets the message. In the following, we concentrate on local notification.
 
 We can have the following method in an Activity class. When called, creates a local notification:
 ```java
@@ -47,7 +47,7 @@ We also need to create a notification channel, which can be called from the `OnC
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
 ##### Head-up Notification
-When a notification arrives, it may appear as a popup box on the screen, which is called head-up notification, or only an icon appears on the status bar. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
+When a notification arrives, an notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can click the icon to open the notification drawer and view the notification detail there. But we can make the notification to appear as a popup box on the screen when it come. This type of notification is called head-up notification. In early versions of Android, a notification is a head-up notification if it’s priority is set to high. In newer versions since version 26, every notification needs to belong to a channel, and the notification is a head-up notification if it’s channel has importance set to high or maximum.
 ```java
     NotificationChannel channel = new NotificationChannel(channelId,
       "Channel human readable title",
