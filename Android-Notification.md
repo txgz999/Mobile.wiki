@@ -61,7 +61,7 @@ A non head-up notification goes to the notification drawer when it comes. A head
     new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
-    .setContentText("Hello World")'
+    .setContentText("Hello World")
     .setAutoCancel(true)
     .setContentIntent(pendingIntent);
 ```
