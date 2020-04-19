@@ -50,6 +50,16 @@ When a notification arrives, a notification icon (specified as the small icon in
 * optionally a large icon at the right end
 
 All these elements can be set as follows:
+```java
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.ic_test1))
+    .setSubText("Test")
+    .setContentIntent(pendingIntent);
+```
 
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
