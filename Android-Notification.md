@@ -53,6 +53,8 @@ When a notification arrives, a notification icon (specified as the small icon in
       NotificationManager.IMPORTANCE_HIGH);
 ```
 
+There is another way to create heads-up notification, which is to create full-screen activity.
+
 ##### Auto-cancel Notification
 A non heads-up notification goes to the notification drawer when it comes. A heads-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. When user clicks that notification entry in the notification drawer, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. But if that value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
 ```java
@@ -77,7 +79,7 @@ Normally a notification can be dismissed from the notification drawer when user 
     .setContentIntent(pendingIntent);
 ```
 
-##### Full-screen Intent
+##### Full-screen Activity
 * https://developer.android.com/training/notify-user/time-sensitive
 
 Normally a heads-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
