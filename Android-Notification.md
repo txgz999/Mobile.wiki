@@ -98,6 +98,7 @@ There is a feature called notification badge or notification dots, which puts a 
 At the notification channel level, there is an option to show badge or not, but it makes no different on my emulator. That is confirmed in https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse, which days it is up to the home screen launcher to decide if they want to use this flag, and many don’t use it.
 
 ##### Lock Screen
+* https://medium.com/@tjaddams/how-to-enable-the-lock-screen-for-your-android-emulator-a7d5d4d5b404
 
 ##### Change Notification Icon Color
 
