@@ -50,6 +50,7 @@ When a notification arrives, a notification icon (specified as the small icon in
   * the time stamp represents the time that notification arrives, but may be display in different format, e.g. now, 2m
 * second line contains content title
 * third line contains content text
+  * title and text each takes one line only, and would be truncated if too long
 * optionally fourth line contains a list of actions
 * optionally a large icon at the right side, within the second and third lines
 
