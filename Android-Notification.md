@@ -25,7 +25,8 @@ private void sendMessage() {
     .setContentText("Hello World")
     .setContentIntent(pendingIntent);
 
-  NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+  NotificationManager notificationManager = 
+    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
   notificationManager.notify(0, notificationBuilder.build());
 }
 ```
