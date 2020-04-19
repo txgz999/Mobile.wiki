@@ -55,8 +55,21 @@ When a notification arrives, a notification icon (specified as the small icon in
 
 There is another way to create heads-up notification, which is to create full-screen activity.
 
+##### Full-screen Activity
+* https://developer.android.com/training/notify-user/time-sensitive
+
+Normally a heads-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
+```java
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setFullContentIntent(pendingIntent, false);
+```
+
 ##### Auto-cancel Notification
-A non heads-up notification goes to the notification drawer when it comes. A heads-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. When user clicks that notification entry in the notification drawer, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. But if that value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
+A non heads-up notification goes to the notification drawer directly when it comes. A heads-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. When user clicks that notification entry in the notification drawer, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. But if that value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
 ```java
   NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -79,18 +92,6 @@ Normally a notification can be dismissed from the notification drawer when user 
     .setContentIntent(pendingIntent);
 ```
 
-##### Full-screen Activity
-* https://developer.android.com/training/notify-user/time-sensitive
-
-Normally a heads-up notification would disappear from screen after a few seconds. But if it is created with full-screen intent, it will stay on screen forever until user clicks it.
-```java
-  NotificationCompat.Builder notificationBuilder = 
-    new NotificationCompat.Builder(this, channelId)
-    .setSmallIcon(R.mipmap.ic_launcher_round)
-    .setContentTitle("Greeting")
-    .setContentText("Hello World")
-    .setFullContentIntent(pendingIntent, false);
-```
 ##### Notification Badge or Dots
 There is a feature called notification badge or notification dots, which puts a little number or dot on the top right corner of the app icon on the home screen when that app has unread notifications. When long press the app icon, details of those unread notifications would appear as a popup below the normal App Info link. As I understand user can choose a badge to be a number, which represents number of unread notifications, or a dot. But on my Android version 28 emulator, there is no such selection and only dot is available. Even that takes me a while to figure out. First I checked in Settings->Apps & notifications->Notifications->Allow notification dots is enabled as default, then on the same screen, the individual app is listed there, only I click it, there is a place to enable or disable notification dots for this app, again it is enabled as default. But the dot is not appearing. Then I read the article https://www.techrepublic.com/article/how-to-enable-notification-dots-in-android-oreo/, which says that there is a caveat that the home screen launcher needs to support notification dots. So I went to Settings->Apps & notifications->Default Apps->Home app, found that the Home app is the Pixel Launcher. clicking it and found this is the only launcher available on that emulator. Then I click the tools icon next to Home App, the Home Steeing screen appears. the first item there is Notification dots, and there is a triangle exclamation icon next to it, and with the word Notification Access needed. I clicked there and enabled the Pixel Launcher (home app) to have access to notifications to all apps. Now the dot appears on app icons on the home screen. Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launcher that support number badge from the Google Play Store.
 
