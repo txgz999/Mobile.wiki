@@ -59,7 +59,8 @@ A non head-up notification goes to the notification drawer when it comes. A head
     .setContentTitle("Greeting")
     .setContentText("Hello World")'
     .setAutoCancel(true)
-    .setContentIntent(pendingIntent);```
+    .setContentIntent(pendingIntent);
+```
 
 ##### OnGoing Notification
 Normally a notification can be dismissed from the notification drawer when user swipe left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
