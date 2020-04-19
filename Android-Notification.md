@@ -100,6 +100,7 @@ At the notification channel level, there is an option to show badge or not, but 
 
 ##### Custom Notification Message Box
 
+* https://medium.com/hootsuite-engineering/custom-notifications-for-android-ac10ca67a08c
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
 * Britt Barak, [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
 
@@ -111,4 +112,3 @@ We may want to assign a unique id for each notification, because if an app creat
 notificationManager.notify((int) System.currentTimeMillis(), 
     notificationBuilder.build());
 ```
-
