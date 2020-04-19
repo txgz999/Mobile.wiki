@@ -44,10 +44,11 @@ We also need to create a notification channel, which can be called from the `OnC
 ```
 
 When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. The notification entry in the notification drawer normally contains the following content:
-* first line contains small notification icon, app name, optionally a sub title, a time stamp (e.g. now, 2m)
+* first line contains small notification icon, app name, optionally a sub text, a time stamp
+  * the time stamp represents the time that notification arrives, but may be display in different format, e.g. now, 2m
 * second line contains notification title
 * third line contains notification text
-* optionally a large icon at the right end
+* optionally a large icon at the right side
 
 All these elements can be set as follows:
 ```java
