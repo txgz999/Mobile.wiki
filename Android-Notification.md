@@ -38,9 +38,8 @@ We also need to create a notification channel, which can be called from the `OnC
     (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     NotificationChannel channel = new NotificationChannel(channelId,
-      "Channel human readable title",
-      NotificationManager.IMPORTANCE_DEFAULT);
-      notificationManager.createNotificationChannel(channel);
+      "Channel human readable title", NotificationManager.IMPORTANCE_DEFAULT);
+    notificationManager.createNotificationChannel(channel);
   }
 ```
 
