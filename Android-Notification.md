@@ -156,7 +156,7 @@ NotificationCompat.Builder notificationBuilder =
     .setContentIntent(pendingIntent);
 ```
 
-Now the notification entry has an expand icon at the end of the first line of text to expand the content text to be displayed in multiple lines and shrink it back. In this way, the notification has a collapsed content view and expanded content view. When the notification appears on the notification drawer the first time, it is displayed in the expanded view. Later when we go back to the notification drawer, that notification would be in the collapsed view. Notice the heads-up box shows one line of the content text and is consistent with the collapsed view.
+Now the notification entry has an arrow at the end of the first line of text to expand the content text into multiple lines and shrink it back. In this way, the notification has a collapsed content view and expanded content view. When the notification appears on the notification drawer the first time, it is displayed in the expanded view. Later when we go back to the notification drawer, that notification would be in the collapsed view. Notice the heads-up box shows one line of the content text and is consistent with the collapsed view.
 
 In the code above, we specify content text only in `setContentText`, thus the text displayed in the collapsed view is exactly the first line of the text in the expanded view. But it does not have to be that way. We can specify explicitly what needs to be the content in the expanded view:
 ```java
