@@ -160,7 +160,7 @@ NotificationCompat.Builder notificationBuilder =
 ##### Expandable Notification
 * https://developer.android.com/training/notify-user/expanded
 
-Normally the notification entry in the notification drawer truncates the content text to one line, but we can set the notification to use a template called the big text style, then the content text can be displayed in multiple lines:
+Normally the notification entry in the notification drawer truncates the content text to one line, that layout is called the standard notification template. But we can set the notification to use a different template called the big text style, then the content text can be displayed in multiple lines:
 ```java
 NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -190,9 +190,9 @@ Besides setting content text in the big text style, we can also set big content 
 
 Heads-up box shows the big content title, if set, as its title. It shows the big content text as its text if that text takes one line. When the big content text takes only one line, the big text style arrow does not appear.
 
-Android provides several standard notification templates that support expanded views. Another one is called the big picture style, where a picture can appear under the one-line content text. We can set when the notification entry is displayed in the expanded view, the content title, summary text. The large icon would still appear in the expanded view, unless we set in the big picture style a different large icon or set it to null.
+Besides the big text style, Android provides several expandable notification templates that support expanded views. Another one is called the big picture style, where a picture can appear under the one-line content text. We can set when the notification entry is displayed in the expanded view, the content title, summary text. The large icon would still appear in the expanded view, unless we set in the big picture style a different large icon or set it to null.
 
-Other standard notification templates provided by Android includes the inbox style, the messaging style, and the media style.
+Other expandable notification templates provided by Android includes the inbox style, the messaging style, and the media style.
 
 ##### Custom Notification Layout
 
