@@ -192,7 +192,9 @@ Heads-up box shows the big content title, if set, as its title. It shows the big
 
 Android provides several templates that support expanded views. Another one is called the big picture style, where a picture can appear under the one-line content text. We can set when the notification entry is displayed in the expanded view, the content title, summary text. The big icon would still display in the expanded view, unless we reset the big icon or set to null.
 
-##### Custom Notification Message Box
+Other templates provided by Android includes the inbox style, the messaging style, and the media style.
+
+##### Custom Notification Layout
 
 * https://medium.com/hootsuite-engineering/custom-notifications-for-android-ac10ca67a08c
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
