@@ -194,7 +194,9 @@ Besides the big text style, Android provides several expandable notification tem
 
 Other expandable notification templates provided by Android includes the inbox style, the messaging style, and the media style.
 
-##### Custom Notification Layout
+##### Custom Content Area Layout
+
+##### Fully Custom Notification Layout
 
 * https://medium.com/hootsuite-engineering/custom-notifications-for-android-ac10ca67a08c
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
