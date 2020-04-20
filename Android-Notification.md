@@ -186,6 +186,8 @@ NotificationCompat.Builder notificationBuilder =
 
 Just like the content text, the big text, i.e. the content text in the expanded view, supports certain html format tab as well. Most of these tags are those to help format paragraphs. Image tag can be added but no with or height can be specified, so images added there is only one line tall. Hyperlink can be added, but the link cannot be clicked.
 
+Besides setting content text in the big text style, we can also set big content title and summary text there. The big content title appears as title in the expanded view as title in heads-up box as well. The summary text only appears if the sub text is not set. If that is the case, then the summary text appears in the place of sub text, in both collapsed and expanded views.
+
 ##### Custom Notification Message Box
 
 * https://medium.com/hootsuite-engineering/custom-notifications-for-android-ac10ca67a08c
