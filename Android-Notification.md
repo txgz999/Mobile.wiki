@@ -203,4 +203,5 @@ notificationManager.notify((int) System.currentTimeMillis(),
 
 ##### Resources
 
+* https://medium.com/@britt.barak/notifications-part1-styling-930ec3d7caa5
 * https://medium.com/exploring-android/android-n-introducing-upgraded-notifications-d4dd98a7ca92
