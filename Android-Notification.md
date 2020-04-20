@@ -190,7 +190,7 @@ Besides setting content text in the big text style, we can also set big content 
 
 Heads-up box shows the big content title, if set, as its title. It shows the big content text as its text if that text takes one line. When the big content text takes only one line, the big text style arrow does not appear.
 
-Android provides several templates that support expanded views. Another one is called the big picture style, where a picture can appear under the one-line content text. We can set when the notification entry is displayed in the expanded view, the content title, summary text. The big icon would still display in the expanded view, unless we reset the big icon or set to null.
+Android provides several templates that support expanded views. Another one is called the big picture style, where a picture can appear under the one-line content text. We can set when the notification entry is displayed in the expanded view, the content title, summary text. The large icon would still appear in the expanded view, unless we set in the big picture style a different large icon or set it to null.
 
 Other templates provided by Android includes the inbox style, the messaging style, and the media style.
 
