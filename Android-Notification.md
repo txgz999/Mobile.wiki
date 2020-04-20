@@ -160,7 +160,7 @@ NotificationCompat.Builder notificationBuilder =
 ##### Expandable Notification
 * https://developer.android.com/training/notify-user/expanded
 
-Normally the notification entry in the notification drawer truncates the content text to one line, but we can set the notification to use the big text style, then the content text can be displayed in multiple lines:
+Normally the notification entry in the notification drawer truncates the content text to one line, but we can set the notification to use a template called the big text style, then the content text can be displayed in multiple lines:
 ```java
 NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -189,6 +189,8 @@ Just like the content text, the big text, i.e. the content text in the expanded 
 Besides setting content text in the big text style, we can also set big content title and summary text there. The summary text only appears if the sub text is not set. If that is the case, then the summary text appears in the place of sub text, in both collapsed and expanded views.
 
 Heads-up box shows the big content title, if set, as its title. It shows the big content text as its text if that text takes one line. When the big content text takes only one line, the big text style arrow does not appear.
+
+Android provides several templates that support expanded views. Another one is called the big picture style, where a picture can appear under the one-line content text. We can set when the notification entry is displayed in the expanded view, the content title, summary text. The big icon would still display in the expanded view, unless we reset the big icon or set to null.
 
 ##### Custom Notification Message Box
 
