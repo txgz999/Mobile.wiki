@@ -142,13 +142,24 @@ We can set the color of notification small icon as well as the app name that app
 
 But on my Android SDK version 28 emulator, only the small icon changes color, not the app name. confirmed in  https://stackoverflow.com/questions/56914743/change-color-of-notification-title-android
 
-##### Add Large Icon
-
- 
-##### Notification Style
+##### Expandable Notification
 * https://developer.android.com/training/notify-user/expanded
 
 Normally the notification entry in the notification drawer truncates the content text to one line, but we can set the notification to use the big text style, then the content text can be displayed in multiple lines:
+```java
+NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World ...") // assume it is a long text
+    .setStyle(new NotificationCompat.BigTextStyle())
+    .setContentIntent(pendingIntent);
+```
+
+Now the notification entry has an expand icon at the end of the first line of text to expand the content text to be displayed in multiple lines and shrink it back. In this way, the notification has a collapsed content view and expanded content view.
+
+In the code above, we specify content text only in `setContentText`, thus the text displayed in the collapsed view is exactly the first line of the text in the expanded view. But it does not have to be that way. We can specify explicitly what needs to be the content in the expanded view:
+
 
 ##### Custom Notification Message Box
 
