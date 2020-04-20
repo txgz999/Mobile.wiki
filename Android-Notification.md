@@ -142,7 +142,7 @@ We can set the color of notification small icon as well as the app name that app
 
 But on my Android SDK version 28 emulator, only the small icon changes color, not the app name. confirmed in  https://stackoverflow.com/questions/56914743/change-color-of-notification-title-android. But that is not a big detail because we can change title color easily using html tags.
 
-##### Rich Title and Text Format
+##### Rich Format Title and Text
 * https://stackoverflow.com/questions/30101824/android-wear-notification-with-different-text-styles
 * https://commonsware.com/blog/Android/2010/05/26/html-tags-supported-by-textview.html
 * https://developer.android.com/guide/topics/resources/string-resource#StylingWithHTML
