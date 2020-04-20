@@ -175,8 +175,6 @@ NotificationCompat.Builder notificationBuilder =
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
 * Britt Barak, [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
 
-![](https://miro.medium.com/max/960/1*B_togQzMtPoQdp-kxC2PUg.gif)
-
 ##### Notification ID
 We may want to assign a unique id for each notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification drawer. See https://stackoverflow.com/questions/25713157/):
 ```java
