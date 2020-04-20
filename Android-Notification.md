@@ -159,7 +159,15 @@ NotificationCompat.Builder notificationBuilder =
 Now the notification entry has an expand icon at the end of the first line of text to expand the content text to be displayed in multiple lines and shrink it back. In this way, the notification has a collapsed content view and expanded content view.
 
 In the code above, we specify content text only in `setContentText`, thus the text displayed in the collapsed view is exactly the first line of the text in the expanded view. But it does not have to be that way. We can specify explicitly what needs to be the content in the expanded view:
-
+```java
+NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setContentTitle("Greeting")
+    .setContentText("Hello World ...") // assume it is a long text
+    .setStyle(new NotificationCompat.BigTextStyle().bigText("Hello World 2..."))
+    .setContentIntent(pendingIntent);
+```
 
 ##### Custom Notification Message Box
 
