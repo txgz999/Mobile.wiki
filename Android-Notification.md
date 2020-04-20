@@ -145,8 +145,10 @@ But on my Android SDK version 28 emulator, only the small icon changes color, no
 ##### Add Large Icon
 
  
-##### Notification Message Box Style
+##### Notification Style
+* https://developer.android.com/training/notify-user/expanded
 
+Normally the notification entry in the 
 
 ##### Custom Notification Message Box
 
