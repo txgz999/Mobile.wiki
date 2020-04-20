@@ -148,7 +148,7 @@ But on my Android SDK version 28 emulator, only the small icon changes color, no
 ##### Notification Style
 * https://developer.android.com/training/notify-user/expanded
 
-Normally the notification entry in the 
+Normally the notification entry in the notification drawer truncates the content text to one line, but we can set the notification to use the big text style, then the content text can be displayed in multiple lines:
 
 ##### Custom Notification Message Box
 
