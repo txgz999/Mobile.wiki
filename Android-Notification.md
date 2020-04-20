@@ -140,17 +140,18 @@ We can set the color of notification small icon as well as the app name that app
     .setContentIntent(pendingIntent);
 ```
 
-But on my Android SDK version 28 emulator, only the small icon changes color, not the app name. confirmed in  https://stackoverflow.com/questions/56914743/change-color-of-notification-title-android
+But on my Android SDK version 28 emulator, only the small icon changes color, not the app name. confirmed in  https://stackoverflow.com/questions/56914743/change-color-of-notification-title-android. But that is not a big detail because we can change title color easily using html tags.
 
-##### Rich Text Format
+##### Rich Title and Text Format
 * https://stackoverflow.com/questions/30101824/android-wear-notification-with-different-text-styles
+* https://commonsware.com/blog/Android/2010/05/26/html-tags-supported-by-textview.html
 
-We can add styles to the content text using some html tags.
+We can add styles to the content title and text using cerntain html tags.
 ```java
 NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
-    .setContentTitle("Greeting")
+    .setContentTitle(Html.fromHtml("<font color='red'>Greeting</font>"))
     .setContentText(Html.fromHtml("Hello <b>World</b>"))
     .setContentIntent(pendingIntent);
 ```
