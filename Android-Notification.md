@@ -145,8 +145,9 @@ But on my Android SDK version 28 emulator, only the small icon changes color, no
 ##### Rich Title and Text Format
 * https://stackoverflow.com/questions/30101824/android-wear-notification-with-different-text-styles
 * https://commonsware.com/blog/Android/2010/05/26/html-tags-supported-by-textview.html
+* https://developer.android.com/guide/topics/resources/string-resource#StylingWithHTML
 
-We can add styles to the content title and text using cerntain html tags.
+We can add styles to the content title and text using certain html tags.
 ```java
 NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
