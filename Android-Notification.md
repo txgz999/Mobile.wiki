@@ -166,7 +166,7 @@ NotificationCompat.Builder notificationBuilder =
     new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
-    .setContentText("Hello World ...") // assume it is a long text
+    .setContentText("Hello World ...") // imagine this is a long text
     .setStyle(new NotificationCompat.BigTextStyle())
     .setContentIntent(pendingIntent);
 ```
@@ -179,7 +179,7 @@ NotificationCompat.Builder notificationBuilder =
     new NotificationCompat.Builder(this, channelId)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setContentTitle("Greeting")
-    .setContentText("Hello World ...") // assume it is a long text
+    .setContentText("Hello World ...") // imagine this is a long text
     .setStyle(new NotificationCompat.BigTextStyle().bigText("Hello World 2..."))
     .setContentIntent(pendingIntent);
 ```
