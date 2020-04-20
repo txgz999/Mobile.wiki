@@ -29,23 +29,23 @@ import { LocalNotifications } from "nativescript-local-notifications";
 
 There are many options we can set in `LocalNotifications.schedule` call
 * id
-* title
-* body
-* subtitle
+* title: which is the content title in Android
+* body: which is the content text in Android
+* subtitle: which is the sub text in Android
 * channel：in Native Android app, this is required to set for newer devices. But it is optional here, because this plugin creates a channel named Channel with high importance. If this option is not set, the notifications belong to that default channel
-* silhouette icon
-* icon
+* silhouette icon: which is the small icon in Android for newer device
+* icon: which is the small icon in Android for older device
 * color
 * bigTextStyle
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
-* ongoing: normally user can swipe the notification in the notification list left or right to remove that notification unless this option is set to true, which is called ongoing. One going notification can be removed by the app.
+* ongoing: normally user can swipe the notification in the notification list left or right to remove that notification unless this option is set to true, which is called ongoing. One going notification can be removed by the app
 
 A notification may appear in several places
-* as a popup, called head-up message. That box shows the title and body. The body shows up in one line even if bigTextStyle is set to true. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification list
+* as a popup, called head-up message. That box shows the title and body. The body shows up in one line even there if bigTextStyle is set to true. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification drawer
 * if user does not click it and it disappears by itself, then the status bar would display the silhouette icon of the notification
-* when user clicks that silhouette icon, the icon turn to the color specified for the notification. the notification list would appear. This notification appears as one item in the list, which may contain the following contents from top to bottom. Once the item is clicked, it disappears from the notification list, and user is taken to the main activity of the app
+* when user clicks that silhouette icon, the icon turn to the color specified for the notification. the notification drawer would appear. This notification appears as an entry there, which may contain the following contents from top to bottom. Once the item is clicked, it disappears from the notification drawer, and user is taken to the main activity of the app
   1. The top part contains icon with color if specified, then app name, then subtitle of provided, then time passed since receiving this notification (e.g. now, 2m)
   1. The second part displays the title
   1. The third part contains body, which can take multiple lines if the bigTextStyle option is set to true (default is false)
@@ -53,3 +53,8 @@ A notification may appear in several places
   1. The fifth part contains a list of actions
 
 ![](https://developer.android.com/images/ui/notifications/notification-basic_2x.png)
+
+Based on the behavior of this function, it seems to me that
+* the default channel, named Channel, is created with high importance
+* the auto-cancel option is set to true, and user cannot change it
+* this function uses standard template, big text template, or big picture template, based on values user passed. There there is no way to use the decorated layout on the custom layout
