@@ -96,7 +96,7 @@ Normally a heads-up notification would disappear from screen after a few seconds
 ```
 
 ##### Auto-cancel Notification
-A non heads-up notification goes to the notification drawer directly when it comes. A heads-up message is dismissed if user clicks it when it pops up, otherwise also go to the notification drawer when it disappears from the screen. When user clicks that notification entry in the notification drawer, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. But if that value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
+A notification goes to the notification drawer when it comes. When user clicks that notification entry in the notification drawer, the notification drawer will be closed, and the target activity of that notification would come to foreground. A question arises: is that notification still in the notification drawer, or dismissed from there? This is determined by the auto-cancel option of the notification. By default, that value is false, which means the notification remains in the notification drawer. But if that value is set to true, then the notification is dismissed once user clicks it in the notification drawer.
 ```java
   NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -108,7 +108,7 @@ A non heads-up notification goes to the notification drawer directly when it com
 ```
 
 ##### OnGoing Notification
-Normally a notification can be dismissed from the notification drawer when user swipe it left or right, or click the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
+Normally a notification can be dismissed from the notification drawer when user swipes it left or right, or clicks the ClearAll link at the bottom of the list. This behavior is controlled by the onGoing option, which is false by default. But if this value is set to true, then user can not dismiss it anymore, and the ClearAll link is not there anymore. Only the app itself can dismiss the notification.
 ```java
   NotificationCompat.Builder notificationBuilder = 
     new NotificationCompat.Builder(this, channelId)
@@ -183,6 +183,8 @@ NotificationCompat.Builder notificationBuilder =
     .setStyle(new NotificationCompat.BigTextStyle().bigText("Hello World 2..."))
     .setContentIntent(pendingIntent);
 ```
+
+Just like the content text, the big text, i.e. the content text in the expanded view, supports certain html format tab as well. Most of these tags are those to help format paragraphs. Image tag can be added but no with or height can be specified, so images added there is only one line tall. Hyperlink can be added, but the link cannot be clicked.
 
 ##### Custom Notification Message Box
 
