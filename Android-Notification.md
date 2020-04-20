@@ -192,7 +192,6 @@ Besides setting content text in the big text style, we can also set big content 
 
 * https://medium.com/hootsuite-engineering/custom-notifications-for-android-ac10ca67a08c
 * https://stackoverflow.com/questions/41888161/how-to-create-a-custom-notification-layout-in-android
-* Britt Barak, [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
 
 ##### Notification ID
 We may want to assign a unique id for each notification, because if an app creates two notifications with the same ID, then the new one would replace the old one in the notification drawer. See https://stackoverflow.com/questions/25713157/):
@@ -203,5 +202,7 @@ notificationManager.notify((int) System.currentTimeMillis(),
 
 ##### Resources
 
-* https://medium.com/@britt.barak/notifications-part1-styling-930ec3d7caa5
+* Britt Barak
+  * [Notifications — Part 1 : Styling](https://medium.com/@britt.barak/notifications-part1-styling-930ec3d7caa5)
+  * [Notifications — Part 3 : Going Custom](https://medium.com/@britt.barak/notifications-part-3-going-custom-31c31609f314)
 * https://medium.com/exploring-android/android-n-introducing-upgraded-notifications-d4dd98a7ca92
