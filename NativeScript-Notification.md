@@ -33,14 +33,16 @@ There are many options we can set in `LocalNotifications.schedule` call
 * body: which is the content text in Android
 * subtitle: which is the sub text in Android
 * channel：in Native Android app, this is required to set for newer devices. But it is optional here, because this plugin creates a channel named Channel with high importance. If this option is not set, the notifications belong to that default channel
-* silhouette icon: which is the small icon in Android for newer device
-* icon: which is the small icon in Android for older device
+* silhouette icon: which is the small icon in Android for newer device. Default name: res://ic_stat_notify_silhouette
+* icon: which is the small icon in Android for older device. Default name: res://ic_stat_notify
 * color
 * bigTextStyle
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
 * ongoing: normally user can swipe the notification in the notification list left or right to remove that notification unless this option is set to true, which is called ongoing. One going notification can be removed by the app
+
+The ng template does not include sample icons, which can be downloaded from   https://github.com/EddyVerbruggen/nativescript-local-notifications/tree/master/demo/app/App_Resources/Android/src/main/res/drawable-mdpi.
 
 A notification may appear in several places
 * as a popup, called head-up message. That box shows the title and body. The body shows up in one line even there if bigTextStyle is set to true. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification drawer
