@@ -43,7 +43,7 @@ We also need to create a notification channel, which can be called from the `OnC
   }
 ```
 
-Notice that there is no harm to try to create a channel if it already exists, but the new settings would not be applied. So if we want to change the channel settings (e.g. importance, show/hide badge), it is better to uninstall the app first, then run the app again.
+Notice that there is no harm to try to create a channel if it already exists, but the new settings would not be applied. So if we want to change the channel settings (e.g. importance, show/hide badge), it is better to uninstall the app first, then run the app again. It happens more that once that I changed the importance from default to high, and get puzzled of why the heads-up box still does not appear.
 
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
