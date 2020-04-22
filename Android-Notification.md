@@ -43,6 +43,8 @@ We also need to create a notification channel, which can be called from the `OnC
   }
 ```
 
+Notice that there is no harm to try to create a channel if it already exists, but the new settings would not be applied. So if we want to change the channel settings (e.g. importance, show/hide badge), it is better to uninstall the app first, then run the app again.
+
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
 
 When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. The notification entry in the notification drawer normally contains the following content:
@@ -124,7 +126,7 @@ There is a feature called app icon badge or notification dot, which puts a littl
 
 Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launchers that support number badge from the Google Play Store. Nova Launcher supports badge number only in the premium version, Microsoft Launcher is free and supports badge number.
 
-At the notification channel level, there is an option to show badge or not, but it makes no different on my emulator. That is confirmed in https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse, which days it is up to the home screen launcher to decide if they want to use this flag, and many don’t use it.
+At the notification channel level, there is an option to show badge or not. The method name is `setShowBadge`. Notice that the default value is true. So unless you want to hide badge (dot or number), there is no need to call it.but it makes no different on my emulator. Also this setting may be ignored by some home screen launcher, see https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse.
 
 ##### Lock Screen
 * https://medium.com/@tjaddams/how-to-enable-the-lock-screen-for-your-android-emulator-a7d5d4d5b404
