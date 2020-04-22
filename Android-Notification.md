@@ -126,7 +126,7 @@ There is a feature called app icon badge or notification dot, which puts a littl
 
 Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launchers that support number badge from the Google Play Store. Nova Launcher supports badge number only in the premium version, Microsoft Launcher is free and supports badge number.
 
-At the notification channel level, there is an option to show badge or not. The method name is `setShowBadge`. Notice that the default value is true. So unless you want to hide badge (dot or number), there is no need to call it.but it makes no different on my emulator. Also this setting may be ignored by some home screen launcher, see https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse.
+At the notification channel level, there is an option to show badge or not. The method name is `setShowBadge`. Notice that the default value is true. So unless you want to hide badge (dot or number), there is no need to call it.but it makes no different on my emulator. Also this setting may be ignored by some home screen launcher, see https://stackoverflow.com/questions/58815789/what-can-be-the-reason-behind-the-failure-of-setshowbadgefalse. In order for the badge to appear, both the device settings and this channel setting need to support it.
 
 ##### Lock Screen
 * https://medium.com/@tjaddams/how-to-enable-the-lock-screen-for-your-android-emulator-a7d5d4d5b404
