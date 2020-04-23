@@ -36,7 +36,8 @@ There are many options we can set in `LocalNotifications.schedule` call
 * silhouette icon: which is the small icon in Android for newer device. Default name: res://ic_stat_notify_silhouette
 * icon: which is the small icon in Android for older device. Default name: res://ic_stat_notify
 * color: which is the color of the app name
-* bigTextStyle
+* bigTextStyle: which is the big text style in Android. When set to true, allow content text to be displayed in multiple lines
+* image: which is the big picture in Android. This option implies to use the big picture style
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
