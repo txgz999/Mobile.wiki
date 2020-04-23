@@ -150,10 +150,6 @@ There is also an option to not displaying icon, but on my emulator the large ico
 
 Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launchers that support number badge from the Google Play Store. Nova Launcher supports badge number only in the premium version. Microsoft Launcher is free and supports badge number from (Microsoft) Launcher Settings Icon->Home screen->Notification badges->Show notification badges, Badge style. The problem I have with this launcher is the app icon has a different context menu, and the new notifications don’t appear, so there seems no way to take user to the new notifications from the app icon. There is another setting at the same place: Open apps to reset notification badges. If that is enabled, then when user opens an app, say by clicking the app icon, the badge disappear from the app icon, although the notifications stays in the notification drawer. I guess the idea here for may notifications, we can just open the app to see the notification details.
 
-
-##### Lock Screen
-* https://medium.com/@tjaddams/how-to-enable-the-lock-screen-for-your-android-emulator-a7d5d4d5b404
-
 ##### Change Notification Icon Color
 
 We can set the color of notification small icon as well as the app name that appear in the notification drawer as follows:
@@ -234,6 +230,16 @@ We may want to assign a unique id for each notification, because if an app creat
 notificationManager.notify((int) System.currentTimeMillis(), 
     notificationBuilder.build());
 ```
+
+##### Schedule Notification
+* https://www.tutorialspoint.com/how-to-schedule-local-notifications-in-android
+
+When we call the `NotificationManager.nofity` method, the notification is sent immediately. There is no feature built in the notification manager to delay the sending of notification. If we need to send a notification in a future time once, or even recursively, we need to rely on the alarm manager. The steps are
+* create a broadcasting intent that creates and carries a notification
+* create an alarm manager that fires up the broadcast ping intent at a specified time
+* create and register a broadcast receiver. When the `OnReceive` method of this class is called, find the notification passed through the intent, then fires up that notification
+
+Therefore scheduling notification can be easily be implemented using the alarm manager, and in NativeScript local notification plugin, this becomes a feature provided by the notification function there.
 
 ##### Resources
 
