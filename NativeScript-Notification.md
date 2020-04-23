@@ -54,10 +54,11 @@ A notification may appear in several places
   1. The third part contains body, which can take multiple lines if the bigTextStyle option is set to true (default is false)
   1. The fourth part contains image, it only appear when bigTextStyle is not set to true
   1. The fifth part contains a list of actions
+* in the content menu when user long presses the app icon
 
 ![](https://developer.android.com/images/ui/notifications/notification-basic_2x.png)
 
 Based on the behavior of this function, it seems to me that
 * the default channel, named Channel, is created with high importance
-* the auto-cancel option is set to true, and user cannot change it
+* the auto-cancel option, which determines if the notification is automatically dismissed when user clicks it in the notification drawer, is set to true, and user cannot change it
 * this function uses standard template, big text template, or big picture template, based on values user passed. There is no way to use the decorated layout on the custom layout
