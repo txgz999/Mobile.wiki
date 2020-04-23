@@ -35,7 +35,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * channel：in Native Android app, this is required to set for newer devices. But it is optional here, because this plugin creates a channel named Channel with high importance. If this option is not set, the notifications belong to that default channel
 * silhouette icon: which is the small icon in Android for newer device. Default name: res://ic_stat_notify_silhouette
 * icon: which is the small icon in Android for older device. Default name: res://ic_stat_notify
-* color
+* color: which is the color of the app name
 * bigTextStyle
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
