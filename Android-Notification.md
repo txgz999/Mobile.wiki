@@ -48,6 +48,7 @@ Notice that there is no harm to try to create a channel if it already exists, bu
 There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below. Some of these options are not used anymore on newer versions of Android, including:
 * ticker: replaced by heads-up, see https://www.androidpit.com/how-to-get-ticker-text-notifications-on-lollipop
 * priority: it used to determine if a notification is heads-up one, now that is determined at channel level
+* when: although still working, this setting does not control the time the notification is sent, it just set the timestamp displayed in the notification drawer
 
 When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. The notification entry in the notification drawer normally contains the following content:
 * first line contains small notification icon, app name, optionally a sub text, a when time stamp
