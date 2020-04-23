@@ -124,9 +124,8 @@ Normally a notification can be dismissed from the notification drawer when user 
     .setContentIntent(pendingIntent);
 ```
 
-##### App Icon Badge or Notification Dot, long press menu
-There is a feature called app icon badge or notification dot, which puts a little number or dot on the top right corner of the app icon on the home screen when that app has notifications. This feature is provided by the home screen launcher. There are many such launchers in the market, and the one installed on my emulator is the Pixel Launcher provided by Google. Pixel Launcher supports notification dot only, it does not support number badge. 
-When long pressing the app icon, details of those notifications would appear as a context menu below the normal App Info link. Clicking the notification there would take user to the app, but does not dismiss the notification. Thus the dot will remain there. Once we dismiss all notifications of that app, then the dot would disappear.
+##### App Icon Badge or Notification Dot, Long Press Menu
+There is a feature called app icon badge or notification dot, which puts a little number or dot on the top right corner of the app icon on the home screen when that app has notifications. This feature is provided by the home screen launcher. There are many such launchers in the market, and the one installed on my emulator is the Pixel Launcher provided by Google. Pixel Launcher supports notification dot only, it does not support number badge.
 
 For the badge or dot to appear, all of the following condition need to be met:
 * Grant the home screen launcher to have access to all notifications on the device: Settings->Apps & notifications->Default Apps->Home app, There we can find the current home screen launcher (home app) being used currently. Clicking the gear icon next to the home screen launcher name, the Home Setting screen appears. the first item there is Notification dots. Verify it says On. If there is a triangle exclamation icon next to it, and with the word Notification Access needed, clicking the icon would lead to the steps to enable the home screen launcher to have access to all notifications on the device. If we already the app that serves as home screen launcher currently, then we can also get to the same place from Settings->Apps & notifications->Special app access->Notification access, the home screen launcher should appear in the list there. Enable notification access for that launcher there. Since this setting is not enabled by default, this is a must done step
@@ -135,7 +134,13 @@ For the badge or dot to appear, all of the following condition need to be met:
 
 There are other settings that prevent the badge to appear, such as battery optimization and Do Not Disturb mode. For details, see https://milagromobilemarketing.com/blog/easy-tricks-to-fix-android-oreo-notification-dots-not-working/.
 
+When long pressing the app icon, notification information appears as a context menu below the normal App Info link. This menu shows the number of active notifications, as well as the detail of the last notification: title and text, without their html formatting, as well as the large notification icon. We can also the small notification icon instead as follows (https://developer.android.com/training/notify-user/badges)
+
+
+#Clicking the notification there would take user to the app, but does not dismiss the notification. Thus the dot will remain there. Once we dismiss all notifications of that app, then the dot would disappear.
+
 Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launchers that support number badge from the Google Play Store. Nova Launcher supports badge number only in the premium version. Microsoft Launcher is free and supports badge number from (Microsoft) Launcher Settings Icon->Home screen->Notification badges->Show notification badges, Badge style. The problem I have with this launcher is the app icon has a different context menu, and the new notifications don’t appear, so there seems no way to take user to the new notifications from the app icon. There is another setting at the same place: Open apps to reset notification badges. If that is enabled, then when user opens an app, say by clicking the app icon, the badge disappear from the app icon, although the notifications stays in the notification drawer. I guess the idea here for may notifications, we can just open the app to see the notification details.
+
 
 ##### Lock Screen
 * https://medium.com/@tjaddams/how-to-enable-the-lock-screen-for-your-android-emulator-a7d5d4d5b404
