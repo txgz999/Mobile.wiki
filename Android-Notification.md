@@ -134,10 +134,19 @@ For the badge or dot to appear, all of the following condition need to be met:
 
 There are other settings that prevent the badge to appear, such as battery optimization and Do Not Disturb mode. For details, see https://milagromobilemarketing.com/blog/easy-tricks-to-fix-android-oreo-notification-dots-not-working/.
 
-When long pressing the app icon, notification information appears as a context menu below the normal App Info link. This menu shows the number of active notifications, as well as the detail of the last notification: title and text, without their html formatting, as well as the large notification icon. We can also the small notification icon instead as follows (https://developer.android.com/training/notify-user/badges)
-
-
-#Clicking the notification there would take user to the app, but does not dismiss the notification. Thus the dot will remain there. Once we dismiss all notifications of that app, then the dot would disappear.
+When long pressing the app icon, notification information appears as a context menu below the normal App Info link. This menu shows the number of active notifications, as well as the detail of the last notification: title and text, without their html formatting, as well as the large notification icon. We can also the small notification icon instead, with the icon i\color if set, as follows (https://developer.android.com/training/notify-user/badges)
+```java
+  NotificationCompat.Builder notificationBuilder = 
+    new NotificationCompat.Builder(this, channelId)
+    .setSmallIcon(R.mipmap.ic_launcher_round)
+    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.ic_large))
+    .setContentTitle("Greeting")
+    .setContentText("Hello World")
+    .setColor(0x0000FF)
+    .setBadgeIconType(NotificationCompat.BADGE_ICON_SMALL)
+    .setContentIntent(pendingIntent);
+```
+Clicking the menu would take user to the app, but that does not dismiss any notification. Thus the dot will remain there. The dot would disappear only if all notifications of that app have been dismissed.
 
 Confirmed from https://support.google.com/pixelphone/thread/8745516 that the Pixel Launcher supports only dots, but we can download other launchers that support number badge from the Google Play Store. Nova Launcher supports badge number only in the premium version. Microsoft Launcher is free and supports badge number from (Microsoft) Launcher Settings Icon->Home screen->Notification badges->Show notification badges, Badge style. The problem I have with this launcher is the app icon has a different context menu, and the new notifications don’t appear, so there seems no way to take user to the new notifications from the app icon. There is another setting at the same place: Open apps to reset notification badges. If that is enabled, then when user opens an app, say by clicking the app icon, the badge disappear from the app icon, although the notifications stays in the notification drawer. I guess the idea here for may notifications, we can just open the app to see the notification details.
 
