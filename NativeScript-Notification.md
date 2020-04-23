@@ -60,4 +60,4 @@ A notification may appear in several places
 Based on the behavior of this function, it seems to me that
 * the default channel, named Channel, is created with high importance
 * the auto-cancel option is set to true, and user cannot change it
-* this function uses standard template, big text template, or big picture template, based on values user passed. There there is no way to use the decorated layout on the custom layout
+* this function uses standard template, big text template, or big picture template, based on values user passed. There is no way to use the decorated layout on the custom layout
