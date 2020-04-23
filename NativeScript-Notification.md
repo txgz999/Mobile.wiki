@@ -62,3 +62,5 @@ Based on the behavior of this function, it seems to me that
 * the default channel, named Channel, is created with high importance
 * the auto-cancel option, which determines if the notification is automatically dismissed when user clicks it in the notification drawer, is set to true, and user cannot change it
 * this function uses standard template, big text template, or big picture template, based on values user passed. There is no way to use the decorated layout on the custom layout
+* Native Android notification feature can get icon and image from local resources, but this plugin can get icon and image from Internet
+* Native Android notification feature sends notification immediately, but this plugin supports delay of the sending
