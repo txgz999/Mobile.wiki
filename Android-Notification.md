@@ -45,7 +45,9 @@ We also need to create a notification channel, which can be called from the `OnC
 
 Notice that there is no harm to try to create a channel if it already exists, but the new settings would not be applied. So if we want to change the channel settings (e.g. importance, show/hide badge), it is better to uninstall the app first, then run the app again. It happens more that once that I changed the importance from default to high, and get puzzled of why the heads-up box still does not appear.
 
-There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below.
+There are many options we can set when creating the notification channel and notification, which affect how the notification behaves. We will discuss some of them below. Some of these options are not used anymore on newer versions of Android, including:
+* ticker: replaced by heads-up, see https://www.androidpit.com/how-to-get-ticker-text-notifications-on-lollipop
+* priority: it used to determine if a notification is heads-up one, now that is determined at channel level
 
 When a notification arrives, a notification icon (specified as the small icon in the notification creation) would appear on the status bar. User can swipe down on the status bar to open the notification drawer and view the notification detail there. The notification entry in the notification drawer normally contains the following content:
 * first line contains small notification icon, app name, optionally a sub text, a when time stamp
