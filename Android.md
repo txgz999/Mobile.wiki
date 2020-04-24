@@ -3,7 +3,7 @@
 
 I feel the Android version is hard to remember, until I realized the first letter of each version is named alphabetically. The current version is 10.0 (Q), and the corresponding SDK version is 29. The one before that is 9.0 (P: Pie) and SDK version 28. The one coming some is 11.0 (R) and SDK version 30.
 
-When we create an emulator, we need to choose a System Image for the Android version, as well as Device (e.g. Google Pixel 2 Smartphone), since there are various Android devices and each may have different version of Android OS installed.
+When we create an emulator, we need to choose a System Image for certain Android version, as well as a Device (e.g. Google Pixel 2 Smartphone), since there are various Android devices and each may have different version of Android OS installed.
 
 When we choose the System Image, we better to choose the one having Google Play Store. It is not needed to support FCM, but we may have the need to download useful software, e.g. home launcher, from the store.
 
