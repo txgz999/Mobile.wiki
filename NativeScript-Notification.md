@@ -44,6 +44,12 @@ There are many options we can set in `LocalNotifications.schedule` call
 * actions
 * ongoing: user can dismiss a notification by swiping it left or right in the notification drawer unless this option is set to true, which is called ongoing. Ongoing notification can be dismissed only by the app
 
+The following options are useless on my Android emulator
+* ticker
+* badge
+* forceShowWhenInForeground
+* priority
+
 The ng template does not include sample icons, which can be downloaded from   https://github.com/EddyVerbruggen/nativescript-local-notifications/tree/master/demo/app/App_Resources/Android/src/main/res/drawable-mdpi.
 
 A notification may appear in several places
