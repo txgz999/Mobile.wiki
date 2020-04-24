@@ -50,7 +50,8 @@ The following options are useless on my Android emulator
 * forceShowWhenInForeground
 * priority
 
-The ng template does not include sample icons, which can be downloaded from   https://github.com/EddyVerbruggen/nativescript-local-notifications/tree/master/demo/app/App_Resources/Android/src/main/res/drawable-mdpi.
+Although the demo app of this plugin contains sample icon and silhouette icon of the default name, the ng template does not include these icons. We can download them from   
+https://github.com/EddyVerbruggen/nativescript-local-notifications/tree/master/demo/app/App_Resources/Android/src/main/res/drawable-mdpi.
 
 A notification may appear in several places
 * as a popup, called head-up message. That box shows the title and body. The body shows up in one line even there if bigTextStyle is set to true. While that popup is displayed on screen, the static bar displays the silhouette icon and the app name. If user clicks it before it disappears, it disappears and the main activity of the app would appear. This notification does not go to the notification drawer
