@@ -42,7 +42,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
-* ongoing: user can dismiss a notification by swiping it left or right in the notification drawer unless this option is set to true, which is called ongoing. Ongoing notification can be dismissed only by the app
+* ongoing: user can dismiss a notification by swiping it left or right in the notification drawer unless this option is set to true. Ongoing notification can be dismissed only by the app
 
 The following options are useless on my Android emulator
 * ticker
