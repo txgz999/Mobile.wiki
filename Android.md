@@ -19,7 +19,7 @@ The splash screen is the first screen user would see when fires up the app. It w
 
 Each app defines one or several activities. When we run an app, an instance of the main activity of this app appears in screen. From there we can jump to another activity instance (i.e. using Intent), which can be an instance of the same activity, or an instance of a different activity of the same app, or even an instance of an activity of a different app.
 
-When jumping to a difference activity instance, the original activity instance still exists in memory. They forms an activity stack, with the new activity instance is on top of the original activity instance, so called first in last out. The activity stack is also called back stack, because when user clicks the Back button, the new activity instance is popped up from the activity stack and is destroyed, the original activity instance now is on the top of the activity stack and thus appears on screen. This activity stack forms a task.
+When jumping to a difference activity instance, the original activity instance still exists in memory. They forms an activity stack, with the new activity adds to the top of the stack, so called first in last out. The activity stack is also called back stack, because when user clicks the Back button, the new activity instance is popped up from the activity stack and is destroyed, the original activity instance now is on the top of the activity stack and thus appears on screen. This activity stack forms a task.
 
 A task can be brought to background when user presses the Home button. So what are in the foreground or in the background are tasks not apps, although each task is initialized through an app.
 
