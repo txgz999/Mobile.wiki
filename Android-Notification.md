@@ -239,7 +239,7 @@ When we call the `NotificationManager.nofity` method, the notification is sent i
 * create an alarm manager that fires up the broadcast ping intent at a specified time
 * create and register a broadcast receiver. When the `OnReceive` method of this class is called, find the notification passed through the intent, then fires up that notification
 
-Therefore scheduling notification can be easily be implemented using the alarm manager, and in NativeScript local notification plugin, this becomes a feature provided by the notification function there.
+Therefore scheduling notification can be easily be implemented using the alarm manager, and in NativeScript local notification plugin, this becomes a feature provided by the notification function there. Why do we need to use the alarm manager? Can we just set a timer to run the task? The alarm manager provides access to the system alarm service. Thus it can run the task at certain time even if the app is not running at that time.
 
 ##### Resources
 
