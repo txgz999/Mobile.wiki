@@ -1,3 +1,6 @@
+##### Intent vs Pending Intent
+https://android.jlelse.eu/intent-vs-pendingintent-8ef2ad5824ed
+
 ##### Android Version History
 * https://en.m.wikipedia.org/wiki/Android_version_history#Overview
 
