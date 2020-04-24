@@ -234,7 +234,7 @@ notificationManager.notify((int) System.currentTimeMillis(),
 ##### Schedule Notification
 * https://www.tutorialspoint.com/how-to-schedule-local-notifications-in-android
 
-When we call the `NotificationManager.nofity` method, the notification is sent immediately. There is no feature built in the notification manager to delay the sending of notification. If we need to send a notification in a future time once, or even recursively, we need to rely on the alarm manager. The steps are
+When we call the `NotificationManager.notify` method, the notification is sent immediately. There is no feature built in the notification manager to delay the sending of notification. If we need to send a notification in a future time once, or even recursively, we need to rely on the alarm manager. The steps are
 * create a broadcasting intent that creates and carries a notification
 * create an alarm manager that fires up the broadcast ping intent at a specified time
 * create and register a broadcast receiver. When the `OnReceive` method of this class is called, find the notification passed through the intent, then fires up that notification
