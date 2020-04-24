@@ -38,7 +38,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * color: which is the color of the small icon
 * bigTextStyle: which is the big text style in Android. When set to true, allow content text to be displayed in multiple lines
 * image: which is the big picture in Android. This option implies to use the big picture style
-* thumbnail: which is basically the large icon in Android. It can be a resource url or a http url. It can also be can set to just true then the value of the image option is used
+* thumbnail: which is basically the large icon in Android. It can be a resource url or a http url. It can also be can set to just true then the value of the image option is used, and it only appears in the collapse view, not in the expanded view (thus behaves like a thumbnail of the big picture)
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
