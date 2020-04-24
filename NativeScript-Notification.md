@@ -35,7 +35,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * channel：in Native Android app, this is required to set for newer devices. But it is optional here, because this plugin creates a channel named Channel with high importance. If this option is not set, the notifications belong to that default channel
 * silhouette icon: which is the small icon in Android for newer device. Default name: res://ic_stat_notify_silhouette
 * icon: which is the small icon in Android for older device. Default name: res://ic_stat_notify
-* color: which is the color of the app name
+* color: which is the color of the small icon
 * bigTextStyle: which is the big text style in Android. When set to true, allow content text to be displayed in multiple lines
 * image: which is the big picture in Android. This option implies to use the big picture style
 * thumbnail: which is basically the large icon in Android. It can be a resource url or a http url. It can also be can set to just true then the value of the image option is used
