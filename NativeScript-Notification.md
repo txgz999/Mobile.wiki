@@ -42,7 +42,7 @@ There are many options we can set in `LocalNotifications.schedule` call
 * sound
 * at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
 * actions
-* ongoing: normally user can swipe the notification in the notification list left or right to remove that notification unless this option is set to true, which is called ongoing. One going notification can be removed by the app
+* ongoing: user can dismiss a notification by swiping it left or right in the notification drawer unless this option is set to true, which is called ongoing. Ongoing notification can be dismissed only by the app
 
 The ng template does not include sample icons, which can be downloaded from   https://github.com/EddyVerbruggen/nativescript-local-notifications/tree/master/demo/app/App_Resources/Android/src/main/res/drawable-mdpi.
 
