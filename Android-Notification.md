@@ -235,9 +235,31 @@ notificationManager.notify((int) System.currentTimeMillis(),
 * https://www.tutorialspoint.com/how-to-schedule-local-notifications-in-android
 
 When we call the `NotificationManager.notify` method, the notification is sent immediately. There is no feature built in the notification manager to delay the sending of notification. If we need to send a notification in a future time once, or even recursively, we need to rely on the alarm manager. The steps are
-* create a broadcasting intent that creates and carries a notification
-* create an alarm manager that fires up the broadcast ping intent at a specified time
-* create and register a broadcast receiver. When the `OnReceive` method of this class is called, find the notification passed through the intent, then fires up that notification
+* create a broadcasting intent that creates and carries a notification, then create an alarm manager that fires up the broadcast ping intent at a specified time, in the proper place, say inside the button click event handler
+  ```java
+  Intent notificationIntent = new Intent(this, AlarmReceiver.class);
+  notificationIntent.putExtra("Notification", getNotification());
+  PendingIntent broadcastingIntent = PendingIntent.getBroadcast(this, 0, 
+    notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+  AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
+  am.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis()+ 10000, broadcastingIntent);
+  ```
+* create and a broadcast receiver. When the `OnReceive` method of this class is called, find the notification passed through the intent, then fires up that notification
+  ```java
+  public class AlarmReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Notification n = (Notification) intent.getParcelableExtra("Notification");
+        NotificationManager notificationManager 
+         = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        notificationManager.notify((int) System.currentTimeMillis(), n);
+    }
+  }
+  ```
+* register a broadcast receiver in AndroidManifest.xml:
+  ```xml
+  <receiver android:name=".AlarmReceiver"></receiver>
+  ```
 
 Therefore scheduling notification can be easily be implemented using the alarm manager, and in NativeScript local notification plugin, this becomes a feature provided by the notification function there. Why do we need to use the alarm manager? Can we just set a timer to run the task? The alarm manager provides access to the system alarm service. Thus it can run the task at certain time even if the app is not running at that time.
 
