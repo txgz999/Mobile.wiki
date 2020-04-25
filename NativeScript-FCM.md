@@ -7,7 +7,7 @@
 * https://discourse.nativescript.org/t/where-is-the-console-log-output/4372/7
 
 1. register the Android package name in Firebase console (find the package name from the nativescript/id field in package.json)
-1. download google-services.json and save to App_Resources/Android folder
+1. download google-services.json and save it to the App_Resources/Android folder
 1. run `tns plugin add nativescript-plugin-firebase`
 1. add to src/app/app.component.ts:
    ```typescript
@@ -35,7 +35,7 @@
        );
    }
    ```
-1. To find the registration token at any time, use code like the following, which can be bind to a button tap event:
+1. To find the registration token at any time, use code like the following, which can be bound to a button tap event:
    ```javascript
    onTap(args: EventData) {
        let button = args.object as Button;
