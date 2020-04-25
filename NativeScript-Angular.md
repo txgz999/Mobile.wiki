@@ -11,7 +11,7 @@ tns run android --emulator
 ```
 see https://github.com/NativeScript/nativescript-cli/issues/1836.
 
-#### Theme
+##### Theme
 * https://docs.nativescript.org/ui/theme
 
 NativeScript provides a core theme, which contains 12 color themes. When we create a NativeScript project using `tns create`, the project template uses the default color theme. We can switch to a different color theme in src/app.css, e.g.
