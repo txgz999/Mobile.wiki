@@ -39,11 +39,11 @@ There is no something similar to the wrap_content in setting button width, and b
 
 ##### Calling Native Android API
 
-The nativescript-local-notification plugin allows user to specify the channel a local notification belongs to, but it did not include ways to create notification channel. It seems it create a default notification with high importance. But what if we what to create our own channel? NativeScript supports that by allowing us to call native Android (and iOS) API's directly, see
+How do we use the features provided by Android API in NativeScript? One approach is to use NativeScript plugins, but what if we cannot find a plugin that provides a native feature we want? NativeScript allows to call native Android (and iOS) API directly. In the following I will discuss how to create a notification channel, a feature not exposed by the nativescript-local-notification plugin. For details, see
 * [Accessing native iOS and Android APIs through JavaScript](https://docs.nativescript.org/core-concepts/accessing-native-apis-with-javascript)
 * [tns-platform-declarations](https://github.com/NativeScript/NativeScript/tree/master/tns-platform-declarations)
 
-There are a few steps we need to do to add this support
+There are a few steps we need to do to add this support to call native API:
 * install tns-platform-declarations
 ```cmd
 npm install tns-platform-declarations -D
@@ -101,7 +101,7 @@ createNotificationChannel("My Notification Channel", "Channel human readable tit
 ```
 
 ##### Data Binding
-I encountered two issues on making screen to refresh as consequence of data change when using data binding in NativeScript Angular. These issues seems happen only when the new item is added in an asynchronous call. 
+I encountered two issues on making screen to refresh as consequence of data change when using data binding in NativeScript Angular. These issues seems to happen only when the new item is added in an asynchronous call. 
 
 1) my list view is bound to a data list. When a new item is added to the data list, the new item does not appear on the screen until I do something on the screen (e.g. clicking an item to expand it). Any way I fix the issue by calling the refresh method of the list view object manually 
 ```xml
