@@ -38,13 +38,13 @@ There are many options we can set in `LocalNotifications.schedule` call
 * color: which is the color of the small icon
 * bigTextStyle: which is the big text style in Android. When set to true, allow content text to be displayed in multiple lines
 * image: which is the big picture in Android. This option implies to use the big picture style
-* thumbnail: which is basically the large icon in Android. It can be a resource url or a http url. It can also be can set to just true to make the large icon to be the thumbnail of the big picture, i.e. in the collapsed view, the large icon displays the image in the image option, and disappears in the expanded view
+* thumbnail: which is basically the large icon in Android. It can be a resource url or a http url. Then it appears in both the collapsed view and the expanded view if exists. It can also be can set to just true to make the large icon to be the thumbnail of the big picture, i.e. in the collapsed view, the large icon displays the image in the image option, and disappears in the expanded view
 * sound
-* at: if this value is not set, then the notification appears immediately once received. But we can use this option is make the notification popup to appear at time specified in this option
+* at: if this value is not set, the notification appears immediately once received. We can use this option to send notification at time specified in this option
 * actions
 * ongoing: user can dismiss a notification by swiping it left or right in the notification drawer unless this option is set to true. Ongoing notification can be dismissed only by the app
 
-The following options are useless on my Android emulator
+The following options makes no difference on my Android emulator
 * ticker
 * badge
 * forceShowWhenInForeground
