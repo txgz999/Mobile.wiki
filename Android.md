@@ -1,5 +1,5 @@
 ##### @Override is Optional
-The Override annotator is optional, see https://stackoverflow.com/questions/8578057/is-it-compulsory-to-annotate-inherited-methods-with-override. What matters is the method signature.
+The Override annotator in Java is optional, see https://stackoverflow.com/questions/8578057/is-it-compulsory-to-annotate-inherited-methods-with-override. What matters is the method signature.
 
 ##### Intent vs Pending Intent
 https://android.jlelse.eu/intent-vs-pendingintent-8ef2ad5824ed
