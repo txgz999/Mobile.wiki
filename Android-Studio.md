@@ -1,4 +1,6 @@
-Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use 
+Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use Kotlin.
+
+Android Studio 4.0 was released on May 28, 2020. After upgraded from version 3.6.1, I also upgraded Firebase Services as well, see https://stackoverflow.com/questions/62119156/plugin-incompatible-with-the-new-build-found-firebase-services.
 
 ##### Android Devices
 * [Google Pixel](https://en.m.wikipedia.org/wiki/Google_Pixel)
