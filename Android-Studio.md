@@ -1,6 +1,9 @@
 Android Studio is the official IDE for Android app development, see https://developer.android.com/studio/intro. It supports development in Java and Kotlin. As of year 2019, 90% of Android Studio users use Kotlin.
 
-Android Studio 4.0 was released on May 28, 2020. I updraded to it inside Android Studio, Help -> Check Updates. After Android Studio restarted, I check the updates again to install SDK updates including  I also Firebase Services update. This time Android Studio needs to run as Administrator. See https://stackoverflow.com/questions/62119156/plugin-incompatible-with-the-new-build-found-firebase-services.
+##### 6/11/2020: Android Studio 4.0
+Android Studio 4.0 was released on May 28, 2020. I updraded to it inside Android Studio, Help -> Check Updates. After Android Studio restarted, got prompt to update Android Gradle plugin to 4.0.0 from 3.6.3 and Gradle to 6.1.1.
+
+Then I checked the updates again to install SDK patches including Firebase Services update. This time Android Studio needs to run as Administrator. See https://stackoverflow.com/questions/62119156/plugin-incompatible-with-the-new-build-found-firebase-services.
 
 ##### Android Devices
 * [Google Pixel](https://en.m.wikipedia.org/wiki/Google_Pixel)
