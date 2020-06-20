@@ -223,12 +223,12 @@ viewById.setText("This is my test");
 ```
 
 ##### Navigation
-Create an `intent` object to describe where you want to go, then call `startActivity` (remember activity means page/screen)
+Create an `intent` object to describe where you want to go, then call `startActivity` (remember activity means page/window/screen)
 ```java
-    public void next(View view) {
-        Intent intent = new Intent(this, MainActivity.class);
-        startActivity(intent);
-    }
+public void next(View view) {
+    Intent intent = new Intent(this, MainActivity.class);
+    startActivity(intent);
+}
 ```
 
 ##### Global String Constants
