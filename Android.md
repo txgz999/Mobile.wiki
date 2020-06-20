@@ -1,3 +1,6 @@
+##### Activity
+https://developer.android.com/guide/components/activities/intro-activities
+
 ##### @Override is Optional
 The Override annotator in Java is optional, see https://stackoverflow.com/questions/8578057/is-it-compulsory-to-annotate-inherited-methods-with-override. What matters is the method signature.
 
