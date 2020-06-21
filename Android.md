@@ -6,6 +6,11 @@ https://developer.android.com/training/basics/intents/filters
 ##### Activity
 https://developer.android.com/guide/components/activities/intro-activities
 
+An activity is started by an intent, we can find the intent information by calling the following in onCreate:
+```java
+Intent intent = getIntent();
+```
+
 ##### @Override is Optional
 The Override annotator in Java is optional, see https://stackoverflow.com/questions/8578057/is-it-compulsory-to-annotate-inherited-methods-with-override. What matters is the method signature.
 
