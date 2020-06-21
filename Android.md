@@ -1,3 +1,8 @@
+##### Intent Filter
+https://developer.android.com/training/basics/intents/filters
+
+> When your app is installed on a device, the system identifies your intent filters and adds the information to an internal catalog of intents supported by all installed apps.
+
 ##### Activity
 https://developer.android.com/guide/components/activities/intro-activities
 
